@@ -1,0 +1,208 @@
+# yaml-language-server: $schema=../../schema/device.schema.json
+id: ray-ban-meta-gen-2
+name: Ray-Ban Meta (Gen 2)
+maker: Meta
+kind: camera glasses
+homepage: https://www.meta.com/ai-glasses/
+docs: https://wearables.developer.meta.com/docs/develop/
+versions:
+  Device Access Toolkit: "1.1.0"
+checked: "2026-12-07"
+note: Meta's docs describe the toolkit for its AI glasses as a group and say capability availability varies by device. Quotes here are not specific to Gen 2 unless they name it.
+
+questions:
+  display_draw:
+    answer: no_hardware
+    summary: The toolkit display capability is for Meta Ray-Ban Display glasses.
+    facts:
+      - quote: "MWDATDisplay powers visual experiences on Meta Ray-Ban Display glasses"
+        source: https://wearables.developer.meta.com/docs/develop/dat/build-overview/
+        source_updated: "2026-09-24"
+    inferred:
+      - Ray-Ban Meta (Gen 2) has no display, so display APIs do not apply.
+
+  display_pixels:
+    answer: no_hardware
+    summary: The toolkit display capability is for Meta Ray-Ban Display glasses.
+    facts:
+      - quote: "MWDATDisplay powers visual experiences on Meta Ray-Ban Display glasses"
+        source: https://wearables.developer.meta.com/docs/develop/dat/build-overview/
+        source_updated: "2026-09-24"
+    inferred:
+      - Ray-Ban Meta (Gen 2) has no display.
+
+  camera_frames:
+    answer: supported
+    summary: Video frames reach your phone app at up to 720 x 1280 and 30 fps. Gen 2 is on the supported device list. Vendor pages differ on whether the stream is carried over Bluetooth Classic or Wi-Fi.
+    facts:
+      - quote: "Send video or photos from the device’s camera"
+        source: https://wearables.developer.meta.com/docs/develop/dat/build-overview/
+        source_updated: "2026-09-24"
+      - quote: "Valid frameRate values are 2, 7, 15, 24, or 30 FPS."
+        source: https://wearables.developer.meta.com/docs/develop/dat/streaming/
+      - quote: "720 x 1280 pixels"
+        source: https://wearables.developer.meta.com/docs/develop/dat/streaming/
+      - quote: "Resolution and frame rate are constrained by the Bluetooth Classic connection between the user’s phone and their AI glasses."
+        source: https://wearables.developer.meta.com/docs/develop/dat/streaming/
+      - quote: "Ray-Ban Meta (Gen 1 and Gen 2)"
+        source: https://developers.meta.com/wearables/faq/?locale=en_US
+    conflicts:
+      - topic: Which link carries the camera stream?
+        a:
+          quote: "Resolution and frame rate are constrained by the Bluetooth Classic connection between the user’s phone and their AI glasses."
+          source: https://wearables.developer.meta.com/docs/develop/dat/streaming/
+        b:
+          quote: "With the Info.plist above, camera streaming runs over Wi-Fi"
+          source: https://wearables.developer.meta.com/docs/develop/dat/build-integration-ios/
+        note: Both may hold under different configurations. The docs do not say how limits change over Wi-Fi. Not adjudicated.
+
+  camera_photo:
+    answer: supported
+    summary: Standalone photo capture up to the native sensor resolution, 4032 x 3024, delivered as JPEG or HEIC.
+    facts:
+      - quote: "Photo for standalone, high-quality still capture at up to the native sensor resolution."
+        source: https://wearables.developer.meta.com/docs/develop/dat/camera-capture/
+      - quote: "Native sensor, 4032 × 3024"
+        source: https://wearables.developer.meta.com/docs/develop/dat/camera-capture/
+      - quote: "JPEG or HEIC, as produced by the glasses."
+        source: https://wearables.developer.meta.com/docs/develop/dat/camera-capture/
+    not_found:
+      - what: Which glasses models support the FULL size. Meta says capability availability varies by device.
+        searched:
+          - https://wearables.developer.meta.com/docs/develop/dat/camera-capture/
+
+  microphone:
+    answer: supported
+    summary: Through the Bluetooth Hands-Free Profile, 8 kHz mono, using the phone platform functions.
+    facts:
+      - quote: "To use the device’s microphones for input, use HFP (Hands-Free Profile)."
+        source: https://wearables.developer.meta.com/docs/develop/dat/build-overview/
+        source_updated: "2026-09-24"
+      - quote: "Audio is streamed as 8 kHz mono from the device to your app."
+        source: https://wearables.developer.meta.com/docs/develop/dat/build-overview/
+        source_updated: "2026-09-24"
+      - quote: "Use mobile platform functions to access the device over Bluetooth."
+        source: https://wearables.developer.meta.com/docs/develop/dat/build-overview/
+        source_updated: "2026-09-24"
+
+  speaker:
+    answer: supported
+    summary: Phone apps play audio through the glasses speakers.
+    facts:
+      - quote: "Play audio to the user through the device’s speakers"
+        source: https://wearables.developer.meta.com/docs/develop/dat/build-overview/
+        source_updated: "2026-09-24"
+
+  motion:
+    answer: partial
+    summary: The toolkit Motion capability, in beta, streams IMU samples to your app. The page does not say which models support it.
+    facts:
+      - quote: "The Motion capability streams inertial measurement unit (IMU) samples from the wearer’s glasses to your app."
+        source: https://wearables.developer.meta.com/docs/develop/dat/motion/
+      - quote: "Beta: Motion is a beta capability."
+        source: https://wearables.developer.meta.com/docs/develop/dat/motion/
+      - quote: "The glasses emit a MotionSample each time a new accelerometer reading arrives."
+        source: https://wearables.developer.meta.com/docs/develop/dat/motion/
+    how: https://wearables.developer.meta.com/docs/develop/dat/motion/
+    not_found:
+      - what: Whether Motion is available on Ray-Ban Meta (Gen 2), and the sample rate.
+        searched:
+          - https://wearables.developer.meta.com/docs/develop/dat/motion/
+
+  input:
+    answer: partial
+    summary: Wearers control your session by tapping the glasses, taking them off or closing the hinges.
+    facts:
+      - quote: "Pause, resume, or stop the session by tapping the glasses, taking them off, or closing the hinges"
+        source: https://wearables.developer.meta.com/docs/develop/dat/build-overview/
+        source_updated: "2026-09-24"
+    not_found:
+      - what: General-purpose touch or button events delivered to the app.
+        searched:
+          - https://wearables.developer.meta.com/docs/develop/dat/build-overview/
+          - https://wearables.developer.meta.com/docs/develop/dat/lifecycle-events/
+    unread:
+      - Whether apps can detect the physical capture button, https://github.com/meta/meta-wearables-dat-ios/discussions/71
+
+  runtime:
+    answer: unsupported
+    summary: The toolkit integrates the glasses with your mobile app.
+    facts:
+      - quote: "The Wearables Device Access Toolkit lets your mobile app integrate with supported AI glasses."
+        source: https://wearables.developer.meta.com/docs/develop/dat/build-overview/
+        source_updated: "2026-09-24"
+    inferred:
+      - Web Apps are documented for Meta Ray-Ban Display only, so on Gen 2 your code runs on the phone.
+    unread:
+      - Background and lock-screen behaviour, https://github.com/meta/meta-wearables-dat-ios/discussions/142
+
+  access:
+    answer: partial
+    summary: Anyone can download the SDK, for iOS 17.2+ and Android 10+. Developer Mode needs a verified account, and full capabilities are limited to the supported countries, a list that includes South Korea.
+    facts:
+      - quote: "While developers everywhere will be able to download the SDK"
+        source: https://developers.meta.com/wearables/faq/?locale=en_US
+      - quote: "must be verified through business verification (BV) or identity verification (IDV) before you can use Developer Mode on the Meta AI app"
+        source: https://wearables.developer.meta.com/docs/develop/verification/
+        source_updated: "2026-12-02"
+      - quote: "only those in AI glasses supported countries will have access to the full capabilities of the toolkit"
+        source: https://developers.meta.com/wearables/faq/?locale=en_US
+      - quote: "The Meta Wearables Device Access Toolkit supports iOS 17.2+ and Android 10+."
+        source: https://wearables.developer.meta.com/docs/develop/dat/getting-started-toolkit/
+      - quote: "Meta Glasses are currently available and supported in the following countries"
+        source: https://www.meta.com/en-us/help/ai-glasses/4961066940605960/
+      - quote: "Singapore South Korea Spain Sweden Switzerland"
+        source: https://www.meta.com/en-us/help/ai-glasses/4961066940605960/
+    conflicts:
+      - topic: Is the Device Access Toolkit still in developer preview?
+        a:
+          quote: "After a year in developer preview, Wearables Device Access Toolkit 1.0 is here"
+          source: https://developers.meta.com/wearables/faq/?locale=en_US
+        b:
+          quote: "The Wearables Device Access Toolkit is in developer preview."
+          source: https://github.com/meta/meta-wearables-dat-ios/blob/main/README.md
+        note: Both read on 2026-12-07. The README also shows package version 1.1.0. Not adjudicated.
+    recheck_after: "2026-12-09"
+
+  no_hardware:
+    answer: supported
+    summary: The Mock Device Kit simulates a Ray-Ban Meta device, so you can build and test without the hardware.
+    facts:
+      - quote: "helps you build and test integrations for AI glasses, without the need to access the actual hardware"
+        source: https://wearables.developer.meta.com/docs/develop/dat/mock-device-kit/
+      - quote: "Open the debug menu and tap Pair Ray-Ban Meta to create a simulated device."
+        source: https://wearables.developer.meta.com/docs/develop/dat/mock-device-kit/
+      - quote: "You can pair up to three mock devices at a time."
+        source: https://wearables.developer.meta.com/docs/develop/dat/mock-device-kit/
+
+  distribution:
+    answer: partial
+    summary: Invited testers through a private release channel today. Public submission is announced as coming soon, and App Store publishing of iOS integrations is not currently supported.
+    facts:
+      - quote: "Each integration supports one private release channel."
+        source: https://wearables.developer.meta.com/docs/develop/dat/set-up-release-channels/
+      - quote: "A private distribution channel for testers (up to 100 per channel)"
+        source: https://wearables.developer.meta.com/docs/develop/verification/
+        source_updated: "2026-12-02"
+      - quote: "You'll soon be able to submit your Device Access Toolkit and Web Apps experiences to be published on these surfaces."
+        source: https://developers.meta.com/wearables/faq/?locale=en_US
+      - quote: "Publishing to the App Store is not currently supported, but we plan to do so in the future."
+        source: https://wearables.developer.meta.com/docs/develop/dat/build-integration-ios/
+    not_found:
+      - what: Whether Android integrations can be published on Google Play today.
+        searched:
+          - https://wearables.developer.meta.com/docs/develop/dat/build-integration-android/
+
+gotchas:
+  - text: Meeting every version requirement does not guarantee a capability. Some are switched on per user by Meta.
+    quote: "Some capabilities are also gated server-side per user, independent of SDK, Meta AI app, or firmware versions."
+    source: https://wearables.developer.meta.com/docs/develop/dat/version-dependencies/
+  - text: Stream frames can look worse than the reported resolution because compression adapts to Bluetooth bandwidth.
+    quote: "The image delivered to your app may appear lower quality than expected"
+    source: https://wearables.developer.meta.com/docs/develop/dat/streaming/
+  - text: One session per device at a time.
+    quote: "Only one session can run on a device at a time, and certain features are unavailable while your session is active."
+    source: https://wearables.developer.meta.com/docs/develop/dat/build-overview/
+  - text: An iOS app that includes the toolkit is expected to be rejected by App Store review today.
+    quote: "it will lead to App Store rejection due to Apple’s MFi program and privacy manifest requirements"
+    source: https://wearables.developer.meta.com/docs/develop/dat/build-integration-ios/

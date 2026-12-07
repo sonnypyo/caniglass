@@ -1,0 +1,20 @@
+name: Request a device
+description: Ask for a device to be added. (Adding it yourself from the template takes a few minutes.)
+labels: [new device]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Device and maker
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Link to developer docs, if any
+  - type: checkboxes
+    id: own
+    attributes:
+      label: Hardware
+      options:
+        - label: I own this device and can test things on it

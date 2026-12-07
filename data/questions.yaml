@@ -1,0 +1,83 @@
+# The rows of the table. Each question comes from something developers actually asked.
+# "need" is the label of the filter button. Questions without "need" are informational.
+questions:
+  - id: display_draw
+    group: Display
+    label: Draw on the display
+    question: Can my code draw on the glasses display, and how?
+    need: Show something on the display
+    asked:
+      - https://github.com/meta/meta-wearables-dat-ios/discussions/12
+      - https://github.com/even-realities/EvenDemoApp/issues/3
+  - id: display_pixels
+    group: Display
+    label: Display pixels
+    question: What does the display give me to work with (resolution, color)?
+  - id: camera_frames
+    group: Camera
+    label: Live camera frames
+    question: Can my code receive live video frames from the glasses camera?
+    need: Get live camera frames
+    asked:
+      - https://github.com/meta/meta-wearables-dat-android/discussions
+  - id: camera_photo
+    group: Camera
+    label: High-resolution photo
+    question: Can my code take a full-quality photo, not just a frame from the stream?
+    need: Take high-resolution photos
+    asked:
+      - https://github.com/meta/meta-wearables-dat-ios/discussions/119
+      - https://github.com/meta/meta-wearables-dat-ios/discussions/68
+  - id: microphone
+    group: Audio
+    label: Microphone audio
+    question: Can my code receive audio from the glasses microphones?
+    need: Hear the wearer
+    asked:
+      - https://github.com/even-realities/EvenDemoApp/issues/21
+  - id: speaker
+    group: Audio
+    label: Speaker output
+    question: Can my code play audio or speech through the glasses?
+    need: Speak to the wearer
+  - id: motion
+    group: Sensors and input
+    label: Head motion
+    question: Can my code read head motion or IMU data?
+    need: Read head motion
+    asked:
+      - https://github.com/meta/meta-wearables-dat-ios/discussions/84
+  - id: input
+    group: Sensors and input
+    label: Touch and buttons
+    question: Can my code receive touch, button or gesture events from the glasses?
+    need: React to taps and buttons
+    asked:
+      - https://github.com/meta/meta-wearables-dat-ios/discussions/71
+  - id: runtime
+    group: Running and shipping
+    label: Runs on the glasses
+    question: Can my code run on the glasses themselves, rather than only on a paired phone?
+    need: Run without my phone app
+    asked:
+      - https://github.com/even-realities/EvenDemoApp/issues/16
+      - https://github.com/meta/meta-wearables-dat-ios/discussions/142
+  - id: access
+    group: Running and shipping
+    label: Getting access
+    question: Can any developer start today, and what does it require (account, region, OS)?
+    need: Start today without approval
+    asked:
+      - https://github.com/meta/meta-wearables-dat-ios/discussions/150
+  - id: no_hardware
+    group: Running and shipping
+    label: Test without hardware
+    question: Can I build and test before I own the glasses?
+    need: Start before buying the glasses
+  - id: distribution
+    group: Running and shipping
+    label: Ship to users
+    question: Can I ship to the general public, and through what?
+    need: Ship to the public
+    asked:
+      - https://github.com/meta/meta-wearables-dat-ios/discussions/117

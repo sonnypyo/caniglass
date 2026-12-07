@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../../schema/device.schema.json
+id: xreal-one-pro
+name: XREAL One Pro
+maker: XREAL
+category: xr
+status: available
+released: "2025"
+homepage: https://www.xreal.com/
+hardware:
+  display: binocular
+  display_note: Tethered display glasses. They show the output of a phone, computer or console.
+  camera: false
+  microphone: true
+  speaker: true
+sdks:
+  - name: XREAL SDK
+    url: https://developer.xreal.com/
+    languages: [C#]
+    runs_on: phone
+capabilities:
+  display:
+    support: supported
+    note: Works as an external display for the host device, and XREAL SDK 3.0 targets it from Unity.
+    source: https://www.moguravr.com/xreal-eye-review/
+    evidence: reported
+    checked: "2026-12-07"
+  camera:
+    support: partial
+    note: Needs the separate XREAL Eye camera module. A camera API was reported as planned and 6DoF features were reported as locked in SDK 3.0.0.
+    source: https://www.moguravr.com/xreal-eye-review/
+    evidence: reported
+    checked: "2026-12-07"
+  microphone:
+    support: unknown
+  speaker:
+    support: unknown
+  imu:
+    support: unknown
+    note: The glasses do head tracking on their own chip. SDK access to pose data needs a source.
+  input:
+    support: unknown
+  on_device:
+    support: unknown
+    note: These are tethered glasses, so apps are expected to run on the host device. Needs a source.
+  sdk_access:
+    support: unknown
+  distribution:
+    support: unknown
+  open_source:
+    support: unknown

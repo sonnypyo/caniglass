@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../schema/device.schema.json
+id: even-realities-g2
+name: Even G2
+maker: Even Realities
+category: display
+status: available
+released: "2025-11"
+price_usd: 599
+homepage: https://www.evenrealities.com/
+hardware:
+  display: binocular
+  display_note: Micro-LED, 576 x 288 px per eye, monochrome green with 16 levels.
+  camera: false
+  microphone: true
+  speaker: false
+sdks:
+  - name: Even Hub SDK
+    url: https://hub.evenrealities.com/docs/get-started/overview
+    languages: [TypeScript, JavaScript, HTML, CSS]
+    runs_on: phone
+capabilities:
+  display:
+    support: supported
+    note: Plugins and Dashboard widgets render to both lenses through the Even Hub SDK.
+    source: https://hub.evenrealities.com/docs/get-started/overview
+    evidence: official
+    checked: "2026-12-07"
+  camera:
+    support: not_applicable
+    note: No camera on the glasses. Plugins can reach the phone camera and album when the user grants permission.
+  microphone:
+    support: supported
+    note: Four-mic array exposed as a single 16 kHz PCM stream.
+    source: https://hub.evenrealities.com/docs/get-started/overview
+    evidence: official
+    checked: "2026-12-07"
+  speaker:
+    support: not_applicable
+    note: No speaker on the glasses.
+  imu:
+    support: unknown
+    note: Even's enterprise SDK announcement mentions motion data. Not confirmed for the public Even Hub SDK.
+  input:
+    support: supported
+    note: Temple touchpads (press, double press, swipe up and down, long press) and the optional R1 ring.
+    source: https://hub.evenrealities.com/docs/get-started/overview
+    evidence: official
+    checked: "2026-12-07"
+  on_device:
+    support: unsupported
+    note: Your code lives on the phone. The glasses render and capture input.
+    source: https://hub.evenrealities.com/docs/get-started/overview
+    evidence: official
+    checked: "2026-12-07"
+  sdk_access:
+    support: supported
+    note: SDK, simulator and CLI are public npm packages under @evenrealities.
+    source: https://hub.evenrealities.com/docs/get-started/overview
+    evidence: official
+    checked: "2026-12-07"
+  distribution:
+    support: supported
+    note: Package an .ehpk, run beta testing, then submit the listing for review in the developer portal.
+    source: https://hub.evenrealities.com/docs/get-started/overview
+    evidence: official
+    checked: "2026-12-07"
+  open_source:
+    support: unknown

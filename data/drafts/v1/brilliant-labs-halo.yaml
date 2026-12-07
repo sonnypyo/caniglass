@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../schema/device.schema.json
+id: brilliant-labs-halo
+name: Halo
+maker: Brilliant Labs
+category: display
+status: preorder
+status_note: Reported to be shipping in batches during 2026. Current availability has not been checked.
+price_usd: 299
+homepage: https://brilliant.xyz/
+hardware:
+  display: monocular
+  display_note: Color micro-display.
+  camera: true
+  microphone: true
+  speaker: true
+sdks:
+  - name: Brilliant SDK
+    url: https://github.com/brilliantlabsAR/brilliant_sdk
+    languages: [Lua]
+    runs_on: glasses
+capabilities:
+  display:
+    support: supported
+    note: User Lua scripts draw to the display through the frame.* API.
+    source: https://zephyrproject.org/portfolio/halo-smartglasses/
+    evidence: reported
+    checked: "2026-12-07"
+  camera:
+    support: unknown
+    note: The hardware has a low-power optical sensor and community members report capturing video. The API has not been confirmed here.
+  microphone:
+    support: unknown
+    note: The SDK is reported to expose audio functions. Not confirmed against the docs.
+  speaker:
+    support: unknown
+    note: Bone-conduction audio hardware. API access not confirmed.
+  imu:
+    support: unknown
+    note: The SDK is reported to expose IMU functions. Not confirmed against the docs.
+  input:
+    support: unknown
+  on_device:
+    support: supported
+    note: The firmware runs Zephyr RTOS with a Lua runtime for on-device apps.
+    source: https://github.com/brilliantlabsAR/halo-firmware
+    evidence: official
+    checked: "2026-12-07"
+  sdk_access:
+    support: supported
+    note: The SDK monorepo is public on GitHub under BSD-3-Clause.
+    source: https://github.com/brilliantlabsAR/brilliant_sdk
+    evidence: official
+    checked: "2026-12-07"
+  distribution:
+    support: unknown
+  open_source:
+    support: supported
+    note: Firmware and SDK repositories are public. Check each repository for its license.
+    source: https://github.com/orgs/brilliantlabsAR/repositories
+    evidence: official
+    checked: "2026-12-07"

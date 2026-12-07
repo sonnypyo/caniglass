@@ -1,0 +1,44 @@
+name: Check quotes against sources
+
+on:
+  schedule:
+    - cron: "0 4 1 * *" # monthly
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check every quote
+        id: check
+        run: |
+          set +e
+          npm run --silent check-sources -- --write > report.txt 2>&1
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat report.txt
+      - name: Record the result
+        run: |
+          if ! git diff --quiet data/source-check.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: record source check" data/source-check.json
+            git push
+          fi
+      - name: Update the single report issue
+        if: steps.check.outputs.status != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "Some quotes were not found on their source pages. A quote missing twice in a row is flagged on the site."; echo; echo '```'; grep -A2 '✕ ' report.txt | head -150; tail -3 report.txt; echo '```'; } > body.md
+          number=$(gh issue list --state open --search "Source check report in:title" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then gh issue comment "$number" --body-file body.md; else gh issue create --title "Source check report" --body-file body.md; fi

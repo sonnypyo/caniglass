@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../../schema/device.schema.json
+#
+# Copy to data/devices/<device-id>.yaml. See CONTRIBUTING.md.
+# Every question needs a quoted vendor sentence, or answer: not_documented with the pages you searched.
+id: your-device-id                 # lowercase with dashes, same as the file name
+name: Device Name
+maker: Company
+kind: display glasses              # display glasses | camera glasses
+homepage: https://example.com/
+docs: https://example.com/docs/
+# versions:
+#   Example SDK: "1.0.0"
+checked: "2026-12-07"              # the day you read the sources
+# note: One or two sentences on how development works on this device.
+
+questions:
+  display_draw: &todo
+    answer: not_documented
+    summary: Not filled in yet.
+    not_found:
+      - what: Replace this cell with a quoted answer.
+        searched:
+          - https://example.com/docs/
+  display_pixels: *todo
+  camera_frames: *todo
+  camera_photo: *todo
+  microphone: *todo
+  speaker: *todo
+  motion: *todo
+  input: *todo
+  runtime: *todo
+  access: *todo
+  no_hardware: *todo
+  distribution: *todo
+
+# gotchas:
+#   - text: What bites developers, in your words.
+#     quote: "The vendor sentence that backs it."
+#     source: https://example.com/docs/page/

@@ -1,0 +1,579 @@
+{
+  "checked": "2026-12-07",
+  "total": 143,
+  "failures": 0,
+  "quotes": {
+    "meta-ray-ban-display/display_draw/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/display_draw/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/input/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/input/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/runtime/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/gotcha4": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/display_draw/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/display_pixels/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/speaker/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/motion/fact3": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/runtime/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/no_hardware/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/no_hardware/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/camera_frames/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/microphone/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/microphone/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/microphone/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/speaker/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/runtime/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/gotcha2": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/display_draw/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/display_pixels/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/camera_frames/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/microphone/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/microphone/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/microphone/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/speaker/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/input/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/runtime/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/gotcha2": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/camera_frames/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/camera_frames/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/camera_frames/fact3": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/camera_frames/conflict0a": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/gotcha1": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/camera_frames/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/camera_frames/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/camera_frames/fact3": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/camera_frames/conflict0a": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/gotcha1": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/camera_frames/conflict0b": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/distribution/fact3": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/gotcha3": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/camera_frames/conflict0b": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/distribution/fact3": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/gotcha3": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/camera_photo/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/camera_photo/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/camera_photo/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/camera_photo/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/camera_photo/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/camera_photo/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/motion/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/motion/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/motion/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/motion/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/motion/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/motion/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/input/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/access/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/access/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/access/conflict0a": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/no_hardware/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/distribution/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/camera_frames/fact4": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/access/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/access/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/access/conflict0a": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/distribution/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/access/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/distribution/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/access/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/distribution/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/access/fact3": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/access/fact3": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/access/fact4": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/access/fact5": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/access/fact4": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/access/fact5": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/access/conflict0b": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/access/conflict0b": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/distribution/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/distribution/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/gotcha0": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/gotcha0": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/gotcha5": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/no_hardware/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/no_hardware/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/no_hardware/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/display_draw/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/display_draw/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/display_pixels/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/display_pixels/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/display_pixels/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/microphone/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/speaker/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/input/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/input/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/runtime/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/access/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/access/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/distribution/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/camera_frames/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/camera_frames/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/camera_photo/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/camera_photo/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/distribution/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/distribution/fact3": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/microphone/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/motion/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/motion/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/runtime/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/access/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/no_hardware/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/no_hardware/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/no_hardware/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/no_hardware/fact3": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/gotcha2": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/distribution/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/gotcha0": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/gotcha1": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/display_draw/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/display_pixels/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/camera_frames/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/camera_photo/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/microphone/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/motion/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/input/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/input/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/gotcha1": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/camera_frames/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/camera_photo/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/speaker/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/runtime/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/gotcha0": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/runtime/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/access/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/distribution/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/distribution/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/no_hardware/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/distribution/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/distribution/fact3": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/gotcha2": {
+      "ok": true,
+      "misses": 0
+    }
+  }
+}

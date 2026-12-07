@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=../../schema/device.schema.json
+id: mentra-live
+name: Mentra Live
+maker: Mentra
+category: camera
+status: available
+homepage: https://mentraglass.com/
+hardware:
+  display: none
+  camera: true
+  microphone: true
+  speaker: true
+sdks:
+  - name: Mentra Bluetooth SDK
+    url: https://docs.mentraglass.com/bluetooth-sdk/overview
+    languages: [Kotlin, Swift, TypeScript]
+    runs_on: phone
+  - name: Mentra Miniapp SDK
+    url: https://docs.mentraglass.com/app-devs/getting-started/overview
+    languages: [TypeScript]
+    runs_on: phone
+capabilities:
+  display:
+    support: not_applicable
+    note: No display.
+  camera:
+    support: supported
+    note: 1080p camera with photo, gallery, video recording and streaming.
+    source: https://docs.mentraglass.com/bluetooth-sdk/hardware
+    evidence: official
+    checked: "2026-12-07"
+  microphone:
+    support: supported
+    note: PCM and LC3 audio, plus local transcription.
+    source: https://docs.mentraglass.com/bluetooth-sdk/hardware
+    evidence: official
+    checked: "2026-12-07"
+  speaker:
+    support: supported
+    note: Speaker playback through the Bluetooth SDK.
+    source: https://docs.mentraglass.com/bluetooth-sdk/hardware
+    evidence: official
+    checked: "2026-12-07"
+  imu:
+    support: unknown
+    note: Head-up events are exposed as input. Raw IMU access on Mentra Live is not confirmed.
+  input:
+    support: supported
+    note: Button (press, double press, long press), touch, head-up and switch events.
+    source: https://docs.mentraglass.com/bluetooth-sdk/hardware
+    evidence: official
+    checked: "2026-12-07"
+  on_device:
+    support: unsupported
+    note: Both documented SDKs run on the phone. Custom firmware has not been checked.
+    source: https://docs.mentraglass.com/app-devs/getting-started/overview
+    evidence: official
+    checked: "2026-12-07"
+  sdk_access:
+    support: supported
+    note: Public npm packages and docs. The Miniapp SDK is in beta, so its APIs may change.
+    source: https://docs.mentraglass.com/app-devs/getting-started/overview
+    evidence: official
+    checked: "2026-12-07"
+  distribution:
+    support: supported
+    note: Host a miniapp at an HTTPS URL and share the link, or get it listed in the Mentra Miniapp Store.
+    source: https://docs.mentraglass.com/app-devs/getting-started/overview
+    evidence: official
+    checked: "2026-12-07"
+  open_source:
+    support: supported
+    note: MentraOS is published under Apache-2.0.
+    source: https://github.com/Mentra-Community/MentraOS
+    evidence: official
+    checked: "2026-12-07"

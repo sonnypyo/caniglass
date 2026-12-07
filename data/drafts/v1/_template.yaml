@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../../schema/device.schema.json
+#
+# Copy this file to data/devices/<device-id>.yaml and fill in what you know.
+# "unknown" is a fine answer. Anything else needs source, evidence and checked.
+id: your-device-id            # lowercase with dashes, same as the file name
+name: Device Name
+maker: Company
+category: display             # display | camera | xr
+status: available             # available | preorder | announced | devkit | discontinued
+# status_note: Anything worth knowing about availability.
+# released: "2026-01"         # YYYY or YYYY-MM, in quotes
+# price_usd: 499
+# homepage: https://example.com/
+hardware:
+  display: monocular          # none | monocular | binocular
+  # display_note: Resolution, color, field of view.
+  camera: true
+  microphone: true
+  speaker: true
+# sdks:
+#   - name: Example SDK
+#     url: https://example.com/docs
+#     languages: [Kotlin, Swift]
+#     runs_on: phone          # phone | glasses | cloud | computer
+capabilities:
+  display:
+    support: unknown
+    # A filled-in claim looks like this:
+    # support: supported      # supported | partial | unsupported | unknown | not_applicable
+    # note: What a developer can and cannot do, in one or two sentences.
+    # source: https://example.com/docs/display
+    # evidence: official      # official | reported | tested
+    # tested_by: "@your-handle"   # only when evidence is tested
+    # checked: "2026-12-07"
+  camera:
+    support: unknown
+  microphone:
+    support: unknown
+  speaker:
+    support: unknown
+  imu:
+    support: unknown
+  input:
+    support: unknown
+  on_device:
+    support: unknown
+  sdk_access:
+    support: unknown
+  distribution:
+    support: unknown
+  open_source:
+    support: unknown

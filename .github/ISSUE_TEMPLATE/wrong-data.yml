@@ -1,0 +1,30 @@
+name: Something in the table is wrong
+description: A cell is wrong or out of date. (Editing the file directly is even faster, see CONTRIBUTING.md.)
+labels: [data]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      placeholder: Even G2
+    validations:
+      required: true
+  - type: input
+    id: cell
+    attributes:
+      label: Which question
+      placeholder: Live camera frames
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What is actually true
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Vendor page that says so, or "tested on my device"
+    validations:
+      required: true

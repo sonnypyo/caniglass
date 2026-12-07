@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../../schema/device.schema.json
+id: rayneo-x3-pro
+name: RayNeo X3 Pro
+maker: RayNeo
+category: display
+status: available
+price_usd: 1299
+homepage: https://www.rayneo.com/
+hardware:
+  display: binocular
+  display_note: Full-color micro-LED waveguide display.
+  camera: true
+  microphone: true
+  speaker: true
+sdks:
+  - name: RayNeo Android SDK and Unity ARDK
+    url: https://www.qualcomm.com/developer/project/get-started-with-rayneo-x3-pro-ar-development
+    languages: [Kotlin, Java, C#]
+    runs_on: glasses
+capabilities:
+  display:
+    support: supported
+    note: Android apps run on the glasses and draw to the display. A reviewer reports that most sideloaded APKs run.
+    source: https://9to5toys.com/2026/01/27/tested-rayneo-x3-pro-glasses/
+    evidence: reported
+    checked: "2026-12-07"
+  camera:
+    support: unknown
+    note: The hardware has a 12 MP camera. Third-party API access has not been confirmed here.
+  microphone:
+    support: unknown
+  speaker:
+    support: unknown
+  imu:
+    support: unknown
+  input:
+    support: unknown
+  on_device:
+    support: supported
+    note: Standalone Android device. Qualcomm's guide covers ADB connection and deployment with the Android SDK or the Unity ARDK.
+    source: https://www.qualcomm.com/developer/project/get-started-with-rayneo-x3-pro-ar-development
+    evidence: reported
+    checked: "2026-12-07"
+  sdk_access:
+    support: unknown
+    note: Android and Unity SDKs exist. Whether downloading them needs registration or approval has not been checked.
+  distribution:
+    support: partial
+    note: Sideloading over ADB works after enabling developer mode. A public store path for third-party apps has not been confirmed.
+    source: https://biggthed.substack.com/p/rayneo-x3pro-sideload-apps-using
+    evidence: reported
+    checked: "2026-12-07"
+  open_source:
+    support: unknown

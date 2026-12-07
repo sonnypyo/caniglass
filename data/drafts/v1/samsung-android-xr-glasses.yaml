@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../../schema/device.schema.json
+id: samsung-android-xr-glasses
+name: Android XR glasses (Warby Parker, Gentle Monster)
+maker: Samsung
+category: camera
+status: preorder
+status_note: Preorders reported from November 2026 with deliveries expected in December 2026, first in the US and South Korea. This first model is reported to have no display.
+released: "2026"
+price_usd: 395
+homepage: https://developer.android.com/develop/xr/devices
+hardware:
+  display: none
+  camera: true
+  microphone: true
+  speaker: true
+sdks:
+  - name: Jetpack XR SDK
+    url: https://developer.android.com/develop/xr/jetpack-xr-sdk
+    languages: [Kotlin]
+    runs_on: phone
+capabilities:
+  display:
+    support: not_applicable
+    note: The first model is reported as audio and camera glasses with no display.
+  camera:
+    support: supported
+    note: Google's docs for the audio and display glasses device class say apps can access the camera. Not yet confirmed on this specific model.
+    source: https://developer.android.com/develop/xr/devices
+    evidence: official
+    checked: "2026-12-07"
+  microphone:
+    support: supported
+    note: Google's docs for the audio and display glasses device class say apps can access the microphones. Not yet confirmed on this specific model.
+    source: https://developer.android.com/develop/xr/devices
+    evidence: official
+    checked: "2026-12-07"
+  speaker:
+    support: unknown
+    note: The device class has built-in speakers. API details need a source.
+  imu:
+    support: unknown
+  input:
+    support: supported
+    note: Google's docs for the device class list the touchpad among the hardware apps can access. Not yet confirmed on this specific model.
+    source: https://developer.android.com/develop/xr/devices
+    evidence: official
+    checked: "2026-12-07"
+  on_device:
+    support: unknown
+    note: Whether app code runs on the glasses or is projected from the phone needs a source.
+  sdk_access:
+    support: partial
+    note: The Android XR SDK is in developer preview (Developer Preview 4 was announced in May 2026).
+    source: https://android-developers.googleblog.com/2026/05/android-xr-sdk-developer-preview-4-updates.html
+    evidence: official
+    checked: "2026-12-07"
+  distribution:
+    support: unknown
+  open_source:
+    support: unknown

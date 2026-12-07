@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sonnypyo.github.io/caniglass/schema/device.schema.json",
+  "title": "Can I Glass? device (schema version 2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "maker", "kind", "checked", "questions"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Same as the file name without .yaml." },
+    "name": { "type": "string", "minLength": 2 },
+    "maker": { "type": "string", "minLength": 2 },
+    "kind": { "enum": ["display glasses", "camera glasses"], "description": "display glasses have a heads-up display. camera glasses have a camera and audio but no display." },
+    "homepage": { "type": "string", "format": "uri" },
+    "docs": { "type": "string", "format": "uri", "description": "Where the vendor's developer docs start." },
+    "versions": { "type": "object", "additionalProperties": { "type": "string" }, "description": "SDK versions current when the file was checked, one per SDK." },
+    "checked": { "type": "string", "format": "date", "description": "Day the whole file was last read against the sources." },
+    "note": { "type": "string", "maxLength": 300 },
+    "questions": { "type": "object", "additionalProperties": { "$ref": "#/definitions/cell" } },
+    "gotchas": { "type": "array", "items": { "$ref": "#/definitions/gotcha" } }
+  },
+  "definitions": {
+    "quote": { "type": "string", "minLength": 8, "description": "Verbatim from the source, 25 words or fewer." },
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quote", "source"],
+      "properties": {
+        "quote": { "$ref": "#/definitions/quote" },
+        "source": { "type": "string", "format": "uri" },
+        "source_updated": { "type": "string", "format": "date", "description": "The 'updated' date printed on the page, if any." }
+      }
+    },
+    "gotcha": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "quote", "source"],
+      "properties": {
+        "text": { "type": "string", "maxLength": 240 },
+        "quote": { "$ref": "#/definitions/quote" },
+        "source": { "type": "string", "format": "uri" }
+      }
+    },
+    "cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["answer", "summary"],
+      "properties": {
+        "answer": {
+          "description": "supported = a vendor source says it works. partial = works with a real limit, or the source only points at it. unsupported = a vendor source says no. no_hardware = the device lacks the part. info = an informational answer. not_documented = looked and found nothing (needs not_found). conflicting = vendor sources disagree (needs conflicts).",
+          "enum": ["supported", "partial", "unsupported", "no_hardware", "info", "not_documented", "conflicting"]
+        },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 260, "description": "One or two sentences. Every clause must be covered by a quote under facts." },
+        "facts": { "type": "array", "items": { "$ref": "#/definitions/fact" }, "maxItems": 6 },
+        "how": { "type": "string", "format": "uri", "description": "Vendor API page or official sample for this capability, if one exists." },
+        "inferred": { "type": "array", "items": { "type": "string" }, "description": "Conclusions the maintainers draw beyond the quotes. Shown labelled as interpretation." },
+        "unread": { "type": "array", "items": { "type": "string" }, "description": "Details where a relevant page is known but has not been read yet. Not a claim." },
+        "not_found": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["what", "searched"],
+            "properties": {
+              "what": { "type": "string" },
+              "searched": { "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } }
+            }
+          }
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["topic", "a", "b"],
+            "properties": {
+              "topic": { "type": "string" },
+              "a": { "$ref": "#/definitions/fact" },
+              "b": { "$ref": "#/definitions/fact" },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "recheck_after": { "type": "string", "format": "date", "description": "For time-bound facts such as a policy with a start date." },
+        "tested": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["by", "date", "proof"],
+          "properties": {
+            "by": { "type": "string", "pattern": "^@[A-Za-z0-9-]+$" },
+            "date": { "type": "string", "format": "date" },
+            "firmware": { "type": "string" },
+            "result": { "type": "string", "maxLength": 240 },
+            "proof": { "type": "string", "format": "uri", "description": "Pull request or issue that holds the log, screenshot or video." }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../../schema/device.schema.json
+id: rokid-glasses
+name: Rokid Glasses
+maker: Rokid
+category: display
+status: available
+homepage: https://global.rokid.com/
+hardware:
+  display: binocular
+  display_note: Micro-LED waveguide display.
+  camera: true
+  microphone: true
+  speaker: true
+sdks:
+  - name: Rokid CXR SDKs (CXR-L, CXR-S, CXR-M)
+    url: https://github.com/Anezium/awesome-rokid
+    languages: [Kotlin]
+    runs_on: phone
+capabilities:
+  display:
+    support: partial
+    note: Custom pages are reported through the glasses-side CXR-S SDK on the public CXR-L route, which goes through the Hi Rokid app. Some scenes are reported as CXR-M (business contract) only.
+    source: https://github.com/Anezium/awesome-rokid
+    evidence: reported
+    checked: "2026-12-07"
+  camera:
+    support: partial
+    note: Photo and video capture are reported through the phone-side CXR-M SDK, which is reported to need a business agreement.
+    source: https://developer.aliyun.com/article/1690327
+    evidence: reported
+    checked: "2026-12-07"
+  microphone:
+    support: partial
+    note: Audio stream from the glasses is reported through the phone-side CXR-M SDK, which is reported to need a business agreement.
+    source: https://developer.aliyun.com/article/1690327
+    evidence: reported
+    checked: "2026-12-07"
+  speaker:
+    support: unknown
+  imu:
+    support: unknown
+  input:
+    support: unknown
+    note: Button events are reported through CXR-S. Needs a source.
+  on_device:
+    support: unknown
+    note: CXR-S is described as a glasses-side SDK. Whether third-party code actually executes on the glasses needs confirmation.
+  sdk_access:
+    support: partial
+    note: The public route (CXR-L) is reported to be more limited than CXR-M, which is reported as business-only.
+    source: https://github.com/Anezium/awesome-rokid
+    evidence: reported
+    checked: "2026-12-07"
+  distribution:
+    support: unknown
+  open_source:
+    support: unknown

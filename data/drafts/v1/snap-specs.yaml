@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../../schema/device.schema.json
+id: snap-specs
+name: Specs (2026)
+maker: Snap
+category: xr
+status: preorder
+status_note: Announced in June 2026 with launch planned for fall 2026 in the US, UK and France. Current availability has not been checked.
+released: "2026"
+price_usd: 2195
+homepage: https://www.spectacles.com/
+hardware:
+  display: binocular
+  display_note: See-through AR display.
+  camera: true
+  microphone: true
+  speaker: true
+sdks:
+  - name: Lens Studio
+    url: https://ar.snap.com/download
+    languages: [TypeScript, JavaScript]
+    runs_on: glasses
+capabilities:
+  display:
+    support: supported
+    note: Lenses built in Lens Studio run on the glasses. Snap says existing Lenses carry over to Specs.
+    source: https://newsroom.snap.com/lens-fest-2025
+    evidence: reported
+    checked: "2026-12-07"
+  camera:
+    support: supported
+    note: Documented for Spectacles (2024) through CameraModule, behind a user-data permission. Re-verify against the newer Specs docs at docs.lensstudio.com.
+    source: https://developers.snap.com/spectacles/permission-privacy/overview
+    evidence: official
+    checked: "2026-12-07"
+  microphone:
+    support: supported
+    note: Documented for Spectacles (2024) through MicrophoneAudioProvider and VoiceMLModule. Re-verify against the newer Specs docs.
+    source: https://developers.snap.com/spectacles/permission-privacy/overview
+    evidence: official
+    checked: "2026-12-07"
+  speaker:
+    support: unknown
+    note: A TextToSpeechModule is documented for Spectacles (2024). General audio playback has not been confirmed here.
+  imu:
+    support: supported
+    note: Device tracking is documented for Spectacles (2024) through DeviceTracking. Re-verify against the newer Specs docs.
+    source: https://developers.snap.com/spectacles/permission-privacy/overview
+    evidence: official
+    checked: "2026-12-07"
+  input:
+    support: unknown
+    note: Hand tracking is widely reported as the main input. Needs a source.
+  on_device:
+    support: supported
+    note: Lenses run on the glasses under Snap OS.
+    source: https://newsroom.snap.com/lens-fest-2025
+    evidence: reported
+    checked: "2026-12-07"
+  sdk_access:
+    support: unknown
+    note: Lens Studio is a free download. A Specs developer account sign-in is reported, and what an unverified account can do needs checking.
+  distribution:
+    support: unknown
+    note: Snap has announced in-Lens purchases through Commerce Kit at launch. The publishing and review process for Specs needs a source.
+  open_source:
+    support: unknown

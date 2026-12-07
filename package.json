@@ -1,0 +1,23 @@
+{
+  "name": "caniglass",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Can I build it on smart glasses? A community-verified developer compatibility table.",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:sonnypyo/caniglass",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/validate.mjs && node scripts/build.mjs",
+    "serve": "python3 -m http.server 4173 --directory dist",
+    "check-sources": "node scripts/check-sources.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "yaml": "^2.9.1"
+  }
+}

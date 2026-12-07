@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Can I Glass? probe. Reports what a Web App can reach on the glasses it runs on.">
+<meta name="mrbd-web-app-capable" content="yes">
+<title>Can I Glass? probe</title>
+<style>
+  /* Additive display: unlit black canvas, bounded surfaces, state shown by shape and text as well as color. */
+  * { box-sizing: border-box; }
+  html, body { inline-size: 100%; block-size: 100%; margin: 0; }
+  body { background: #000; color: #fff; font: 600 20px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+  #app { inline-size: 100%; block-size: 100%; display: flex; flex-direction: column; padding: 14px; gap: 10px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  h1 { margin: 0; font-size: 24px; }
+  #step { font-size: 16px; color: #bbb; white-space: nowrap; }
+  main { flex: 1; min-block-size: 0; overflow: hidden; border: 2px solid #666; border-radius: 12px; padding: 12px 14px; }
+  nav { display: flex; gap: 10px; }
+  button { flex: 1; padding: 10px 8px; border: 2px solid #fff; border-radius: 10px; background: #000; color: #fff; font: inherit; font-size: 18px; }
+  button:focus-visible, button:focus { outline: none; background: #fff; color: #000; border-style: double; border-width: 6px; padding: 6px 4px; }
+  .rows { margin: 0; padding: 0; list-style: none; font-size: 18px; }
+  .rows li { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; border-bottom: 1px solid #333; }
+  .rows b { text-align: right; overflow-wrap: anywhere; }
+  .yes::before { content: "✓ "; } .no::before { content: "✕ "; } .na::before { content: "? "; }
+  .no, .na { color: #ccc; font-weight: 500; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .actions button { flex: 1 1 40%; font-size: 17px; padding: 8px 6px; }
+  .swatches { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; block-size: 46px; margin: 8px 0; }
+  .swatches span { border: 1px solid #555; border-radius: 4px; }
+  .sizes span { display: inline-block; margin-right: 12px; }
+  p { margin: 4px 0; }
+  .small { font-size: 15px; color: #bbb; font-weight: 500; }
+  pre { margin: 0; font: 500 14.5px/1.28 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #log { font-size: 16px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header><h1 id="title">Probe</h1><span id="step"></span></header>
+  <main id="view" aria-live="polite"></main>
+  <nav>
+    <button id="prev" type="button">◀ Back</button>
+    <button id="next" type="button">Next ▶</button>
+  </nav>
+</div>
+<script>
+// Can I Glass? probe v1. Runs entirely on the device. Sends nothing anywhere.
+// Open it on the glasses, step through the pages, and record the last page as evidence.
+const PROBE_VERSION = 'probe-v1';
+const R = {};                       // results, keyed by short names used in the report
+const view = document.getElementById('view');
+const yesNo = (ok) => (ok ? 'yes' : 'no');
+const row = (label, value, cls = '') => `<li><span>${label}</span><b class="${cls}">${value}</b></li>`;
+const flag = (label, ok) => row(label, ok ? 'yes' : 'no', ok ? 'yes' : 'no');
+
+function detect() {
+  R.viewport = `${window.innerWidth}x${window.innerHeight}`;
+  R.screen = `${screen.width}x${screen.height}`;
+  R.dpr = window.devicePixelRatio;
+  R.colorDepth = screen.colorDepth;
+  const chrome = navigator.userAgent.match(/Chrom(?:e|ium)\/(\d+)/);
+  R.chromium = chrome ? chrome[1] : 'unknown';
+  R.api = {
+    deviceMotion: 'DeviceMotionEvent' in window,
+    deviceOrientation: 'DeviceOrientationEvent' in window,
+    motionPermission: typeof window.DeviceMotionEvent?.requestPermission === 'function',
+    geolocation: 'geolocation' in navigator,
+    battery: typeof navigator.getBattery === 'function',
+    speech: 'speechSynthesis' in window,
+    getUserMedia: typeof navigator.mediaDevices?.getUserMedia === 'function',
+    serviceWorker: 'serviceWorker' in navigator,
+    cacheStorage: 'caches' in window,
+    localStorage: (() => { try { localStorage.setItem('cig', '1'); localStorage.removeItem('cig'); return true; } catch { return false; } })(),
+    webgl: (() => { try { return Boolean(document.createElement('canvas').getContext('webgl')); } catch { return false; } })(),
+    webAudio: 'AudioContext' in window || 'webkitAudioContext' in window,
+    webBluetooth: 'bluetooth' in navigator,
+    webSocket: 'WebSocket' in window,
+    vibrate: typeof navigator.vibrate === 'function',
+  };
+}
+
+// ---------- pages ----------
+
+const pages = [
+  {
+    title: 'Display',
+    render: () => `
+      <ul class="rows">
+        ${row('Viewport', R.viewport)}${row('Screen', R.screen)}${row('Pixel ratio', R.dpr)}
+        ${row('Color depth', `${R.colorDepth} bit`)}${row('Chromium', R.chromium)}
+      </ul>
+      <div class="swatches" aria-hidden="true">
+        <span style="background:#fff"></span><span style="background:#bfbfbf"></span><span style="background:#808080"></span><span style="background:#404040"></span>
+        <span style="background:#f00"></span><span style="background:#0f0"></span><span style="background:#00f"></span>
+      </div>
+      <p class="sizes"><span style="font-size:12px">12px</span><span style="font-size:14px">14px</span><span style="font-size:16px">16px</span><span style="font-size:20px">20px</span><span style="font-size:28px">28px</span></p>
+      <p class="small">Note which grey steps and which text sizes you can actually see on the lens.</p>`,
+  },
+  {
+    title: 'Web APIs present',
+    render: () => `<ul class="rows">${[
+      ['Motion events', 'deviceMotion'], ['Orientation events', 'deviceOrientation'], ['Geolocation', 'geolocation'],
+      ['Battery', 'battery'], ['Speech synthesis', 'speech'], ['Camera or mic (getUserMedia)', 'getUserMedia'],
+      ['Service worker', 'serviceWorker'], ['Local storage', 'localStorage'], ['WebGL', 'webgl'],
+      ['Web Audio', 'webAudio'], ['Web Bluetooth', 'webBluetooth'], ['Vibration', 'vibrate'],
+    ].map(([label, key]) => flag(label, R.api[key])).join('')}</ul>
+    <p class="small">"Present" means the API exists. The next pages try to use it.</p>`,
+  },
+  {
+    title: 'Motion and battery',
+    render: () => `
+      <div class="actions"><button type="button" data-run="motion">Measure motion 3 s</button><button type="button" data-run="battery">Read battery</button></div>
+      <ul class="rows">
+        ${row('Motion permission', R.motionPermission ?? 'not tried', 'na')}
+        ${row('Motion events per second', R.motionHz ?? 'not tried', 'na')}
+        ${row('Acceleration values', R.motionAccel ?? 'not tried', 'na')}
+        ${row('Rotation rate values', R.motionGyro ?? 'not tried', 'na')}
+        ${row('Orientation values', R.orientation ?? 'not tried', 'na')}
+        ${row('Battery', R.battery ?? 'not tried', 'na')}
+      </ul>`,
+  },
+  {
+    title: 'Camera, mic, speech',
+    render: () => `
+      <div class="actions">
+        <button type="button" data-run="camera">Try camera</button><button type="button" data-run="mic">Try microphone</button>
+        <button type="button" data-run="speak">Speak a sentence</button><button type="button" data-run="location">Try location</button>
+      </div>
+      <ul class="rows">
+        ${row('Camera', R.camera ?? 'not tried', 'na')}${row('Microphone', R.mic ?? 'not tried', 'na')}
+        ${row('Speech', R.speech ?? 'not tried', 'na')}${row('Location', R.location ?? 'not tried', 'na')}
+      </ul>
+      <p class="small">An error name here is a result too. Write down whether you heard the speech.</p>`,
+  },
+  {
+    title: 'Input',
+    render: () => `
+      <p class="small">Use the touchpad, the band, and any button. Each event the page receives is listed. Move focus to Back or Next to leave.</p>
+      <ul class="rows" id="log">${(R.inputLog ?? []).map((e) => row(e.type, e.detail)).join('') || row('Waiting for input', '')}</ul>`,
+  },
+  {
+    title: 'Report',
+    render: () => `<pre>${report()}</pre><p class="small">Record this screen with the Meta AI app's display recording and attach it to a pull request.</p>`,
+  },
+];
+
+function report() {
+  const apis = Object.entries(R.api).map(([k, v]) => `${k}:${v ? 'Y' : 'N'}`).join(' ');
+  const inputs = [...new Set((R.inputLog ?? []).map((e) => `${e.type}:${e.detail}`))].slice(0, 12).join(' ') || 'none seen';
+  return [
+    `${PROBE_VERSION} ${new Date().toISOString().slice(0, 16)}Z`,
+    `viewport ${R.viewport} screen ${R.screen} dpr ${R.dpr} depth ${R.colorDepth} chromium ${R.chromium}`,
+    apis,
+    `motion perm:${R.motionPermission ?? '-'} hz:${R.motionHz ?? '-'} accel:${R.motionAccel ?? '-'} gyro:${R.motionGyro ?? '-'} orient:${R.orientation ?? '-'}`,
+    `battery ${R.battery ?? '-'} | camera ${R.camera ?? '-'} | mic ${R.mic ?? '-'}`,
+    `speech ${R.speech ?? '-'} | location ${R.location ?? '-'}`,
+    `input ${inputs}`,
+  ].join('\n');
+}
+
+// ---------- active tests ----------
+
+const errName = (e) => (e && e.name) || 'Error';
+
+const tests = {
+  async motion() {
+    const owner = [window.DeviceMotionEvent, window.DeviceOrientationEvent].find((c) => typeof c?.requestPermission === 'function');
+    try { R.motionPermission = owner ? await owner.requestPermission() : 'no prompt needed'; } catch (e) { R.motionPermission = errName(e); }
+    let count = 0; let accel = false; let gyro = false; let orient = false;
+    const onMotion = (e) => {
+      count += 1;
+      if (e.accelerationIncludingGravity?.x != null || e.acceleration?.x != null) accel = true;
+      if (e.rotationRate?.alpha != null) gyro = true;
+    };
+    const onOrient = (e) => { if (e.alpha != null || e.beta != null) orient = true; };
+    window.addEventListener('devicemotion', onMotion);
+    window.addEventListener('deviceorientation', onOrient);
+    R.motionHz = 'measuring…'; draw();
+    await new Promise((done) => setTimeout(done, 3000));
+    window.removeEventListener('devicemotion', onMotion);
+    window.removeEventListener('deviceorientation', onOrient);
+    R.motionHz = Math.round(count / 3);
+    R.motionAccel = yesNo(accel); R.motionGyro = yesNo(gyro); R.orientation = yesNo(orient);
+  },
+  async battery() {
+    try { const b = await navigator.getBattery(); R.battery = `${Math.round(b.level * 100)}% ${b.charging ? 'charging' : 'not charging'}`; }
+    catch (e) { R.battery = errName(e); }
+  },
+  async camera() { R.camera = await tryMedia({ video: true }, 'video'); },
+  async mic() { R.mic = await tryMedia({ audio: true }, 'audio'); },
+  async speak() {
+    if (!('speechSynthesis' in window)) { R.speech = 'API missing'; return; }
+    R.speech = await new Promise((done) => {
+      const u = new SpeechSynthesisUtterance('This is a speech test from the glasses.');
+      const timer = setTimeout(() => done(`no event in 8 s, voices ${speechSynthesis.getVoices().length}`), 8000);
+      u.onend = () => { clearTimeout(timer); done(`ended normally, voices ${speechSynthesis.getVoices().length}`); };
+      u.onerror = (e) => { clearTimeout(timer); done(`error ${e.error}`); };
+      speechSynthesis.speak(u);
+    });
+  },
+  async location() {
+    if (!('geolocation' in navigator)) { R.location = 'API missing'; return; }
+    R.location = await new Promise((done) => navigator.geolocation.getCurrentPosition(
+      (p) => done(`fix received, accuracy ${Math.round(p.coords.accuracy)} m`),   // coordinates are deliberately not shown
+      (e) => done(['', 'PERMISSION_DENIED', 'POSITION_UNAVAILABLE', 'TIMEOUT'][e.code] || 'error'),
+      { timeout: 10000 },
+    ));
+  },
+};
+
+async function tryMedia(constraints, kind) {
+  if (typeof navigator.mediaDevices?.getUserMedia !== 'function') return 'API missing';
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia(constraints);
+    const track = stream.getTracks()[0];
+    const s = track.getSettings();
+    const detail = kind === 'video' ? `${s.width}x${s.height}@${Math.round(s.frameRate || 0)}` : `${s.sampleRate || '?'} Hz`;
+    stream.getTracks().forEach((t) => t.stop());
+    return `granted ${detail}`;
+  } catch (e) { return errName(e); }
+}
+
+// ---------- shell ----------
+
+let index = 0;
+function draw() {
+  const page = pages[index];
+  document.getElementById('title').textContent = page.title;
+  document.getElementById('step').textContent = `${index + 1} / ${pages.length}`;
+  view.innerHTML = page.render();
+  document.getElementById('prev').disabled = index === 0;
+  document.getElementById('next').textContent = index === pages.length - 1 ? 'Start over ▶' : 'Next ▶';
+}
+function go(delta) { index = (index + delta + pages.length) % pages.length; draw(); document.getElementById('next').focus(); }
+
+document.getElementById('prev').addEventListener('click', () => go(-1));
+document.getElementById('next').addEventListener('click', () => go(1));
+view.addEventListener('click', async (event) => {
+  const name = event.target.closest('button')?.dataset.run;
+  if (!name) return;
+  await tests[name]();
+  draw();
+  view.querySelector(`[data-run="${name}"]`)?.focus();
+});
+
+// Log what the page is actually told about, without changing default behaviour.
+function logInput(type, detail) {
+  R.inputLog = [{ type, detail }, ...(R.inputLog ?? [])].slice(0, 9);
+  if (pages[index].title === 'Input') document.getElementById('log').innerHTML = R.inputLog.map((e) => row(e.type, e.detail)).join('');
+}
+window.addEventListener('keydown', (e) => logInput('keydown', e.key), true);
+window.addEventListener('pointerdown', (e) => logInput('pointerdown', e.pointerType || 'unknown'), true);
+window.addEventListener('wheel', () => logInput('wheel', 'scroll'), { capture: true, passive: true });
+
+detect();
+draw();
+document.getElementById('next').focus();
+</script>
+</body>
+</html>

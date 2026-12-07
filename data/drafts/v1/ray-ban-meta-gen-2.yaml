@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../../schema/device.schema.json
+id: ray-ban-meta-gen-2
+name: Ray-Ban Meta (Gen 2)
+maker: Meta
+category: camera
+status: available
+released: "2025-09"
+price_usd: 379
+homepage: https://www.meta.com/ai-glasses/
+hardware:
+  display: none
+  camera: true
+  microphone: true
+  speaker: true
+sdks:
+  - name: Meta Wearables Device Access Toolkit
+    url: https://wearables.developer.meta.com/docs/develop/
+    languages: [Swift, Kotlin]
+    runs_on: phone
+capabilities:
+  display:
+    support: not_applicable
+    note: No display.
+  camera:
+    support: supported
+    note: Video stream and photo capture delivered to your phone app. The user grants camera permission in the Meta AI app.
+    source: https://wearables.developer.meta.com/docs/develop/dat/build-overview/
+    evidence: official
+    checked: "2026-12-07"
+  microphone:
+    support: supported
+    note: Through the Bluetooth Hands-Free Profile, streamed as 8 kHz mono.
+    source: https://wearables.developer.meta.com/docs/develop/dat/build-overview/
+    evidence: official
+    checked: "2026-12-07"
+  speaker:
+    support: supported
+    note: Audio playback over Bluetooth using the phone platform's own audio APIs.
+    source: https://wearables.developer.meta.com/docs/develop/dat/build-overview/
+    evidence: official
+    checked: "2026-12-07"
+  imu:
+    support: unknown
+  input:
+    support: partial
+    note: Taps, hinge close and taking the glasses off pause, resume or stop your session. No general-purpose input events are documented.
+    source: https://wearables.developer.meta.com/docs/develop/dat/build-overview/
+    evidence: official
+    checked: "2026-12-07"
+  on_device:
+    support: unsupported
+    note: The toolkit integrates the glasses with your mobile app. Your code runs on the phone.
+    source: https://wearables.developer.meta.com/docs/develop/dat/build-overview/
+    evidence: official
+    checked: "2026-12-07"
+  sdk_access:
+    support: partial
+    note: Announced as a developer preview. Check Meta's FAQ and the Version Dependencies page for the current status of this model.
+    source: https://developers.meta.com/blog/introducing-meta-wearables-device-access-toolkit/
+    evidence: official
+    checked: "2026-12-07"
+  distribution:
+    support: unknown
+  open_source:
+    support: unknown

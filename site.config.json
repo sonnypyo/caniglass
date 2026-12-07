@@ -1,0 +1,13 @@
+{
+  "name": "Can I Glass?",
+  "tagline": "Can I build it on these smart glasses?",
+  "repo": "sonnypyo/caniglass",
+  "branch": "main",
+  "siteUrl": "https://sonnypyo.github.io/caniglass",
+  "deviceOrder": [
+    "meta-ray-ban-display",
+    "ray-ban-meta-gen-2",
+    "even-realities-g2",
+    "mentra-live"
+  ]
+}

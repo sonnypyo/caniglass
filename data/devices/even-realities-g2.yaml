@@ -1,0 +1,165 @@
+# yaml-language-server: $schema=../../schema/device.schema.json
+id: even-realities-g2
+name: Even G2
+maker: Even Realities
+kind: display glasses
+homepage: https://www.evenrealities.com/
+docs: https://hub.evenrealities.com/docs/get-started/overview
+checked: "2026-12-07"
+note: Apps are Even Hub plugins, web code that runs in a WebView inside the Even Realities app on the phone.
+
+questions:
+  display_draw:
+    answer: supported
+    summary: You compose a fixed canvas from SDK containers placed by absolute pixel coordinates, with at most 4 image containers and 8 other containers per page.
+    facts:
+      - quote: "They composite a fixed canvas from a small set of SDK container objects, each placed by absolute pixel coordinates."
+        source: https://hub.evenrealities.com/docs/build/display
+      - quote: "At most 4 image containers and 8 other containers per page (mix freely)."
+        source: https://hub.evenrealities.com/docs/build/display
+
+  display_pixels:
+    answer: info
+    summary: 576 x 288 pixels per eye, monochrome green with 16 levels. Black pixels are off, so they are transparent.
+    facts:
+      - quote: "Each eye displays a 576 x 288 pixel canvas."
+        source: https://hub.evenrealities.com/docs/build/display
+      - quote: "Monochrome green, 16 levels"
+        source: https://hub.evenrealities.com/docs/get-started/overview
+        source_updated: "2026-11-26"
+      - quote: "White pixels show as bright green; black pixels are off (transparent)."
+        source: https://hub.evenrealities.com/docs/build/display
+    not_found:
+      - what: Field of view and brightness.
+        searched:
+          - https://hub.evenrealities.com/docs/get-started/overview
+          - https://hub.evenrealities.com/docs/build/display
+
+  camera_frames:
+    answer: no_hardware
+    summary: The glasses have no camera. A plugin can capture from the phone camera with permission.
+    facts:
+      - quote: "Not on the glasses - the Even G2 has no camera (privacy-by-design)."
+        source: https://hub.evenrealities.com/docs/reference/faq
+      - quote: "It can capture from the phone camera via captureImageFromCamera() with the camera permission."
+        source: https://hub.evenrealities.com/docs/reference/faq
+
+  camera_photo:
+    answer: no_hardware
+    summary: The glasses have no camera. A plugin can capture from the phone camera with permission.
+    facts:
+      - quote: "Not on the glasses - the Even G2 has no camera (privacy-by-design)."
+        source: https://hub.evenrealities.com/docs/reference/faq
+      - quote: "It can capture from the phone camera via captureImageFromCamera() with the camera permission."
+        source: https://hub.evenrealities.com/docs/reference/faq
+
+  microphone:
+    answer: supported
+    summary: Audio from the four-mic array on the glasses, as a single 16 kHz PCM stream.
+    facts:
+      - quote: "Capture audio from the glasses four-mic array or the phone microphone."
+        source: https://hub.evenrealities.com/docs/build/device-apis
+      - quote: "4-mic array, single stream, 16 kHz PCM"
+        source: https://hub.evenrealities.com/docs/get-started/overview
+        source_updated: "2026-11-26"
+    unread:
+      - Maximum listening duration, https://github.com/even-realities/EvenDemoApp/issues/21
+
+  speaker:
+    answer: no_hardware
+    summary: The glasses have no speaker.
+    facts:
+      - quote: "No camera, no speaker on the glasses - the omission is the point."
+        source: https://hub.evenrealities.com/docs/get-started/overview
+        source_updated: "2026-11-26"
+
+  motion:
+    answer: supported
+    summary: The IMU is one of the input streams, and its events arrive as system events.
+    facts:
+      - quote: "The Even G2 touchpads, the optional R1 ring, and the IMU each provide a distinct input stream"
+        source: https://hub.evenrealities.com/docs/build/device-apis
+      - quote: "Lifecycle and IMU events arrive as event.sysEvent with their own eventType"
+        source: https://hub.evenrealities.com/docs/build/device-apis
+    unread:
+      - Which IMU data the events carry, and at what rate.
+
+  input:
+    answer: supported
+    summary: Temple touchpads report press, double press, swipes and long press. The optional R1 ring reports the same gestures.
+    facts:
+      - quote: "Press, double press, swipe up, swipe down, long press and release"
+        source: https://hub.evenrealities.com/docs/get-started/overview
+        source_updated: "2026-11-26"
+      - quote: "Same gestures as the Even G2 (optional accessory)"
+        source: https://hub.evenrealities.com/docs/get-started/overview
+        source_updated: "2026-11-26"
+
+  runtime:
+    answer: unsupported
+    summary: Your plugin logic runs in a WebView on the phone. The glasses are the screen.
+    facts:
+      - quote: "Your Plugin logic runs inside that WebView."
+        source: https://hub.evenrealities.com/docs/get-started/architecture
+      - quote: "Everything you build runs there; the glasses are the screen."
+        source: https://hub.evenrealities.com/docs/get-started/overview
+        source_updated: "2026-11-26"
+
+  access:
+    answer: supported
+    summary: The SDK and the simulator are published on npm. Developer Mode in the phone app is tied to your Even account.
+    facts:
+      - quote: "npm: @evenrealities/even_hub_sdk"
+        source: https://hub.evenrealities.com/docs/get-started/overview
+        source_updated: "2026-11-26"
+      - quote: "npm: @evenrealities/evenhub-simulator"
+        source: https://hub.evenrealities.com/docs/get-started/overview
+        source_updated: "2026-11-26"
+      - quote: "The phone app grants local dev access tied to this account"
+        source: https://hub.evenrealities.com/docs/get-started/quickstart/sign-in
+    not_found:
+      - what: Any approval step or region restriction for a developer account.
+        searched:
+          - https://hub.evenrealities.com/docs/get-started/quickstart/sign-in
+
+  no_hardware:
+    answer: supported
+    summary: An official simulator mimics how containers, text and events look on the glasses. It is not pixel-perfect, does not reproduce timing or performance, and does not preview Widgets.
+    facts:
+      - quote: "The simulator is a Node + LVGL window that mimics how containers, text, and events look on the glasses."
+        source: https://hub.evenrealities.com/docs/test/simulator
+      - quote: "The Simulator does not preview Widgets."
+        source: https://hub.evenrealities.com/docs/test/simulator
+      - quote: "Performance, frame pacing, BLE timing, and real-device quirks are not reproduced."
+        source: https://hub.evenrealities.com/docs/test/simulator
+      - quote: "Display rendering isn't pixel-perfect with hardware (font, greyscale levels)."
+        source: https://hub.evenrealities.com/docs/test/simulator
+
+  distribution:
+    answer: supported
+    summary: A published public build is available to everyone from the store. Every version goes through review. Pricing is not decided.
+    facts:
+      - quote: "Everyone, from the store, once the version is published."
+        source: https://hub.evenrealities.com/docs/ship/app-submission
+      - quote: "Complete the listing and review in the developer portal"
+        source: https://hub.evenrealities.com/docs/get-started/overview
+        source_updated: "2026-11-26"
+      - quote: "Every version goes through the same review path."
+        source: https://hub.evenrealities.com/docs/reference/faq
+      - quote: "Can I price my app? TBD."
+        source: https://hub.evenrealities.com/docs/reference/faq
+    not_found:
+      - what: How long review takes.
+        searched:
+          - https://hub.evenrealities.com/docs/ship/app-submission
+
+gotchas:
+  - text: Do not rely on your plugin continuing to run when the phone app is in the background or the phone is locked.
+    quote: "Do not assume JavaScript, timers, or connections keep running after background or lock."
+    source: https://hub.evenrealities.com/docs/build/background-lifecycle
+  - text: Widget refresh depends on the phone app running.
+    quote: "Widget refresh is managed by the App and stops when the App is not running."
+    source: https://hub.evenrealities.com/docs/build/background-lifecycle
+  - text: The simulator is not an emulator of the glasses.
+    quote: "The simulator is a Node + LVGL window that mimics how containers, text, and events look on the glasses."
+    source: https://hub.evenrealities.com/docs/test/simulator

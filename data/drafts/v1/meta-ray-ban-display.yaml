@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=../../schema/device.schema.json
+id: meta-ray-ban-display
+name: Meta Ray-Ban Display
+maker: Meta
+category: display
+status: available
+released: "2025-09"
+price_usd: 799
+homepage: https://www.meta.com/ai-glasses/
+hardware:
+  display: monocular
+  display_note: Full-color display in the right lens, controlled with the Meta Neural Band.
+  camera: true
+  microphone: true
+  speaker: true
+sdks:
+  - name: Meta Wearables Device Access Toolkit
+    url: https://wearables.developer.meta.com/docs/develop/
+    languages: [Swift, Kotlin]
+    runs_on: phone
+  - name: Web Apps for Meta Ray-Ban Display
+    url: https://developers.meta.com/wearables/web-apps/
+    languages: [HTML, CSS, JavaScript]
+    runs_on: glasses
+capabilities:
+  display:
+    support: supported
+    note: A phone app sends component layouts (FlexBox, Text, Image, Button, Icon, MP4 video) that the glasses render. Your app has exclusive display control during a session.
+    source: https://wearables.developer.meta.com/docs/develop/dat/display-overview/
+    evidence: official
+    checked: "2026-12-07"
+  camera:
+    support: supported
+    note: Video stream and photo capture delivered to your phone app. The user grants camera permission in the Meta AI app.
+    source: https://wearables.developer.meta.com/docs/develop/dat/build-overview/
+    evidence: official
+    checked: "2026-12-07"
+  microphone:
+    support: supported
+    note: Through the Bluetooth Hands-Free Profile, streamed as 8 kHz mono.
+    source: https://wearables.developer.meta.com/docs/develop/dat/build-overview/
+    evidence: official
+    checked: "2026-12-07"
+  speaker:
+    support: supported
+    note: Audio playback over Bluetooth using the phone platform's own audio APIs.
+    source: https://wearables.developer.meta.com/docs/develop/dat/build-overview/
+    evidence: official
+    checked: "2026-12-07"
+  imu:
+    support: unknown
+    note: Meta's docs index mentions IMU sensors, but which devices and APIs expose them has not been confirmed here.
+  input:
+    support: supported
+    note: Touchpad and Meta Neural Band inputs are translated into events delivered to your app.
+    source: https://wearables.developer.meta.com/docs/develop/dat/display-overview/
+    evidence: official
+    checked: "2026-12-07"
+  on_device:
+    support: partial
+    note: Web Apps (HTML, CSS, JavaScript) are built for the glasses. Device Access Toolkit code runs on the phone. No native on-device apps.
+    source: https://wearables.developer.meta.com/docs/develop/
+    evidence: official
+    checked: "2026-12-07"
+  sdk_access:
+    support: partial
+    note: Developer preview. Display access needs Dev Mode enabled in the Meta AI app.
+    source: https://wearables.developer.meta.com/docs/develop/dat/display-overview/
+    evidence: official
+    checked: "2026-12-07"
+  distribution:
+    support: unknown
+    note: Publishing rules for preview apps are covered in Meta's developer FAQ and have not been summarized here yet.
+  open_source:
+    support: unknown

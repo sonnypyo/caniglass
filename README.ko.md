@@ -1,0 +1,68 @@
+# Can I Glass?
+
+**이 스마트 글래스에서 이걸 만들 수 있나?** 제조사 문서 원문을 인용해 답하는 개발자용 자료입니다.
+
+[라이브 표](https://sonnypyo.github.io/caniglass) · [열린 세부 항목](https://sonnypyo.github.io/caniglass/help-wanted.html) · [English](README.md)
+
+스마트 글래스는 제조사마다 열어 주는 범위가 다르고, 프로젝트를 좌우하는 세부 사항은 문서 깊숙이 있습니다. 스트림 해상도, 원본 해상도 사진이 되는지, 폰 없이 코드가 도는지, 일반 사용자에게 배포할 수 있는지 같은 것들입니다. 블로그 비교 글은 이런 내용을 틀리게 적거나 금방 낡습니다.
+
+이 프로젝트는 기기마다 열두 가지 구체적인 질문에 답합니다. **모든 답에는 제조사가 쓴 문장 그대로와 링크가 들어 있고**, 그 문장이 아직 페이지에 있는지 스크립트가 다시 확인합니다.
+
+<!-- matrix:start -->
+| | [Meta Ray-Ban Display](https://sonnypyo.github.io/caniglass/devices/meta-ray-ban-display.html) | [Ray-Ban Meta (Gen 2)](https://sonnypyo.github.io/caniglass/devices/ray-ban-meta-gen-2.html) | [Even G2](https://sonnypyo.github.io/caniglass/devices/even-realities-g2.html) | [Mentra Live](https://sonnypyo.github.io/caniglass/devices/mentra-live.html) |
+| --- | :-: | :-: | :-: | :-: |
+| Draw on the display | ✅ | ➖ | ✅ | ➖ |
+| Display pixels | ℹ️ | ➖ | ℹ️ | ➖ |
+| Live camera frames | ✅ | ✅ | ➖ | ✅ |
+| High-resolution photo | ✅ | ✅ | ➖ | ✅ |
+| Microphone audio | ✅ | ✅ | ✅ | ✅ |
+| Speaker output | ✅ | ✅ | ➖ | ✅ |
+| Head motion | ✅ | 🟡 | ✅ | 🟡 |
+| Touch and buttons | ✅ | 🟡 | ✅ | ✅ |
+| Runs on the glasses | 🟡 | ❌ | ❌ | ❌ |
+| Getting access | 🟡 | 🟡 | ✅ | 🟡 |
+| Test without hardware | 🟡 | ✅ | ✅ | 🟡 |
+| Ship to users | 🟡 | 🟡 | ✅ | ✅ |
+
+143 vendor quotes · 143 of 143 quotes found word for word on the vendor pages on 2026-12-07 · 0 of 48 answers tested on hardware · 6 details not read yet
+<!-- matrix:end -->
+
+✅ 됨 · 🟡 일부 · ❌ 안 됨 · ➖ 해당 하드웨어 없음 · ℹ️ 정보 · ❔ 찾아봤지만 문서에 없음 · ⚠️ 제조사 자료끼리 다름
+
+[라이브 표](https://sonnypyo.github.io/caniglass)에서는 칸마다 한 문장 답을 보여 줍니다. 눌러 들어가면 인용문이 나옵니다.
+
+## 언제 쓰나
+
+- **기기를 사거나 플랫폼을 고르기 전에.** 내 앱에 필요한 것을 고르면 되는 기기와 막히는 지점이 나옵니다.
+- **코딩 에이전트가 API를 지어낼 때.** [`llms.txt`](https://sonnypyo.github.io/caniglass/llms.txt)를 읽히세요. 인용문과 링크가 들어 있어 에이전트가 근거를 함께 제시할 수 있습니다.
+
+튜토리얼이 아니라 참고 자료입니다. 기기를 정한 뒤에는 제조사 문서를 보세요.
+
+## 답 하나의 구성
+
+- **`facts`**: 제조사 문장 그대로(25단어 이하)와 링크. 요약은 인용이 말하는 만큼만 씁니다.
+- **`inferred`**: 인용을 넘어선 우리의 해석. 사이트에 "인용이 아닌 해석"이라고 표시합니다.
+- **`unread`**: 관련 페이지가 있는 것은 알지만 아직 읽지 않은 세부 항목. 추측으로 채우지 않고 열린 항목으로 보여 줍니다.
+- **`not_found`**: 찾아봤지만 없었던 것. 찾아본 페이지를 함께 적습니다.
+- **`conflicts`**: 제조사 자료끼리 다른 경우. 양쪽을 다 보여 주고 판정하지 않습니다.
+- **`tested`**: 실제 기기에서 확인한 기록. 증거 링크가 붙습니다.
+
+## 정확도를 지키는 방법
+
+`npm run check-sources`가 모든 출처 페이지를 다시 받아 모든 인용문을 글자 그대로 찾습니다. 자바스크립트로만 그려지는 페이지는 헤드리스 크롬으로 읽습니다. 두 번 연속 사라진 인용문은 사이트에 표시됩니다.
+
+검사를 통과했다는 것은 제조사 페이지에 그 문장이 아직 있다는 뜻입니다. 기능이 실제로 된다는 증명은 실기기 확인뿐이고, 표에 그런 답이 몇 개인지 적혀 있습니다.
+
+## 기여하기
+
+저장소를 내려받을 필요가 없습니다. 기기 하나가 YAML 파일 하나이고 브라우저에서 고칠 수 있습니다.
+
+1. **열린 세부 항목 닫기.** [목록](https://sonnypyo.github.io/caniglass/help-wanted.html)에서 하나를 골라 근거가 되는 제조사 페이지를 찾고 인용문을 추가합니다.
+2. **내 글래스로 확인하기.** [docs/hardware-tests.md](docs/hardware-tests.md)의 절차를 따라 하고 증거와 함께 `tested` 항목을 추가합니다. Meta Ray-Ban Display라면 [점검용 웹앱](https://sonnypyo.github.io/caniglass/probe/)이 대부분을 대신 해 줍니다.
+3. **기기 추가하기.** [`data/devices/_template.yaml`](data/devices/_template.yaml)을 복사합니다. 열두 질문 모두에 인용이 붙은 답이나 찾아본 페이지가 적힌 `not_found`가 있어야 병합됩니다.
+
+자세한 내용은 [CONTRIBUTING.md](CONTRIBUTING.md)에 있습니다.
+
+## 라이선스와 고지
+
+코드는 [MIT](LICENSE), `data/` 아래 데이터는 [CC BY 4.0](LICENSE-DATA.md)입니다. 어떤 글래스 제조사와도 관련이 없습니다. 제품명은 제품을 가리키는 용도로만 씁니다. 인용문은 링크된 제조사 페이지의 짧은 발췌이며 저작권은 원저작자에게 있습니다.

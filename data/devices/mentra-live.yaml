@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=../../schema/device.schema.json
+id: mentra-live
+name: Mentra Live
+maker: Mentra
+kind: camera glasses
+homepage: https://mentraglass.com/
+docs: https://docs.mentraglass.com/
+checked: "2026-12-07"
+note: Two SDKs. The Bluetooth SDK connects your own mobile app directly to the glasses. The Miniapp SDK runs your code inside the Mentra app. Mentra recommends the Bluetooth SDK for Mentra Live.
+
+questions:
+  display_draw:
+    answer: no_hardware
+    summary: Mentra Live is built for visual capture, streaming and audio-first interactions.
+    facts:
+      - quote: "Mentra Live is built for visual capture, streaming, and audio-first interactions."
+        source: https://docs.mentraglass.com/bluetooth-sdk/hardware.md
+    inferred:
+      - Mentra Live has no display. The hardware capability list in the same page has no display entry.
+
+  display_pixels:
+    answer: no_hardware
+    summary: Mentra Live is built for visual capture, streaming and audio-first interactions.
+    facts:
+      - quote: "Mentra Live is built for visual capture, streaming, and audio-first interactions."
+        source: https://docs.mentraglass.com/bluetooth-sdk/hardware.md
+    inferred:
+      - Mentra Live has no display.
+
+  camera_frames:
+    answer: supported
+    summary: 1080p camera. Your app can start RTMP, SRT or WebRTC streams and record video.
+    facts:
+      - quote: "Camera: 1080p with streaming support."
+        source: https://docs.mentraglass.com/bluetooth-sdk/hardware.md
+      - quote: "Request photos, record videos, and start RTMP, SRT, or WebRTC streams from supported smart glasses."
+        source: https://docs.mentraglass.com/bluetooth-sdk/camera-streaming.md
+    not_found:
+      - what: A list of supported stream resolutions and frame rates. The page only shows example values.
+        searched:
+          - https://docs.mentraglass.com/bluetooth-sdk/camera-streaming.md
+
+  camera_photo:
+    answer: supported
+    summary: Both SDKs can take a still photo on Mentra Live.
+    facts:
+      - quote: "Camera: photo, gallery, video recording, and streaming."
+        source: https://docs.mentraglass.com/bluetooth-sdk/hardware.md
+      - quote: "`session.camera.takePhoto` captures a still on glasses that have a camera, like Mentra Live."
+        source: https://docs.mentraglass.com/app-devs/core-concepts/camera/photos.md
+    not_found:
+      - what: Pixel dimensions of each photo size option.
+        searched:
+          - https://docs.mentraglass.com/app-devs/core-concepts/camera/photos.md
+          - https://docs.mentraglass.com/bluetooth-sdk/camera-streaming.md
+
+  microphone:
+    answer: supported
+    summary: PCM and LC3 audio from the glasses, with local transcription.
+    facts:
+      - quote: "Audio: PCM, LC3, audio pairing, preferred microphone, speaker playback, and local transcription."
+        source: https://docs.mentraglass.com/bluetooth-sdk/hardware.md
+
+  speaker:
+    answer: supported
+    summary: Your app can control speaker playback on the glasses.
+    facts:
+      - quote: "Apps that control Mentra Live features such as gallery mode, camera settings, speaker playback, RGB LEDs, Wi-Fi, hotspot, microphone, camera, and streaming."
+        source: https://docs.mentraglass.com/bluetooth-sdk/overview.md
+
+  motion:
+    answer: partial
+    summary: Head-up events are delivered as input.
+    facts:
+      - quote: "Input: button, touch, head-up, and switch events."
+        source: https://docs.mentraglass.com/bluetooth-sdk/hardware.md
+    not_found:
+      - what: Raw IMU data on Mentra Live.
+        searched:
+          - https://docs.mentraglass.com/bluetooth-sdk/hardware.md
+          - https://docs.mentraglass.com/bluetooth-sdk/overview.md
+
+  input:
+    answer: supported
+    summary: Button, touch, head-up and switch events, including press, double press and long press.
+    facts:
+      - quote: "Input: button, touch, head-up, and switch events."
+        source: https://docs.mentraglass.com/bluetooth-sdk/hardware.md
+      - quote: "Buttons: yes, including press, double press, and long press events."
+        source: https://docs.mentraglass.com/bluetooth-sdk/hardware.md
+
+  runtime:
+    answer: unsupported
+    summary: Both SDKs run your code off the glasses. The Bluetooth SDK runs in your own app and a miniapp runs on the phone inside the Mentra App.
+    facts:
+      - quote: "The Mentra Bluetooth SDK connects Android, iOS, macOS, and React Native apps to Mentra Live directly over Bluetooth."
+        source: https://docs.mentraglass.com/bluetooth-sdk/overview.md
+      - quote: "runs on the user's phone, inside the Mentra App"
+        source: https://docs.mentraglass.com/app-devs/getting-started/overview.md
+
+  access:
+    answer: partial
+    summary: The Miniapp SDK is in beta and its APIs may change.
+    facts:
+      - quote: "The SDK is in beta, so its APIs may change before general availability."
+        source: https://docs.mentraglass.com/app-devs/getting-started/overview.md
+    not_found:
+      - what: Whether the Bluetooth SDK is also in beta.
+        searched:
+          - https://docs.mentraglass.com/bluetooth-sdk/overview.md
+
+  no_hardware:
+    answer: partial
+    summary: The Miniapp quickstart can be completed without glasses.
+    facts:
+      - quote: "You can do the whole thing **without glasses**: the display just won't have anywhere to draw."
+        source: https://docs.mentraglass.com/app-devs/getting-started/quickstart.md
+    not_found:
+      - what: A simulator or mock device for Mentra Live in the Bluetooth SDK.
+        searched:
+          - https://docs.mentraglass.com/bluetooth-sdk/overview.md
+          - https://docs.mentraglass.com/bluetooth-sdk/hardware.md
+
+  distribution:
+    answer: supported
+    summary: A miniapp is installable by anyone with its HTTPS URL. Listing in the Mentra Miniapp Store goes through staff review.
+    facts:
+      - quote: "host it at an HTTPS URL and share the link"
+        source: https://docs.mentraglass.com/app-devs/getting-started/overview.md
+      - quote: "installable by anyone with its URL, and out of browse and search"
+        source: https://docs.mentraglass.com/app-devs/getting-started/publish.md
+      - quote: "or get it listed in the Mentra Miniapp Store"
+        source: https://docs.mentraglass.com/app-devs/getting-started/overview.md
+      - quote: "Mentra staff review the submission and approve or reject it."
+        source: https://docs.mentraglass.com/app-devs/getting-started/publish.md
+    inferred:
+      - An app built with the Bluetooth SDK is an ordinary mobile app, so it ships through the usual app stores.
+
+gotchas:
+  - text: SDK and glasses software versions have to match.
+    quote: "The Bluetooth SDK and Mentra Live glasses software must use the same release version."
+    source: https://docs.mentraglass.com/bluetooth-sdk/overview.md
+  - text: Do not assume a hardware feature is available because a command succeeded.
+    quote: "Apps should still treat hardware features as status-driven because firmware version, permissions, and connection state affect what is available at any moment."
+    source: https://docs.mentraglass.com/bluetooth-sdk/hardware.md
+  - text: Miniapp dev mode needs your computer to stay on.
+    quote: "Dev mode is not an installation: the computer and CLI must remain running to serve each miniapp's runtime bundle."
+    source: https://docs.mentraglass.com/app-devs/getting-started/distribution.md
