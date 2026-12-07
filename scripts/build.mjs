@@ -22,7 +22,10 @@ const linkify = (text) => esc(text).replace(/https?:\/\/[^\s<]+[^\s<.,)]/g, (url
 const allQuotes = devices.flatMap(quotesOf);
 const cells = devices.flatMap((d) => questions.map((q) => ({ device: d, question: q, cell: d.questions[q.id] })));
 const testedCount = cells.filter((c) => c.cell.tested).length;
-const openItems = cells.flatMap((c) => (c.cell.unread ?? []).map((text) => ({ ...c, text })));
+const unreadItems = cells.flatMap((c) => (c.cell.unread ?? []).map((text) => ({ ...c, text, kind: 'unread' })));
+const gapItems = cells.flatMap((c) => (c.cell.not_found ?? []).map((n) => ({ ...c, text: n.what, searched: n.searched, kind: 'gap' })));
+// Open details: pages nobody has read yet, plus things we looked for and did not find.
+const openItems = [...unreadItems, ...gapItems];
 /** A quote that failed the source check twice in a row is flagged on the site. */
 const sourceChanged = (key) => (sourceCheck.quotes?.[key]?.misses ?? 0) >= 2;
 const checkLine = sourceCheck.checked
@@ -102,7 +105,7 @@ function indexPage() {
   <ul class="trust">
     <li><b>${allQuotes.length}</b> quotes, re-checked against the live vendor pages (${sourceCheck.checked ?? 'not yet'})</li>
     <li><b>${testedCount}</b> of ${cells.length} answers confirmed on real hardware so far</li>
-    <li><b>${openItems.length}</b> details marked "not read yet" instead of guessed</li>
+    <li><b>${openItems.length}</b> details marked "not found" or "not read yet" instead of guessed</li>
   </ul>
 </header>
 <main>
@@ -201,18 +204,18 @@ function helpPage() {
     return `
     <section class="help-group">
       <h2><a href="devices/${d.id}.html">${esc(d.name)}</a> <a class="btn tiny" href="${editUrl(d.file)}">Edit file</a></h2>
-      <ul>${items.map((i) => `<li><strong>${esc(i.question.label)}</strong><span>${linkify(i.text)}</span></li>`).join('')}</ul>
+      <ul>${items.map((i) => `<li><strong>${esc(i.question.label)} · ${i.kind === 'gap' ? 'looked, not found' : 'not read yet'}</strong><span>${linkify(i.text)}${i.kind === 'gap' ? ` Searched ${i.searched.map((u, n) => `<a href="${esc(u)}">page ${n + 1}</a>`).join(', ')}.` : ''}</span></li>`).join('')}</ul>
     </section>`;
   }).join('');
 
   return page({
     title: `Open details · ${config.name}`,
-    description: `${openItems.length} details about smart glasses developer access that nobody has read up on yet.`,
+    description: `${openItems.length} details about smart glasses developer access that no vendor page has settled yet.`,
     body: `
 <header class="hero small">
   <p class="eyebrow"><a href="index.html">← All devices</a></p>
-  <h1>${openItems.length} details not read yet</h1>
-  <p class="lede">Each line is one small pull request: find the vendor page that settles it, copy the sentence, and add it to the file in your browser. If you own the glasses, a test on real hardware is worth more than any quote: ${testedCount} of ${cells.length} answers have one so far.</p>
+  <h1>${openItems.length} open details</h1>
+  <p class="lede">${gapItems.length} looked for and not found on the pages listed, ${unreadItems.length} not read yet. Each line is one small pull request: find the vendor page that settles it, copy the sentence, and add it to the file in your browser. If you own the glasses, a test on real hardware is worth more than any quote: ${testedCount} of ${cells.length} answers have one so far.</p>
   <div class="actions"><a class="btn primary" href="${repoUrl}/blob/${config.branch}/CONTRIBUTING.md">How to contribute</a><a class="btn" href="${repoUrl}/blob/${config.branch}/docs/hardware-tests.md">Hardware test recipes</a></div>
 </header>
 <main>${groups}</main>`,
@@ -256,7 +259,7 @@ function readmeMatrix() {
   const header = `| | ${devices.map((d) => `[${d.name}](${config.siteUrl}/devices/${d.id}.html)`).join(' | ')} |`;
   const divider = `| --- | ${devices.map(() => ':-:').join(' | ')} |`;
   const rows = questions.map((q) => `| ${q.label} | ${devices.map((d) => ANSWER[d.questions[q.id].answer].emoji).join(' | ')} |`);
-  const stats = `\n${allQuotes.length} vendor quotes · ${checkLine} · ${testedCount} of ${cells.length} answers tested on hardware · ${openItems.length} details not read yet`;
+  const stats = `\n${allQuotes.length} vendor quotes · ${checkLine} · ${testedCount} of ${cells.length} answers tested on hardware · ${openItems.length} open details`;
   return [header, divider, ...rows, stats].join('\n');
 }
 

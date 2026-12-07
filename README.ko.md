@@ -24,7 +24,7 @@
 | Test without hardware | 🟡 | ✅ | ✅ | 🟡 |
 | Ship to users | 🟡 | 🟡 | ✅ | ✅ |
 
-143 vendor quotes · 143 of 143 quotes found word for word on the vendor pages on 2026-12-07 · 0 of 48 answers tested on hardware · 6 details not read yet
+158 vendor quotes · 158 of 158 quotes found word for word on the vendor pages on 2026-12-07 · 0 of 48 answers tested on hardware · 22 open details
 <!-- matrix:end -->
 
 ✅ 됨 · 🟡 일부 · ❌ 안 됨 · ➖ 해당 하드웨어 없음 · ℹ️ 정보 · ❔ 찾아봤지만 문서에 없음 · ⚠️ 제조사 자료끼리 다름
@@ -43,7 +43,7 @@
 - **`facts`**: 제조사 문장 그대로(25단어 이하)와 링크. 요약은 인용이 말하는 만큼만 씁니다.
 - **`inferred`**: 인용을 넘어선 우리의 해석. 사이트에 "인용이 아닌 해석"이라고 표시합니다.
 - **`unread`**: 관련 페이지가 있는 것은 알지만 아직 읽지 않은 세부 항목. 추측으로 채우지 않고 열린 항목으로 보여 줍니다.
-- **`not_found`**: 찾아봤지만 없었던 것. 찾아본 페이지를 함께 적습니다.
+- **`not_found`**: 찾아봤지만 없었던 것. 찾아본 페이지를 함께 적습니다. 이것도 열린 항목 목록에 나옵니다.
 - **`conflicts`**: 제조사 자료끼리 다른 경우. 양쪽을 다 보여 주고 판정하지 않습니다.
 - **`tested`**: 실제 기기에서 확인한 기록. 증거 링크가 붙습니다.
 

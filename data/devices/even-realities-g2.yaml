@@ -55,15 +55,24 @@ questions:
 
   microphone:
     answer: supported
-    summary: Audio from the four-mic array on the glasses, as a single 16 kHz PCM stream.
+    summary: Audio from the four-mic array on the glasses, as a single 16 kHz PCM stream. Capture runs only while your app holds audioControl(true) and the wearer has granted the mic permission.
     facts:
       - quote: "Capture audio from the glasses four-mic array or the phone microphone."
         source: https://hub.evenrealities.com/docs/build/device-apis
       - quote: "4-mic array, single stream, 16 kHz PCM"
         source: https://hub.evenrealities.com/docs/get-started/overview
         source_updated: "2026-11-26"
-    unread:
-      - Maximum listening duration, https://github.com/even-realities/EvenDemoApp/issues/21
+      - quote: "Capture only fires while audioControl(true) is held and the user has granted the mic permission."
+        source: https://hub.evenrealities.com/docs/reference/faq
+    inferred:
+      - EvenDemoApp issue 21 (2024) is about a 30 second limit in the Even AI function of the earlier demo app, so it does not answer this for Even Hub apps.
+    not_found:
+      - what: A maximum capture duration for Even Hub apps.
+        searched:
+          - https://hub.evenrealities.com/docs/build/device-apis
+          - https://hub.evenrealities.com/docs/reference/faq
+          - https://hub.evenrealities.com/docs/build/background-lifecycle
+          - https://github.com/even-realities/EvenDemoApp/issues/21
 
   speaker:
     answer: no_hardware
@@ -75,14 +84,25 @@ questions:
 
   motion:
     answer: supported
-    summary: The IMU is one of the input streams, and its events arrive as system events.
+    summary: The IMU is one of the input streams. imuControl starts and stops it, samples arrive as system events with x, y and z values, and the report pace is a protocol pacing code, not a Hz value.
     facts:
       - quote: "The Even G2 touchpads, the optional R1 ring, and the IMU each provide a distinct input stream"
         source: https://hub.evenrealities.com/docs/build/device-apis
       - quote: "Lifecycle and IMU events arrive as event.sysEvent with their own eventType"
         source: https://hub.evenrealities.com/docs/build/device-apis
-    unread:
-      - Which IMU data the events carry, and at what rate.
+      - quote: "imuControl starts and stops the motion data stream."
+        source: https://hub.evenrealities.com/docs/build/device-apis
+      - quote: "IMU samples arrive as Sys_ItemEvent through event.sysEvent in onEvenHubEvent."
+        source: https://hub.evenrealities.com/docs/build/device-apis
+      - quote: "imuData.x float X-axis value"
+        source: https://hub.evenrealities.com/docs/build/device-apis
+      - quote: "These are protocol pacing codes, not literal Hz values."
+        source: https://hub.evenrealities.com/docs/build/device-apis
+    how: https://hub.evenrealities.com/docs/build/device-apis
+    not_found:
+      - what: What the x, y and z values measure, their units, and the real sample rate behind each pacing code.
+        searched:
+          - https://hub.evenrealities.com/docs/build/device-apis
 
   input:
     answer: supported

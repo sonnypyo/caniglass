@@ -111,30 +111,46 @@ questions:
 
   input:
     answer: partial
-    summary: Wearers control your session by tapping the glasses, taking them off or closing the hinges.
+    summary: Wearers control your session by tapping the glasses, taking them off or closing the hinges. The beta Inputs capability reports capture and action button presses, in development and beta channels only. Action button support is not validated on every device.
     facts:
       - quote: "Pause, resume, or stop the session by tapping the glasses, taking them off, or closing the hinges"
         source: https://wearables.developer.meta.com/docs/develop/dat/build-overview/
         source_updated: "2026-09-24"
+      - quote: "Use it to drive menu navigation, confirm and cancel actions, respond to the capture and action buttons, or track a continuous drag interaction."
+        source: https://wearables.developer.meta.com/docs/develop/dat/inputs/
+        source_updated: "2026-11-27"
+      - quote: "It is available in the development and beta release channels only, and its API may change before general availability."
+        source: https://wearables.developer.meta.com/docs/develop/dat/inputs/
+        source_updated: "2026-11-27"
+      - quote: "physical action-button support has not been validated on every target device"
+        source: https://wearables.developer.meta.com/docs/develop/dat/inputs/
+        source_updated: "2026-11-27"
+    how: https://wearables.developer.meta.com/docs/develop/dat/inputs/
     not_found:
-      - what: General-purpose touch or button events delivered to the app.
+      - what: Which glasses models deliver Inputs events, and which events each model sends.
         searched:
-          - https://wearables.developer.meta.com/docs/develop/dat/build-overview/
-          - https://wearables.developer.meta.com/docs/develop/dat/lifecycle-events/
-    unread:
-      - Whether apps can detect the physical capture button, https://github.com/meta/meta-wearables-dat-ios/discussions/71
+          - https://wearables.developer.meta.com/docs/develop/dat/inputs/
 
   runtime:
     answer: unsupported
-    summary: The toolkit integrates the glasses with your mobile app.
+    summary: The toolkit integrates the glasses with your mobile app. In the iOS SDK, HEVC camera streaming continues while the phone app is in the background and the default raw codec pauses.
     facts:
       - quote: "The Wearables Device Access Toolkit lets your mobile app integrate with supported AI glasses."
         source: https://wearables.developer.meta.com/docs/develop/dat/build-overview/
         source_updated: "2026-09-24"
+      - quote: "The default VideoCodec.raw pauses streaming when app is backgrounded."
+        source: https://github.com/meta/meta-wearables-dat-ios/blob/main/CHANGELOG.md
+      - quote: "compressed HEVC streaming that continues in the background"
+        source: https://github.com/meta/meta-wearables-dat-ios/blob/main/CHANGELOG.md
     inferred:
       - Web Apps are documented for Meta Ray-Ban Display only, so on Gen 2 your code runs on the phone.
-    unread:
-      - Background and lock-screen behaviour, https://github.com/meta/meta-wearables-dat-ios/discussions/142
+    not_found:
+      - what: A vendor sentence on behaviour while the phone is locked. Discussion 142 attaches a guide that a later reply says predates SDK 0.9.
+        searched:
+          - https://github.com/meta/meta-wearables-dat-ios/blob/main/CHANGELOG.md
+          - https://wearables.developer.meta.com/docs/develop/dat/build-integration-ios/
+          - https://wearables.developer.meta.com/docs/develop/dat/lifecycle-events/
+          - https://github.com/meta/meta-wearables-dat-ios/discussions/142
 
   access:
     answer: partial

@@ -127,7 +127,7 @@ questions:
 
   input:
     answer: supported
-    summary: Touchpad and Meta Neural Band inputs are delivered to your app as actions. Web Apps receive directional and activation input.
+    summary: Touchpad and Meta Neural Band inputs reach your app as actions. Web Apps get directional and activation input. The beta Inputs capability adds the capture and action buttons, in development and beta channels only. Real glasses do not deliver Back events yet.
     facts:
       - quote: "Users can control display integrations through the Meta Ray-Ban Display glasses touchpad and Meta Neural Band."
         source: https://wearables.developer.meta.com/docs/develop/dat/display-overview/
@@ -137,12 +137,20 @@ questions:
         source_updated: "2026-11-05"
       - quote: "Meta Ray-Ban Display glasses receive directional and activation input from the touchpad and, when available, Meta Neural Band."
         source: https://wearables.developer.meta.com/docs/develop/webapps/build/input-and-navigation/
-    unread:
-      - Whether apps can detect the physical capture button, https://github.com/meta/meta-wearables-dat-ios/discussions/71
+      - quote: "Use it to drive menu navigation, confirm and cancel actions, respond to the capture and action buttons, or track a continuous drag interaction."
+        source: https://wearables.developer.meta.com/docs/develop/dat/inputs/
+        source_updated: "2026-11-27"
+      - quote: "It is available in the development and beta release channels only, and its API may change before general availability."
+        source: https://wearables.developer.meta.com/docs/develop/dat/inputs/
+        source_updated: "2026-11-27"
+      - quote: "Back events are not currently delivered by real glasses."
+        source: https://wearables.developer.meta.com/docs/develop/dat/inputs/
+        source_updated: "2026-11-27"
+    how: https://wearables.developer.meta.com/docs/develop/dat/inputs/
 
   runtime:
     answer: partial
-    summary: Web Apps run in the Chromium-based browser on the glasses. Toolkit code runs in your phone app and sends content over Bluetooth.
+    summary: Web Apps run in the Chromium-based browser on the glasses. Toolkit code runs in your phone app and sends content over Bluetooth. In the iOS SDK, HEVC camera streaming continues while the phone app is in the background and the default raw codec pauses.
     facts:
       - quote: "Web Apps for Meta Ray-Ban Display glasses run in a Chromium-based browser."
         source: https://wearables.developer.meta.com/docs/develop/webapps/build/overview/
@@ -153,13 +161,21 @@ questions:
       - quote: "attaches a display capability to it, and sends UI content to the glasses over Bluetooth"
         source: https://wearables.developer.meta.com/docs/develop/dat/display-overview/
         source_updated: "2026-11-05"
+      - quote: "The default VideoCodec.raw pauses streaming when app is backgrounded."
+        source: https://github.com/meta/meta-wearables-dat-ios/blob/main/CHANGELOG.md
+      - quote: "compressed HEVC streaming that continues in the background"
+        source: https://github.com/meta/meta-wearables-dat-ios/blob/main/CHANGELOG.md
     not_found:
       - what: Native apps installed on the glasses.
         searched:
           - https://wearables.developer.meta.com/docs/develop/
           - https://wearables.developer.meta.com/docs/develop/dat/build-overview/
-    unread:
-      - Background and lock-screen behaviour, https://github.com/meta/meta-wearables-dat-ios/discussions/142
+      - what: A vendor sentence on behaviour while the phone is locked. Discussion 142 attaches a guide that a later reply says predates SDK 0.9.
+        searched:
+          - https://github.com/meta/meta-wearables-dat-ios/blob/main/CHANGELOG.md
+          - https://wearables.developer.meta.com/docs/develop/dat/build-integration-ios/
+          - https://wearables.developer.meta.com/docs/develop/dat/lifecycle-events/
+          - https://github.com/meta/meta-wearables-dat-ios/discussions/142
 
   access:
     answer: partial

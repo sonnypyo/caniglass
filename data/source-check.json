@@ -1,6 +1,6 @@
 {
   "checked": "2026-12-07",
-  "total": 143,
+  "total": 158,
   "failures": 0,
   "quotes": {
     "meta-ray-ban-display/display_draw/fact0": {
@@ -239,6 +239,46 @@
       "ok": true,
       "misses": 0
     },
+    "meta-ray-ban-display/input/fact3": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/input/fact4": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/input/fact5": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/input/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/input/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/input/fact3": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/runtime/fact3": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/runtime/fact4": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/runtime/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/runtime/fact2": {
+      "ok": true,
+      "misses": 0
+    },
     "meta-ray-ban-display/access/fact0": {
       "ok": true,
       "misses": 0
@@ -427,6 +467,10 @@
       "ok": true,
       "misses": 0
     },
+    "even-realities-g2/microphone/fact2": {
+      "ok": true,
+      "misses": 0
+    },
     "even-realities-g2/distribution/fact2": {
       "ok": true,
       "misses": 0
@@ -444,6 +488,22 @@
       "misses": 0
     },
     "even-realities-g2/motion/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/motion/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/motion/fact3": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/motion/fact4": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/motion/fact5": {
       "ok": true,
       "misses": 0
     },

@@ -54,7 +54,7 @@ Add both under `conflicts`, set `answer: conflicting` if the disagreement decide
 
 ### 1. Close an open detail
 
-The [open details page](https://sonnypyo.github.io/caniglass/help-wanted.html) lists every `unread` line. Find the page, add the quote under `facts`, adjust the summary, delete the `unread` line.
+The [open details page](https://sonnypyo.github.io/caniglass/help-wanted.html) lists every `not_found` and `unread` line. Find the vendor page that settles it, add the quote under `facts`, adjust the summary, and delete the line you closed.
 
 ### 2. Test on real hardware
 

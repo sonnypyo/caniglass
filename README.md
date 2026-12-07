@@ -28,7 +28,7 @@ This project answers twelve concrete questions for each device. **Every answer s
 | Test without hardware | 🟡 | ✅ | ✅ | 🟡 |
 | Ship to users | 🟡 | 🟡 | ✅ | ✅ |
 
-143 vendor quotes · 143 of 143 quotes found word for word on the vendor pages on 2026-12-07 · 0 of 48 answers tested on hardware · 6 details not read yet
+158 vendor quotes · 158 of 158 quotes found word for word on the vendor pages on 2026-12-07 · 0 of 48 answers tested on hardware · 22 open details
 <!-- matrix:end -->
 
 ✅ yes · 🟡 partly · ❌ no · ➖ the device lacks the hardware · ℹ️ informational · ❔ looked, not documented · ⚠️ vendor sources disagree
@@ -58,7 +58,7 @@ camera_photo:
 - **`facts`** are verbatim vendor sentences, 25 words or fewer, each with its link. A summary may only say what its quotes say.
 - **`inferred`** holds anything we conclude beyond the quotes. The site labels it "our reading, not a quote".
 - **`unread`** means a relevant page exists and nobody has read it yet. It is shown as an open detail, never as a guess.
-- **`not_found`** means we looked and found nothing, with the pages we searched.
+- **`not_found`** means we looked and found nothing, with the pages we searched. It is listed as an open detail too.
 - **`conflicts`** records two vendor sources that disagree. Both are shown. Nobody picks a winner.
 - **`tested`** records a check on real hardware, with a link to the proof.
 
