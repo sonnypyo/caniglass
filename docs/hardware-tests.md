@@ -6,7 +6,7 @@ These recipes say what to try and what to record. They do not prescribe code. Us
 
 ## What to submit
 
-Open a pull request that adds a `tested` entry to the cell (format in [CONTRIBUTING.md](../CONTRIBUTING.md)) and put the evidence in the pull request description:
+Use the [hardware report form](https://github.com/sonnypyo/caniglass/issues/new?template=hardware-test.yml) or open a pull request that adds a `tested` entry to the cell (format in [CONTRIBUTING.md](../CONTRIBUTING.md)) and put the evidence in the pull request description:
 
 - device model, firmware version, companion app version, SDK version, phone model and OS
 - what you did, in two or three lines
@@ -61,13 +61,61 @@ Use a template from the Even Hub quickstart.
 
 ## Mentra Live
 
-Use the Bluetooth SDK starter kit.
+Use the [Bluetooth SDK starter kit](https://github.com/Mentra-Community/Mentra-Bluetooth-SDK-Starter-Kit) and the [camera guide](https://docs.mentraglass.com/bluetooth-sdk/camera-streaming.md). Keep compression and delivery method fixed when comparing sizes. Use a blank test card and share only redacted logs.
 
 | Question | Try | Record |
 | --- | --- | --- |
 | Live camera frames | Start a stream. | Resolution and frame rate that arrive, and which transport you used. |
-| High-resolution photo | Request a photo at each size option. | Pixel dimensions of each. |
+| High-resolution photo | Request one photo per size (`low`, `medium`, `high`, `max`). | Compare the received JPEG dimensions with `resolvedConfig` when available. Include transfer method and any fallback. |
 | Head motion | Watch for head-up events and look for any raw motion data. | What arrives. |
+
+## Brilliant Labs Halo
+
+Use the [Lua API reference](https://github.com/brilliantlabsAR/docs/blob/main/halo/halo-sdk-lua.md) and a host connected to Halo. Record the firmware and host SDK versions. For camera tests, aim at a plain test card and share only metadata.
+
+| Question | Try | Record |
+| --- | --- | --- |
+| Draw on the display | Run the Lua snippet below. | Where the text appears and whether it is clipped through the lens. |
+| Touch and buttons | Press the button once after the host receives `ready`. | Number and contents of packets received by the host. A second press should produce no further packet from this callback. |
+| Head motion | Read `frame.imu.direction()` at rest and again after tilting the glasses. | Which fields change, and the values before and after. |
+| Camera photo | Capture one JPEG using the camera example in the Lua reference. | Pixel dimensions, quality setting and time until the complete JPEG reaches the host. |
+
+```lua
+frame.display.text('Halo test', 50, 50, 0xFFFFFF)
+frame.button.single(function()
+    frame.bluetooth.send('pressed')
+    frame.button.single(nil)
+end)
+print('ready')
+```
+
+For the open **live camera frames** question, include an official streaming API link and host timestamps for multiple frames from one stream. Sending one JPEG in several Bluetooth packets measures photo transfer. Repeated individual captures should be reported as such.
+
+### Optional emulator check
+
+To check the example before using a device, save the snippet above as `main.lua` in a new directory. Install [halo-emulator](https://pypi.org/project/halo-emulator/) in a virtual environment and run this Python code in the same directory. This checks the script only. Keep simulator results out of the `tested` field.
+
+```python
+from threading import Event
+from halo_emulator import HaloEmulator
+
+ready = Event()
+
+def on_print(message):
+    if message == 'ready':
+        ready.set()
+
+with HaloEmulator(print_handler=on_print) as emu:
+    emu.load_directory('.')
+    emu.start()
+    if not ready.wait(timeout=3.0):
+        raise RuntimeError('Lua callback was not registered')
+    emu.inject_button_single()
+    emu.wait(timeout=3.0)
+    assert not emu.is_running()
+    assert emu.get_bluetooth_sent() == [b'pressed']
+    assert emu.get_framebuffer().convert('RGB').getbbox()
+```
 
 ## Other devices
 
