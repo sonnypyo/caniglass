@@ -16,6 +16,14 @@ const NEEDS_FACT = ['supported', 'partial', 'unsupported', 'no_hardware', 'info'
 const MAX_QUOTE_WORDS = 25;
 const problems = [];
 const seen = new Set();
+if (!questionIds.length || new Set(questionIds).size !== questionIds.length) {
+  problems.push('data/questions.yaml: supply at least one question and use distinct IDs');
+}
+for (const id of questionIds) {
+  if (typeof id !== 'string' || !/^[a-z][a-z0-9_]*$/.test(id)) {
+    problems.push('data/questions.yaml: expected lowercase IDs with letters, digits or underscores');
+  }
+}
 
 for (const { file, ...device } of loadDevices()) {
   const fail = (message) => problems.push(`${file}: ${message}`);

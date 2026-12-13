@@ -10,8 +10,8 @@
     "name": { "type": "string", "minLength": 2 },
     "maker": { "type": "string", "minLength": 2 },
     "kind": { "enum": ["display glasses", "camera glasses"], "description": "display glasses have a heads-up display. camera glasses have a camera and audio but no display." },
-    "homepage": { "type": "string", "format": "uri" },
-    "docs": { "type": "string", "format": "uri", "description": "Where the vendor's developer docs start." },
+    "homepage": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "docs": { "type": "string", "format": "uri", "pattern": "^https://", "description": "Where the vendor's developer docs start." },
     "versions": { "type": "object", "additionalProperties": { "type": "string" }, "description": "SDK versions current when the file was checked, one per SDK." },
     "checked": { "type": "string", "format": "date", "description": "Day the whole file was last read against the sources." },
     "note": { "type": "string", "maxLength": 300 },
@@ -26,7 +26,7 @@
       "required": ["quote", "source"],
       "properties": {
         "quote": { "$ref": "#/definitions/quote" },
-        "source": { "type": "string", "format": "uri" },
+        "source": { "type": "string", "format": "uri", "pattern": "^https://" },
         "source_updated": { "type": "string", "format": "date", "description": "The 'updated' date printed on the page, if any." }
       }
     },
@@ -37,7 +37,7 @@
       "properties": {
         "text": { "type": "string", "maxLength": 240 },
         "quote": { "$ref": "#/definitions/quote" },
-        "source": { "type": "string", "format": "uri" }
+        "source": { "type": "string", "format": "uri", "pattern": "^https://" }
       }
     },
     "cell": {
@@ -51,7 +51,7 @@
         },
         "summary": { "type": "string", "minLength": 10, "maxLength": 260, "description": "One or two sentences. Every clause must be covered by a quote under facts." },
         "facts": { "type": "array", "items": { "$ref": "#/definitions/fact" }, "maxItems": 6 },
-        "how": { "type": "string", "format": "uri", "description": "Vendor API page or official sample for this capability, if one exists." },
+        "how": { "type": "string", "format": "uri", "pattern": "^https://", "description": "Vendor API page or official sample for this capability, if one exists." },
         "inferred": { "type": "array", "items": { "type": "string" }, "description": "Conclusions the maintainers draw beyond the quotes. Shown labelled as interpretation." },
         "unread": { "type": "array", "items": { "type": "string" }, "description": "Details where a relevant page is known but has not been read yet. Not a claim." },
         "not_found": {
@@ -62,7 +62,7 @@
             "required": ["what", "searched"],
             "properties": {
               "what": { "type": "string" },
-              "searched": { "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } }
+              "searched": { "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri", "pattern": "^https://" } }
             }
           }
         },
@@ -90,7 +90,7 @@
             "date": { "type": "string", "format": "date" },
             "firmware": { "type": "string" },
             "result": { "type": "string", "maxLength": 240 },
-            "proof": { "type": "string", "format": "uri", "description": "Pull request or issue that holds the log, screenshot or video." }
+            "proof": { "type": "string", "format": "uri", "pattern": "^https://", "description": "Pull request or issue that holds the log, screenshot or video." }
           }
         }
       }

@@ -27,16 +27,15 @@ questions:
 
   display_pixels:
     answer: info
-    summary: 600 x 600 additive-light display.
+    summary: 600 x 600 additive-light display. The field of view is 20 degrees and brightness ranges from 30 to 5,000 nits.
     facts:
       - quote: "The device has a 600 × 600 additive-light display."
         source: https://wearables.developer.meta.com/docs/develop/webapps/build/overview/
         source_updated: "2026-12-02"
-    not_found:
-      - what: Field of view and brightness.
-        searched:
-          - https://wearables.developer.meta.com/docs/develop/webapps/build/overview/
-          - https://wearables.developer.meta.com/docs/develop/dat/display-overview/
+      - quote: "Field of view 20 degrees"
+        source: https://www.meta.com/tr/ai-glasses/meta-ray-ban-display-glasses-and-neural-band-black/
+      - quote: "Display brightness 30-5,000 nits"
+        source: https://www.meta.com/tr/ai-glasses/meta-ray-ban-display-glasses-and-neural-band-black/
 
   camera_frames:
     answer: supported
@@ -108,20 +107,22 @@ questions:
 
   motion:
     answer: supported
-    summary: The toolkit Motion capability, in beta, streams IMU samples to your app. Web Apps get permission-gated device motion and orientation events.
+    summary: The beta Motion capability streams IMU samples. The default target is 10 Hz and the actual rate can vary. Web Apps get permission-gated device motion and orientation events.
     facts:
       - quote: "The Motion capability streams inertial measurement unit (IMU) samples from the wearer’s glasses to your app."
         source: https://wearables.developer.meta.com/docs/develop/dat/motion/
       - quote: "Beta: Motion is a beta capability."
         source: https://wearables.developer.meta.com/docs/develop/dat/motion/
-      - quote: "The glasses emit a MotionSample each time a new accelerometer reading arrives."
+      - quote: "If you do not pass a configuration, the capability uses 10 Hz."
+        source: https://wearables.developer.meta.com/docs/develop/dat/motion/
+      - quote: "The rate you request is a target, not a guarantee."
         source: https://wearables.developer.meta.com/docs/develop/dat/motion/
       - quote: "Permission-gated DeviceMotionEvent and DeviceOrientationEvent data."
         source: https://wearables.developer.meta.com/docs/develop/webapps/build/overview/
         source_updated: "2026-12-02"
     how: https://wearables.developer.meta.com/docs/develop/dat/motion/
     not_found:
-      - what: Which glasses models support Motion, and the sample rate.
+      - what: Which glasses models support Motion.
         searched:
           - https://wearables.developer.meta.com/docs/develop/dat/motion/
 
@@ -220,14 +221,16 @@ questions:
 
   distribution:
     answer: partial
-    summary: Invited testers through a private release channel today. Public submission is announced as coming soon, and App Store publishing of iOS integrations is not currently supported.
+    summary: Meta accepts submissions for review from verified developers. A private channel allows up to 100 testers. The iOS guide still excludes App Store publishing.
     facts:
       - quote: "Each integration supports one private release channel."
         source: https://wearables.developer.meta.com/docs/develop/dat/set-up-release-channels/
       - quote: "A private distribution channel for testers (up to 100 per channel)"
         source: https://wearables.developer.meta.com/docs/develop/verification/
         source_updated: "2026-12-02"
-      - quote: "You'll soon be able to submit your Device Access Toolkit and Web Apps experiences to be published on these surfaces."
+      - quote: "Submissions are now open. If you have a verified developer account, you can submit"
+        source: https://developers.meta.com/wearables/faq/?locale=en_US
+      - quote: "for review in the Wearables Developer Center"
         source: https://developers.meta.com/wearables/faq/?locale=en_US
       - quote: "Publishing to the App Store is not currently supported, but we plan to do so in the future."
         source: https://wearables.developer.meta.com/docs/develop/dat/build-integration-ios/

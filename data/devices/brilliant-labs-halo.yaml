@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=../../schema/device.schema.json
+id: brilliant-labs-halo
+name: Brilliant Labs Halo
+maker: Brilliant Labs
+kind: display glasses
+homepage: https://brilliant.xyz/
+docs: https://github.com/brilliantlabsAR/docs/blob/main/halo/halo-sdk.md
+checked: "2026-12-13"
+note: A host application can control Halo over Bluetooth. Lua scripts run on the glasses.
+
+questions:
+  display_draw:
+    answer: supported
+    summary: Use Lua to draw on the display. Draw calls take effect immediately.
+    facts:
+      - quote: "can be called to draw on the display"
+        source: https://github.com/brilliantlabsAR/docs/blob/main/halo/halo-sdk-python.md
+      - quote: "draw calls take effect immediately"
+        source: https://github.com/brilliantlabsAR/docs/blob/main/halo/hardware.md
+    how: https://github.com/brilliantlabsAR/docs/blob/main/halo/halo-sdk-lua.md#display
+
+  display_pixels:
+    answer: info
+    summary: The color display has a 256 x 256 drawable area on a 640 x 480 RGB panel.
+    facts:
+      - quote: "color OLEDoS micro-display (256x256px drawable area)"
+        source: https://github.com/brilliantlabsAR/docs/blob/main/halo/hardware.md
+      - quote: "640×480 RGB pixels"
+        source: https://github.com/brilliantlabsAR/docs/blob/main/halo/hardware.md
+
+  camera_frames:
+    answer: not_documented
+    summary: Lua can read captured images. The camera and Bluetooth references do not specify a continuous video stream.
+    facts:
+      - quote: "Camera images are read in Lua"
+        source: https://github.com/brilliantlabsAR/docs/blob/main/halo/halo-sdk-lua.md
+    not_found:
+      - what: A continuous video stream with a documented frame rate.
+        searched:
+          - https://github.com/brilliantlabsAR/docs/blob/main/halo/halo-sdk-lua.md#camera
+          - https://github.com/brilliantlabsAR/docs/blob/main/halo/halo-sdk-bluetooth-specs.md
+
+  camera_photo:
+    answer: partial
+    summary: The camera captures JPEG stills at a single supported resolution of 640 pixels.
+    facts:
+      - quote: "captures images in JPEG format. Only 640px resolution is supported."
+        source: https://github.com/brilliantlabsAR/docs/blob/main/halo/halo-sdk-lua.md
+    how: https://github.com/brilliantlabsAR/docs/blob/main/halo/halo-sdk-lua.md#camera
+
+  microphone:
+    answer: supported
+    summary: Microphone audio goes back to the host over the Lua receive characteristic.
+    facts:
+      - quote: "Microphone audio is also sent back on the **LUA RX** characteristic"
+        source: https://github.com/brilliantlabsAR/docs/blob/main/halo/halo-sdk-bluetooth-specs.md
+
+  speaker:
+    answer: supported
+    summary: The host can stream PCM or LC3 audio to the speaker.
+    facts:
+      - quote: "Host streams PCM or LC3 audio to Halo's speaker"
+        source: https://github.com/brilliantlabsAR/docs/blob/main/halo/halo-sdk-bluetooth-specs.md
+
+  motion:
+    answer: supported
+    summary: Applications can sample the IMU.
+    facts:
+      - quote: "sample the IMU"
+        source: https://github.com/brilliantlabsAR/docs/blob/main/halo/halo-sdk-python.md
+
+  input:
+    answer: supported
+    summary: The button supports single clicks, double clicks and long presses.
+    facts:
+      - quote: "single click, double click, and long press."
+        source: https://github.com/brilliantlabsAR/docs/blob/main/halo/halo-sdk-lua.md
+
+  runtime:
+    answer: partial
+    summary: Lua scripts run on Halo. The host usually controls the application logic.
+    facts:
+      - quote: "Lua scripts that execute on Halo"
+        source: https://github.com/brilliantlabsAR/docs/blob/main/halo/halo-sdk.md
+      - quote: "host app primarily drives the logic"
+        source: https://github.com/brilliantlabsAR/docs/blob/main/halo/halo-sdk.md
+
+  access:
+    answer: partial
+    summary: The Flutter SDK provides a Bluetooth LE library on pub.dev.
+    facts:
+      - quote: "The Brilliant SDK for Flutter is available in a low-level library"
+        source: https://github.com/brilliantlabsAR/docs/blob/main/halo/halo-sdk-flutter.md
+      - quote: "https://pub.dev/packages/brilliant_ble"
+        source: https://github.com/brilliantlabsAR/docs/blob/main/halo/halo-sdk-flutter.md
+      - quote: "for Bluetooth LE connectivity"
+        source: https://github.com/brilliantlabsAR/docs/blob/main/halo/halo-sdk-flutter.md
+    how: https://pub.dev/packages/brilliant_ble
+
+  no_hardware:
+    answer: partial
+    summary: The experimental Python emulator provides a virtual 256 x 256 display and can simulate button presses.
+    facts:
+      - quote: "experimental software emulator"
+        source: https://github.com/brilliantlabsAR/docs/blob/main/halo/halo-sdk-python.md
+      - quote: "Virtual 256×256 display"
+        source: https://github.com/brilliantlabsAR/brilliant_sdk/blob/main/python/packages/halo_emulator/README.md
+      - quote: "trigger BLE data, button presses, and IMU taps from Python"
+        source: https://github.com/brilliantlabsAR/brilliant_sdk/blob/main/python/packages/halo_emulator/README.md
+    how: https://pypi.org/project/halo-emulator/
+
+  distribution:
+    answer: supported
+    summary: Publish the host application through its usual distribution channels.
+    facts:
+      - quote: "publish your host app through normal distribution channels"
+        source: https://github.com/brilliantlabsAR/docs/blob/main/halo/halo-sdk.md

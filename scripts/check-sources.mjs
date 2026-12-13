@@ -1,4 +1,4 @@
-// Re-fetches every source page and checks that each stored quote is still there, word for word.
+// Re-fetches every source page and checks that each stored quote still matches after normalization.
 // Run with: npm run check-sources          (add -- --write to record the result in data/source-check.json)
 //
 // A passing check means the vendor page still says this. It does not prove the claim is true on hardware.
@@ -36,7 +36,7 @@ function rawUrl(url) {
 
 async function fetchPlain(url) {
   try {
-    const res = await fetch(rawUrl(url), { headers: { 'user-agent': 'Mozilla/5.0 (caniglass source check)' }, redirect: 'follow' });
+    const res = await fetch(rawUrl(url), { headers: { 'user-agent': 'Mozilla/5.0 (caniglass source check)' }, redirect: 'follow', signal: AbortSignal.timeout(15_000) });
     return res.ok ? await res.text() : '';
   } catch {
     return '';
@@ -49,7 +49,7 @@ function fetchRendered(url) {
   const profile = mkdtempSync(join(tmpdir(), 'caniglass-'));
   try {
     return execFileSync(chrome, [
-      '--headless=new', '--disable-gpu', '--no-sandbox', '--lang=en-US',
+      '--headless=new', '--disable-gpu', '--lang=en-US',
       '--virtual-time-budget=12000', `--user-data-dir=${profile}`, '--dump-dom', url,
     ], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'], timeout: 60_000 });
   } catch {
@@ -68,11 +68,12 @@ const results = {};
 let failures = 0;
 
 for (const [source, list] of bySource) {
-  let page = normalise(await fetchPlain(source));
+  if (new URL(source).protocol !== 'https:') throw new Error('Expected HTTPS source');
+  const page = normalise(await fetchPlain(source));
   let missing = list.filter((q) => !page.includes(normalise(q.quote)));
   if (missing.length) {
-    page = normalise(fetchRendered(source));
-    missing = list.filter((q) => !page.includes(normalise(q.quote)));
+    const rendered = normalise(fetchRendered(source));
+    missing = missing.filter((q) => !rendered.includes(normalise(q.quote)));
   }
   for (const q of list) {
     const ok = !missing.includes(q);
@@ -86,7 +87,7 @@ for (const [source, list] of bySource) {
   console.log(`${missing.length ? '✕' : '✓'} ${list.length - missing.length}/${list.length}  ${source}`);
 }
 
-console.log(`\n${quotes.length - failures}/${quotes.length} quotes found word for word on ${bySource.size} pages.`);
+console.log(`\n${quotes.length - failures}/${quotes.length} quotes matched on ${bySource.size} pages.`);
 if (!chrome) console.log('Note: no Chrome found, so pages that need JavaScript could not be read. Set CHROME_PATH.');
 if (WRITE) {
   writeFileSync(join(ROOT, 'data/source-check.json'), `${JSON.stringify({ checked: new Date().toISOString().slice(0, 10), total: quotes.length, failures, quotes: results }, null, 2)}\n`);

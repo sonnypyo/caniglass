@@ -1,6 +1,6 @@
 {
-  "checked": "2026-12-07",
-  "total": 158,
+  "checked": "2026-12-13",
+  "total": 187,
   "failures": 0,
   "quotes": {
     "meta-ray-ban-display/display_draw/fact0": {
@@ -39,7 +39,7 @@
       "ok": true,
       "misses": 0
     },
-    "meta-ray-ban-display/motion/fact3": {
+    "meta-ray-ban-display/motion/fact4": {
       "ok": true,
       "misses": 0
     },
@@ -52,6 +52,14 @@
       "misses": 0
     },
     "meta-ray-ban-display/no_hardware/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/display_pixels/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "meta-ray-ban-display/display_pixels/fact2": {
       "ok": true,
       "misses": 0
     },
@@ -167,7 +175,7 @@
       "ok": true,
       "misses": 0
     },
-    "meta-ray-ban-display/distribution/fact3": {
+    "meta-ray-ban-display/distribution/fact4": {
       "ok": true,
       "misses": 0
     },
@@ -179,7 +187,7 @@
       "ok": true,
       "misses": 0
     },
-    "ray-ban-meta-gen-2/distribution/fact3": {
+    "ray-ban-meta-gen-2/distribution/fact4": {
       "ok": true,
       "misses": 0
     },
@@ -223,6 +231,10 @@
       "ok": true,
       "misses": 0
     },
+    "meta-ray-ban-display/motion/fact3": {
+      "ok": true,
+      "misses": 0
+    },
     "ray-ban-meta-gen-2/motion/fact0": {
       "ok": true,
       "misses": 0
@@ -232,6 +244,10 @@
       "misses": 0
     },
     "ray-ban-meta-gen-2/motion/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/motion/fact3": {
       "ok": true,
       "misses": 0
     },
@@ -299,6 +315,10 @@
       "ok": true,
       "misses": 0
     },
+    "meta-ray-ban-display/distribution/fact3": {
+      "ok": true,
+      "misses": 0
+    },
     "ray-ban-meta-gen-2/camera_frames/fact4": {
       "ok": true,
       "misses": 0
@@ -316,6 +336,10 @@
       "misses": 0
     },
     "ray-ban-meta-gen-2/distribution/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "ray-ban-meta-gen-2/distribution/fact3": {
       "ok": true,
       "misses": 0
     },
@@ -448,6 +472,14 @@
       "misses": 0
     },
     "even-realities-g2/distribution/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/display_pixels/fact3": {
+      "ok": true,
+      "misses": 0
+    },
+    "even-realities-g2/display_pixels/fact4": {
       "ok": true,
       "misses": 0
     },
@@ -587,6 +619,10 @@
       "ok": true,
       "misses": 0
     },
+    "mentra-live/camera_photo/fact2": {
+      "ok": true,
+      "misses": 0
+    },
     "mentra-live/camera_photo/fact1": {
       "ok": true,
       "misses": 0
@@ -600,6 +636,10 @@
       "misses": 0
     },
     "mentra-live/gotcha0": {
+      "ok": true,
+      "misses": 0
+    },
+    "mentra-live/motion/fact1": {
       "ok": true,
       "misses": 0
     },
@@ -632,6 +672,82 @@
       "misses": 0
     },
     "mentra-live/gotcha2": {
+      "ok": true,
+      "misses": 0
+    },
+    "brilliant-labs-halo/display_draw/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "brilliant-labs-halo/motion/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "brilliant-labs-halo/no_hardware/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "brilliant-labs-halo/display_draw/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "brilliant-labs-halo/display_pixels/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "brilliant-labs-halo/display_pixels/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "brilliant-labs-halo/camera_frames/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "brilliant-labs-halo/camera_photo/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "brilliant-labs-halo/input/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "brilliant-labs-halo/microphone/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "brilliant-labs-halo/speaker/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "brilliant-labs-halo/runtime/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "brilliant-labs-halo/runtime/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "brilliant-labs-halo/distribution/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "brilliant-labs-halo/access/fact0": {
+      "ok": true,
+      "misses": 0
+    },
+    "brilliant-labs-halo/access/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "brilliant-labs-halo/access/fact2": {
+      "ok": true,
+      "misses": 0
+    },
+    "brilliant-labs-halo/no_hardware/fact1": {
+      "ok": true,
+      "misses": 0
+    },
+    "brilliant-labs-halo/no_hardware/fact2": {
       "ok": true,
       "misses": 0
     }

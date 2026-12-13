@@ -20,7 +20,7 @@ questions:
 
   display_pixels:
     answer: info
-    summary: 576 x 288 pixels per eye, monochrome green with 16 levels. Black pixels are off, so they are transparent.
+    summary: 576 x 288 pixels per eye, monochrome green with 16 levels. Black pixels are off, so they are transparent. The specifications list a 27.5° field of view and 1,200 nits.
     facts:
       - quote: "Each eye displays a 576 x 288 pixel canvas."
         source: https://hub.evenrealities.com/docs/build/display
@@ -29,11 +29,10 @@ questions:
         source_updated: "2026-11-26"
       - quote: "White pixels show as bright green; black pixels are off (transparent)."
         source: https://hub.evenrealities.com/docs/build/display
-    not_found:
-      - what: Field of view and brightness.
-        searched:
-          - https://hub.evenrealities.com/docs/get-started/overview
-          - https://hub.evenrealities.com/docs/build/display
+      - quote: "FoV 27.5°"
+        source: https://support.evenrealities.com/hc/en-us/articles/13499229138959-Specifications
+      - quote: "Brightness 1200 nits"
+        source: https://support.evenrealities.com/hc/en-us/articles/13499229138959-Specifications
 
   camera_frames:
     answer: no_hardware
