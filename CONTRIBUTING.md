@@ -42,7 +42,7 @@ questions:
 
 ### Quotes
 
-- Copy the sentence exactly. 25 words or fewer.
+- Copy the sentence exactly. Use 25 words or fewer and link to the HTTPS source.
 - Vendor sources only: official docs, the vendor's own repositories, or a staff answer in the vendor's official forum.
 - Run `npm run check-sources` if you can. It fetches the page and looks for your quote word for word. The same check runs every month.
 
@@ -58,7 +58,7 @@ The [open details page](https://sonnypyo.github.io/caniglass/help-wanted.html) l
 
 ### 2. Test on real hardware
 
-See [docs/hardware-tests.md](docs/hardware-tests.md). Add:
+See [docs/hardware-tests.md](docs/hardware-tests.md). You can [report a test without editing YAML](https://github.com/sonnypyo/caniglass/issues/new?template=hardware-test.yml) or add:
 
 ```yaml
     tested:
@@ -80,10 +80,11 @@ Older seed files for other devices are in `data/drafts/v1/`. They are a starting
 ## Run the checks locally (optional)
 
 ```bash
-npm install
+npm ci
 npm run validate        # format and rules
 npm run check-sources   # every quote against its live page (uses Chrome for JavaScript-only pages)
 npm run build           # site into dist/, refreshes the README table
+npm test                # SDK, MCP stdio and site filter
 npm run serve           # http://localhost:4173
 ```
 

@@ -9,22 +9,22 @@
 이 프로젝트는 기기마다 열두 가지 구체적인 질문에 답합니다. **모든 답에는 제조사가 쓴 문장 그대로와 링크가 들어 있고**, 그 문장이 아직 페이지에 있는지 스크립트가 다시 확인합니다.
 
 <!-- matrix:start -->
-| | [Meta Ray-Ban Display](https://sonnypyo.github.io/caniglass/devices/meta-ray-ban-display.html) | [Ray-Ban Meta (Gen 2)](https://sonnypyo.github.io/caniglass/devices/ray-ban-meta-gen-2.html) | [Even G2](https://sonnypyo.github.io/caniglass/devices/even-realities-g2.html) | [Mentra Live](https://sonnypyo.github.io/caniglass/devices/mentra-live.html) |
-| --- | :-: | :-: | :-: | :-: |
-| Draw on the display | ✅ | ➖ | ✅ | ➖ |
-| Display pixels | ℹ️ | ➖ | ℹ️ | ➖ |
-| Live camera frames | ✅ | ✅ | ➖ | ✅ |
-| High-resolution photo | ✅ | ✅ | ➖ | ✅ |
-| Microphone audio | ✅ | ✅ | ✅ | ✅ |
-| Speaker output | ✅ | ✅ | ➖ | ✅ |
-| Head motion | ✅ | 🟡 | ✅ | 🟡 |
-| Touch and buttons | ✅ | 🟡 | ✅ | ✅ |
-| Runs on the glasses | 🟡 | ❌ | ❌ | ❌ |
-| Getting access | 🟡 | 🟡 | ✅ | 🟡 |
-| Test without hardware | 🟡 | ✅ | ✅ | 🟡 |
-| Ship to users | 🟡 | 🟡 | ✅ | ✅ |
+| | [Meta Ray-Ban Display](https://sonnypyo.github.io/caniglass/devices/meta-ray-ban-display.html) | [Ray-Ban Meta (Gen 2)](https://sonnypyo.github.io/caniglass/devices/ray-ban-meta-gen-2.html) | [Even G2](https://sonnypyo.github.io/caniglass/devices/even-realities-g2.html) | [Mentra Live](https://sonnypyo.github.io/caniglass/devices/mentra-live.html) | [Brilliant Labs Halo](https://sonnypyo.github.io/caniglass/devices/brilliant-labs-halo.html) |
+| --- | :-: | :-: | :-: | :-: | :-: |
+| Draw on the display | ✅ | ➖ | ✅ | ➖ | ✅ |
+| Display pixels | ℹ️ | ➖ | ℹ️ | ➖ | ℹ️ |
+| Live camera frames | ✅ | ✅ | ➖ | ✅ | ❔ |
+| High-resolution photo | ✅ | ✅ | ➖ | ✅ | 🟡 |
+| Microphone audio | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Speaker output | ✅ | ✅ | ➖ | ✅ | ✅ |
+| Head motion | ✅ | 🟡 | ✅ | 🟡 | ✅ |
+| Touch and buttons | ✅ | 🟡 | ✅ | ✅ | ✅ |
+| Runs on the glasses | 🟡 | ❌ | ❌ | ❌ | 🟡 |
+| Getting access | 🟡 | 🟡 | ✅ | 🟡 | 🟡 |
+| Test without hardware | 🟡 | ✅ | ✅ | 🟡 | 🟡 |
+| Ship to users | 🟡 | 🟡 | ✅ | ✅ | ✅ |
 
-158 vendor quotes · 158 of 158 quotes found word for word on the vendor pages on 2026-12-07 · 0 of 48 answers tested on hardware · 22 open details
+187 vendor quotes · 187 of 187 quotes matched on vendor pages on 2026-12-13 · 0 of 60 answers tested on hardware · 21 open details
 <!-- matrix:end -->
 
 ✅ 됨 · 🟡 일부 · ❌ 안 됨 · ➖ 해당 하드웨어 없음 · ℹ️ 정보 · ❔ 찾아봤지만 문서에 없음 · ⚠️ 제조사 자료끼리 다름
@@ -38,6 +38,49 @@
 
 튜토리얼이 아니라 참고 자료입니다. 기기를 정한 뒤에는 제조사 문서를 보세요.
 
+## SDK와 MCP 서버
+
+Node.js 20 이상에서 [v0.2.0 릴리스](https://github.com/sonnypyo/caniglass/releases/tag/v0.2.0)를 설치하세요.
+SDK와 서버는 설치한 버전에 포함된 데이터를 읽습니다. 웹 표는 더 최근에 갱신됐을 수 있습니다.
+
+```sh
+npm install https://github.com/sonnypyo/caniglass/releases/download/v0.2.0/caniglass-0.2.0.tgz
+```
+
+### JavaScript와 TypeScript
+
+```js
+import { listDevices, listQuestions, compareDevices, getCapability, getMetadata } from 'caniglass';
+
+console.log(getMetadata(), listDevices(), listQuestions());
+console.table(compareDevices(['display_draw', 'camera_frames']));
+console.log(getCapability('brilliant-labs-halo', 'camera_frames'));
+```
+
+비교할 때는 `need`가 있는 질문 ID를 사용하세요. 필수 기능이 빠지면 `no`, 제약이 있거나 근거가 불충분하면 `partly`, 선택한 기능을 모두 지원한다고 문서에 적혀 있으면 `yes`입니다. 개별 답변에서 인용문, 상충하는 자료와 실기기 증거를 확인하세요. 잘못된 ID, 빈 목록, 중복 항목에는 `RangeError`가 발생합니다.
+
+### MCP 연결
+
+설치 후 MCP 클라이언트에서 아래 경로를 실제 설치 위치의 절대 경로로 바꾸세요. 실행할 때는 API 키나 네트워크 연결이 필요 없습니다.
+
+```json
+{
+  "mcpServers": {
+    "caniglass": {
+      "command": "node",
+      "args": ["/absolute/path/to/project/node_modules/caniglass/sdk/mcp.js"]
+    }
+  }
+}
+```
+
+- `list_catalog`에 `{}`를 보내면 기기와 질문 목록을 받습니다.
+- `compare_devices`에 `{"requirements":["display_draw","camera_frames"]}`를 보내면 두 기능을 함께 비교합니다.
+- `get_capability`에 `{"deviceId":"brilliant-labs-halo","questionId":"camera_frames"}`를 보내면 Halo의 실시간 영상 관련 근거를 받습니다.
+
+세 도구는 읽기 전용이며 출처 확인일과 저작자 표시가 포함된 텍스트와 구조화된 데이터를 반환합니다.
+설치된 명령은 `caniglass-mcp`입니다. 저장소에서 직접 실행하려면 `npm ci && npm run build` 후 `node sdk/mcp.js`를 사용하세요.
+
 ## 답 하나의 구성
 
 - **`facts`**: 제조사 문장 그대로(25단어 이하)와 링크. 요약은 인용이 말하는 만큼만 씁니다.
@@ -49,7 +92,7 @@
 
 ## 정확도를 지키는 방법
 
-`npm run check-sources`가 모든 출처 페이지를 다시 받아 모든 인용문을 글자 그대로 찾습니다. 자바스크립트로만 그려지는 페이지는 헤드리스 크롬으로 읽습니다. 두 번 연속 사라진 인용문은 사이트에 표시됩니다.
+`npm run check-sources`가 모든 출처 페이지를 다시 받아 대소문자, 구두점, 마크업과 공백을 정리한 뒤 인용문을 찾습니다. 자바스크립트로만 그려지는 페이지는 헤드리스 크롬으로 읽습니다. 두 번 연속 사라진 인용문은 사이트에 표시됩니다.
 
 검사를 통과했다는 것은 제조사 페이지에 그 문장이 아직 있다는 뜻입니다. 기능이 실제로 된다는 증명은 실기기 확인뿐이고, 표에 그런 답이 몇 개인지 적혀 있습니다.
 

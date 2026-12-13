@@ -29,7 +29,7 @@ const openItems = [...unreadItems, ...gapItems];
 /** A quote that failed the source check twice in a row is flagged on the site. */
 const sourceChanged = (key) => (sourceCheck.quotes?.[key]?.misses ?? 0) >= 2;
 const checkLine = sourceCheck.checked
-  ? `${sourceCheck.total - sourceCheck.failures} of ${sourceCheck.total} quotes found word for word on the vendor pages on ${sourceCheck.checked}`
+  ? `${sourceCheck.total - sourceCheck.failures} of ${sourceCheck.total} quotes matched on vendor pages on ${sourceCheck.checked}`
   : 'Quotes have not been checked against the vendor pages yet';
 
 // ---------- shared page chrome ----------
@@ -58,7 +58,7 @@ function page({ title, description, root = '.', body, script = '' }) {
 ${body}
 <footer class="footer">
   <p>${esc(checkLine)}. A passing check means the vendor page still says this. Only a test on real hardware proves it works.</p>
-  <p>Built ${today}. Data is CC BY 4.0, code is MIT. For machines: <a href="${root}/api/devices.json">devices.json</a> · <a href="${root}/llms.txt">llms.txt</a></p>
+  <p>Built ${today}. Data is CC BY 4.0, code is MIT. <a href="${repoUrl}#sdk-and-mcp-server">SDK and MCP server</a> · <a href="${root}/api/devices.json">devices.json</a> · <a href="${root}/llms.txt">llms.txt</a></p>
   <p>Not affiliated with any glasses maker. Product names are used only to identify the products. Quotes are short excerpts from the linked vendor pages.</p>
 </footer>
 ${script}
@@ -96,7 +96,7 @@ function indexPage() {
   return page({
     title: `${config.name} Smart glasses developer answers, quoted from vendor docs`,
     description: `What third-party developers can build on ${devices.map((d) => d.name).join(', ')}. ${allQuotes.length} vendor quotes, each linked and checked.`,
-    script: `<script>window.DEVICES=${JSON.stringify(devices.map((d) => d.name))};window.LABELS=${JSON.stringify(Object.fromEntries(questions.map((q) => [q.id, q.label])))};</script><script src="app.js" defer></script>`,
+    script: '<script type="module" src="app.js"></script>',
     body: `
 <header class="hero">
   <p class="eyebrow">${devices.length} devices · ${questions.length} questions · ${allQuotes.length} vendor quotes</p>
@@ -112,7 +112,7 @@ function indexPage() {
   <section class="needs" aria-label="Filter by what your app needs">
     <h2>What does your app need?</h2>
     <div class="chips">${chips}</div>
-    <div id="verdicts" class="verdicts" hidden></div>
+    <div id="verdicts" class="verdicts" aria-live="polite" hidden></div>
   </section>
   <div class="table-wrap">
     <table class="matrix">
@@ -216,7 +216,7 @@ function helpPage() {
   <p class="eyebrow"><a href="index.html">← All devices</a></p>
   <h1>${openItems.length} open details</h1>
   <p class="lede">${gapItems.length} looked for and not found on the pages listed, ${unreadItems.length} not read yet. Each line is one small pull request: find the vendor page that settles it, copy the sentence, and add it to the file in your browser. If you own the glasses, a test on real hardware is worth more than any quote: ${testedCount} of ${cells.length} answers have one so far.</p>
-  <div class="actions"><a class="btn primary" href="${repoUrl}/blob/${config.branch}/CONTRIBUTING.md">How to contribute</a><a class="btn" href="${repoUrl}/blob/${config.branch}/docs/hardware-tests.md">Hardware test recipes</a></div>
+  <div class="actions"><a class="btn primary" href="${repoUrl}/blob/${config.branch}/CONTRIBUTING.md">How to contribute</a><a class="btn" href="${repoUrl}/blob/${config.branch}/docs/hardware-tests.md">Hardware test recipes</a><a class="btn" href="${repoUrl}/issues/new?template=hardware-test.yml">Report a hardware test</a></div>
 </header>
 <main>${groups}</main>`,
   });
@@ -287,6 +287,7 @@ writeFileSync(join(DIST, 'api/devices.json'), JSON.stringify({
   devices: devices.map(({ file, ...rest }) => rest),
 }, null, 2));
 cpSync(join(ROOT, 'site'), DIST, { recursive: true });
+cpSync(join(ROOT, 'sdk/compare.js'), join(DIST, 'compare.js'));
 cpSync(join(ROOT, 'schema/device.schema.json'), join(DIST, 'schema/device.schema.json'));
 writeFileSync(join(DIST, '.nojekyll'), '');
 

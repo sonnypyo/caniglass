@@ -13,22 +13,22 @@ Every smart glasses maker opens a different slice of the hardware, and the detai
 This project answers twelve concrete questions for each device. **Every answer stores the vendor's own sentence and a link**, and a script re-checks that each sentence is still on the page.
 
 <!-- matrix:start -->
-| | [Meta Ray-Ban Display](https://sonnypyo.github.io/caniglass/devices/meta-ray-ban-display.html) | [Ray-Ban Meta (Gen 2)](https://sonnypyo.github.io/caniglass/devices/ray-ban-meta-gen-2.html) | [Even G2](https://sonnypyo.github.io/caniglass/devices/even-realities-g2.html) | [Mentra Live](https://sonnypyo.github.io/caniglass/devices/mentra-live.html) |
-| --- | :-: | :-: | :-: | :-: |
-| Draw on the display | ✅ | ➖ | ✅ | ➖ |
-| Display pixels | ℹ️ | ➖ | ℹ️ | ➖ |
-| Live camera frames | ✅ | ✅ | ➖ | ✅ |
-| High-resolution photo | ✅ | ✅ | ➖ | ✅ |
-| Microphone audio | ✅ | ✅ | ✅ | ✅ |
-| Speaker output | ✅ | ✅ | ➖ | ✅ |
-| Head motion | ✅ | 🟡 | ✅ | 🟡 |
-| Touch and buttons | ✅ | 🟡 | ✅ | ✅ |
-| Runs on the glasses | 🟡 | ❌ | ❌ | ❌ |
-| Getting access | 🟡 | 🟡 | ✅ | 🟡 |
-| Test without hardware | 🟡 | ✅ | ✅ | 🟡 |
-| Ship to users | 🟡 | 🟡 | ✅ | ✅ |
+| | [Meta Ray-Ban Display](https://sonnypyo.github.io/caniglass/devices/meta-ray-ban-display.html) | [Ray-Ban Meta (Gen 2)](https://sonnypyo.github.io/caniglass/devices/ray-ban-meta-gen-2.html) | [Even G2](https://sonnypyo.github.io/caniglass/devices/even-realities-g2.html) | [Mentra Live](https://sonnypyo.github.io/caniglass/devices/mentra-live.html) | [Brilliant Labs Halo](https://sonnypyo.github.io/caniglass/devices/brilliant-labs-halo.html) |
+| --- | :-: | :-: | :-: | :-: | :-: |
+| Draw on the display | ✅ | ➖ | ✅ | ➖ | ✅ |
+| Display pixels | ℹ️ | ➖ | ℹ️ | ➖ | ℹ️ |
+| Live camera frames | ✅ | ✅ | ➖ | ✅ | ❔ |
+| High-resolution photo | ✅ | ✅ | ➖ | ✅ | 🟡 |
+| Microphone audio | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Speaker output | ✅ | ✅ | ➖ | ✅ | ✅ |
+| Head motion | ✅ | 🟡 | ✅ | 🟡 | ✅ |
+| Touch and buttons | ✅ | 🟡 | ✅ | ✅ | ✅ |
+| Runs on the glasses | 🟡 | ❌ | ❌ | ❌ | 🟡 |
+| Getting access | 🟡 | 🟡 | ✅ | 🟡 | 🟡 |
+| Test without hardware | 🟡 | ✅ | ✅ | 🟡 | 🟡 |
+| Ship to users | 🟡 | 🟡 | ✅ | ✅ | ✅ |
 
-158 vendor quotes · 158 of 158 quotes found word for word on the vendor pages on 2026-12-07 · 0 of 48 answers tested on hardware · 22 open details
+187 vendor quotes · 187 of 187 quotes matched on vendor pages on 2026-12-13 · 0 of 60 answers tested on hardware · 21 open details
 <!-- matrix:end -->
 
 ✅ yes · 🟡 partly · ❌ no · ➖ the device lacks the hardware · ℹ️ informational · ❔ looked, not documented · ⚠️ vendor sources disagree
@@ -41,6 +41,54 @@ The [live table](https://sonnypyo.github.io/caniglass) shows a one-sentence answ
 - **When your coding agent invents an API.** Point it at [`llms.txt`](https://sonnypyo.github.io/caniglass/llms.txt). It carries the quotes and links, so the agent can show its evidence.
 
 It is a reference, not a tutorial. Once you have chosen a device, the vendor's docs are the place to be.
+
+## SDK and MCP server
+
+Install the [v0.2.0 release](https://github.com/sonnypyo/caniglass/releases/tag/v0.2.0) with Node.js 20+.
+Both interfaces read the packaged snapshot locally. The site may have newer data.
+
+```sh
+npm install https://github.com/sonnypyo/caniglass/releases/download/v0.2.0/caniglass-0.2.0.tgz
+```
+
+### JavaScript and TypeScript
+
+```js
+import { listDevices, listQuestions, compareDevices, getCapability, getMetadata } from 'caniglass';
+
+console.log(getMetadata(), listDevices(), listQuestions());
+console.table(compareDevices(['display_draw', 'camera_frames']));
+console.log(getCapability('brilliant-labs-halo', 'camera_frames'));
+```
+
+Use question IDs with a `need` for comparisons. A `no` verdict has a blocker.
+A `partly` verdict lists limits or unclear evidence. A `yes` means the selected
+capabilities have documented support. Look up individual answers for quotes,
+conflicting sources and hardware evidence. Invalid IDs, empty selections and
+duplicate requirements throw `RangeError`.
+
+### MCP over stdio
+
+After installation, set the absolute path to the installed entry point in your MCP client.
+No API key or network service is needed to run it.
+
+```json
+{
+  "mcpServers": {
+    "caniglass": {
+      "command": "node",
+      "args": ["/absolute/path/to/project/node_modules/caniglass/sdk/mcp.js"]
+    }
+  }
+}
+```
+
+- `list_catalog` takes `{}` and returns devices and questions.
+- `compare_devices` accepts `{"requirements":["display_draw","camera_frames"]}`.
+- `get_capability` accepts `{"deviceId":"brilliant-labs-halo","questionId":"camera_frames"}`.
+
+All three tools are read-only and return text and structured results with source-check dates and attribution.
+The installed CLI is `caniglass-mcp`. In a checkout, run `npm ci && npm run build` first, then use `node sdk/mcp.js`.
 
 ## How an answer is built
 
@@ -64,7 +112,7 @@ camera_photo:
 
 ## How it stays honest
 
-`npm run check-sources` re-fetches every source page and looks for every quote, word for word. Pages that only render with JavaScript are read through headless Chrome. A quote that goes missing twice in a row is flagged on the site.
+`npm run check-sources` re-fetches every source page and looks for each quote after normalizing case, punctuation, markup and whitespace. Pages that only render with JavaScript are read through headless Chrome. A quote that goes missing twice in a row is flagged on the site.
 
 A passing check means the vendor page still says this. It does not prove the feature works. Only a hardware test does, and the table says how many answers have one.
 
@@ -88,8 +136,9 @@ Data is CC BY 4.0. Use it anywhere and link back.
 ## Run it locally
 
 ```bash
-npm install
+npm ci
 npm run build
+npm test
 npm run check-sources
 npm run serve
 ```

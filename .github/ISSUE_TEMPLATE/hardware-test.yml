@@ -1,0 +1,43 @@
+name: Report a hardware test
+description: Share one reproducible result from a physical pair of glasses.
+title: "[Hardware] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [test recipes](https://github.com/sonnypyo/caniglass/blob/main/docs/hardware-tests.md).
+        Issues are public. Remove identifiers, faces, location, account details and credentials.
+        For a simulator or documentation correction, use the data correction form instead.
+  - type: input
+    id: device
+    attributes:
+      label: Device and firmware version
+    validations:
+      required: true
+  - type: input
+    id: capability
+    attributes:
+      label: Capability and test date
+      placeholder: Live camera frames, YYYY-MM-DD
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: SDK, app version, host model and operating system
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Link to the sample or describe the exact settings used.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Observed result and redacted evidence
+      description: Include a short log excerpt, screenshot or link. Failures are welcome.
+    validations:
+      required: true

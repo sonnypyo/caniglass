@@ -1,41 +1,43 @@
-// "What does your app need?" filter. Pick needs, see which devices cover them and what blocks the others.
+// "What does your app need?" filter.
+import { assess } from './compare.js';
+
 const chips = [...document.querySelectorAll('.chip')];
 const rows = [...document.querySelectorAll('.matrix tbody tr[data-question]')];
 const verdicts = document.getElementById('verdicts');
 const table = document.querySelector('.matrix');
+const deviceNames = [...table.querySelectorAll('thead strong')].map(node => node.textContent);
 const selected = new Set();
-
-const BLOCKING = ['unsupported', 'no_hardware'];
-const UNCLEAR = ['not_documented', 'conflicting'];
 
 function apply() {
   table.classList.toggle('filtering', selected.size > 0);
+  const picked = rows.filter(row => selected.has(row.dataset.question));
   for (const row of rows) row.classList.toggle('picked', selected.has(row.dataset.question));
   for (const cell of table.querySelectorAll('td[data-col]')) cell.classList.remove('col-blocked');
   verdicts.hidden = selected.size === 0;
+  verdicts.replaceChildren();
   if (!selected.size) return;
 
-  verdicts.innerHTML = window.DEVICES.map((name, col) => {
-    const blocked = [];
-    const partly = [];
-    const unclear = [];
-    for (const row of rows) {
-      if (!selected.has(row.dataset.question)) continue;
-      const answer = row.querySelector(`td[data-col="${col}"]`).dataset.answer;
-      const label = window.LABELS[row.dataset.question];
-      if (BLOCKING.includes(answer)) blocked.push(label);
-      else if (UNCLEAR.includes(answer)) unclear.push(label);
-      else if (answer === 'partial') partly.push(label);
-    }
+  deviceNames.forEach((name, col) => {
+    const selector = 'td[data-col="' + col + '"]';
+    const { verdict, blocked, limited, unclear } = assess(picked.map(row => [
+      row.querySelector('th strong').textContent, row.querySelector(selector).dataset.answer,
+    ]));
     if (blocked.length) {
-      for (const cell of table.querySelectorAll(`td[data-col="${col}"]`)) cell.classList.add('col-blocked');
+      for (const cell of table.querySelectorAll(selector)) cell.classList.add('col-blocked');
     }
-    const state = blocked.length ? 'no' : partly.length || unclear.length ? 'partly' : 'yes';
-    const detail = blocked.length
-      ? `Blocked by: ${blocked.join(', ')}`
-      : [partly.length ? `With limits: ${partly.join(', ')}` : '', unclear.length ? `Unclear: ${unclear.join(', ')}` : ''].filter(Boolean).join('. ') || 'Covers everything you picked';
-    return `<div class="verdict v-${state}"><strong>${name}</strong><span>${detail}</span></div>`;
-  }).join('');
+    const box = document.createElement('div');
+    box.className = 'verdict v-' + verdict;
+    const title = document.createElement('strong');
+    title.textContent = name;
+    const detail = document.createElement('span');
+    detail.textContent = [
+      blocked.length && 'Blocked by: ' + blocked.join(', '),
+      limited.length && 'With limits: ' + limited.join(', '),
+      unclear.length && 'Unclear: ' + unclear.join(', '),
+    ].filter(Boolean).join('. ') || 'Covers everything you picked';
+    box.append(title, detail);
+    verdicts.append(box);
+  });
 }
 
 for (const chip of chips) {
