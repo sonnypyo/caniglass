@@ -1,0 +1,357 @@
+{
+  "needs": [
+    "display_draw",
+    "camera_frames",
+    "camera_photo",
+    "microphone",
+    "speaker",
+    "motion",
+    "input",
+    "runtime",
+    "access",
+    "no_hardware",
+    "distribution"
+  ],
+  "devices": [
+    {
+      "id": "meta-ray-ban-display",
+      "answers": {
+        "display_draw": "supported",
+        "display_pixels": "info",
+        "camera_frames": "supported",
+        "camera_photo": "supported",
+        "microphone": "supported",
+        "speaker": "supported",
+        "motion": "supported",
+        "input": "supported",
+        "runtime": "partial",
+        "access": "partial",
+        "no_hardware": "partial",
+        "distribution": "partial"
+      }
+    },
+    {
+      "id": "ray-ban-meta-gen-2",
+      "answers": {
+        "display_draw": "no_hardware",
+        "display_pixels": "no_hardware",
+        "camera_frames": "supported",
+        "camera_photo": "supported",
+        "microphone": "supported",
+        "speaker": "supported",
+        "motion": "partial",
+        "input": "partial",
+        "runtime": "unsupported",
+        "access": "partial",
+        "no_hardware": "supported",
+        "distribution": "partial"
+      }
+    },
+    {
+      "id": "even-realities-g2",
+      "answers": {
+        "display_draw": "supported",
+        "display_pixels": "info",
+        "camera_frames": "no_hardware",
+        "camera_photo": "no_hardware",
+        "microphone": "supported",
+        "speaker": "no_hardware",
+        "motion": "supported",
+        "input": "supported",
+        "runtime": "unsupported",
+        "access": "supported",
+        "no_hardware": "supported",
+        "distribution": "supported"
+      }
+    },
+    {
+      "id": "mentra-live",
+      "answers": {
+        "display_draw": "no_hardware",
+        "display_pixels": "no_hardware",
+        "camera_frames": "supported",
+        "camera_photo": "supported",
+        "microphone": "supported",
+        "speaker": "supported",
+        "motion": "partial",
+        "input": "supported",
+        "runtime": "unsupported",
+        "access": "partial",
+        "no_hardware": "partial",
+        "distribution": "supported"
+      }
+    },
+    {
+      "id": "brilliant-labs-halo",
+      "answers": {
+        "display_draw": "supported",
+        "display_pixels": "info",
+        "camera_frames": "not_documented",
+        "camera_photo": "partial",
+        "microphone": "supported",
+        "speaker": "supported",
+        "motion": "supported",
+        "input": "supported",
+        "runtime": "partial",
+        "access": "partial",
+        "no_hardware": "partial",
+        "distribution": "supported"
+      }
+    },
+    {
+      "id": "even-realities-g1",
+      "answers": {
+        "display_draw": "partial",
+        "display_pixels": "info",
+        "camera_frames": "unsupported",
+        "camera_photo": "unsupported",
+        "microphone": "partial",
+        "speaker": "unsupported",
+        "motion": "partial",
+        "input": "not_documented",
+        "runtime": "unsupported",
+        "access": "partial",
+        "no_hardware": "partial",
+        "distribution": "supported"
+      }
+    },
+    {
+      "id": "mentra-display",
+      "answers": {
+        "display_draw": "supported",
+        "display_pixels": "info",
+        "camera_frames": "unsupported",
+        "camera_photo": "unsupported",
+        "microphone": "partial",
+        "speaker": "unsupported",
+        "motion": "partial",
+        "input": "not_documented",
+        "runtime": "unsupported",
+        "access": "partial",
+        "no_hardware": "partial",
+        "distribution": "supported"
+      }
+    },
+    {
+      "id": "nimo",
+      "answers": {
+        "display_draw": "supported",
+        "display_pixels": "info",
+        "camera_frames": "unsupported",
+        "camera_photo": "unsupported",
+        "microphone": "partial",
+        "speaker": "unsupported",
+        "motion": "partial",
+        "input": "partial",
+        "runtime": "unsupported",
+        "access": "partial",
+        "no_hardware": "partial",
+        "distribution": "supported"
+      }
+    },
+    {
+      "id": "oakley-meta-hstn",
+      "answers": {
+        "display_draw": "not_documented",
+        "display_pixels": "not_documented",
+        "camera_frames": "partial",
+        "camera_photo": "partial",
+        "microphone": "partial",
+        "speaker": "partial",
+        "motion": "partial",
+        "input": "partial",
+        "runtime": "unsupported",
+        "access": "partial",
+        "no_hardware": "partial",
+        "distribution": "partial"
+      }
+    },
+    {
+      "id": "oakley-meta-vanguard",
+      "answers": {
+        "display_draw": "not_documented",
+        "display_pixels": "not_documented",
+        "camera_frames": "partial",
+        "camera_photo": "partial",
+        "microphone": "partial",
+        "speaker": "partial",
+        "motion": "partial",
+        "input": "partial",
+        "runtime": "unsupported",
+        "access": "partial",
+        "no_hardware": "partial",
+        "distribution": "partial"
+      }
+    },
+    {
+      "id": "ray-ban-meta-gen-1",
+      "answers": {
+        "display_draw": "not_documented",
+        "display_pixels": "not_documented",
+        "camera_frames": "partial",
+        "camera_photo": "partial",
+        "microphone": "partial",
+        "speaker": "partial",
+        "motion": "partial",
+        "input": "partial",
+        "runtime": "unsupported",
+        "access": "partial",
+        "no_hardware": "partial",
+        "distribution": "partial"
+      }
+    },
+    {
+      "id": "vuzix-z100",
+      "answers": {
+        "display_draw": "partial",
+        "display_pixels": "info",
+        "camera_frames": "unsupported",
+        "camera_photo": "unsupported",
+        "microphone": "unsupported",
+        "speaker": "unsupported",
+        "motion": "unsupported",
+        "input": "not_documented",
+        "runtime": "unsupported",
+        "access": "partial",
+        "no_hardware": "partial",
+        "distribution": "supported"
+      }
+    },
+    {
+      "id": "xreal-1s",
+      "answers": {
+        "display_draw": "supported",
+        "display_pixels": "info",
+        "camera_frames": "partial",
+        "camera_photo": "not_documented",
+        "microphone": "partial",
+        "speaker": "partial",
+        "motion": "supported",
+        "input": "not_documented",
+        "runtime": "unsupported",
+        "access": "partial",
+        "no_hardware": "partial",
+        "distribution": "not_documented"
+      }
+    },
+    {
+      "id": "xreal-air",
+      "answers": {
+        "display_draw": "supported",
+        "display_pixels": "info",
+        "camera_frames": "no_hardware",
+        "camera_photo": "no_hardware",
+        "microphone": "partial",
+        "speaker": "partial",
+        "motion": "supported",
+        "input": "not_documented",
+        "runtime": "unsupported",
+        "access": "partial",
+        "no_hardware": "partial",
+        "distribution": "not_documented"
+      }
+    },
+    {
+      "id": "xreal-air-2",
+      "answers": {
+        "display_draw": "supported",
+        "display_pixels": "info",
+        "camera_frames": "no_hardware",
+        "camera_photo": "no_hardware",
+        "microphone": "partial",
+        "speaker": "partial",
+        "motion": "supported",
+        "input": "not_documented",
+        "runtime": "unsupported",
+        "access": "partial",
+        "no_hardware": "partial",
+        "distribution": "not_documented"
+      }
+    },
+    {
+      "id": "xreal-air-2-pro",
+      "answers": {
+        "display_draw": "supported",
+        "display_pixels": "info",
+        "camera_frames": "no_hardware",
+        "camera_photo": "no_hardware",
+        "microphone": "partial",
+        "speaker": "partial",
+        "motion": "supported",
+        "input": "not_documented",
+        "runtime": "unsupported",
+        "access": "partial",
+        "no_hardware": "partial",
+        "distribution": "not_documented"
+      }
+    },
+    {
+      "id": "xreal-air-2-ultra",
+      "answers": {
+        "display_draw": "supported",
+        "display_pixels": "info",
+        "camera_frames": "partial",
+        "camera_photo": "not_documented",
+        "microphone": "partial",
+        "speaker": "partial",
+        "motion": "supported",
+        "input": "supported",
+        "runtime": "unsupported",
+        "access": "partial",
+        "no_hardware": "partial",
+        "distribution": "not_documented"
+      }
+    },
+    {
+      "id": "xreal-light",
+      "answers": {
+        "display_draw": "partial",
+        "display_pixels": "info",
+        "camera_frames": "not_documented",
+        "camera_photo": "not_documented",
+        "microphone": "partial",
+        "speaker": "partial",
+        "motion": "not_documented",
+        "input": "not_documented",
+        "runtime": "unsupported",
+        "access": "not_documented",
+        "no_hardware": "not_documented",
+        "distribution": "not_documented"
+      }
+    },
+    {
+      "id": "xreal-one",
+      "answers": {
+        "display_draw": "supported",
+        "display_pixels": "info",
+        "camera_frames": "partial",
+        "camera_photo": "not_documented",
+        "microphone": "partial",
+        "speaker": "partial",
+        "motion": "supported",
+        "input": "not_documented",
+        "runtime": "unsupported",
+        "access": "partial",
+        "no_hardware": "partial",
+        "distribution": "not_documented"
+      }
+    },
+    {
+      "id": "xreal-one-pro",
+      "answers": {
+        "display_draw": "supported",
+        "display_pixels": "info",
+        "camera_frames": "partial",
+        "camera_photo": "not_documented",
+        "microphone": "partial",
+        "speaker": "partial",
+        "motion": "supported",
+        "input": "not_documented",
+        "runtime": "unsupported",
+        "access": "partial",
+        "no_hardware": "partial",
+        "distribution": "not_documented"
+      }
+    }
+  ]
+}

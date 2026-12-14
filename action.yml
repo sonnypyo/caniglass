@@ -1,0 +1,26 @@
+name: Can I Glass?
+description: Check a device against documented smart glasses requirements offline
+inputs:
+  device:
+    description: Device ID from caniglass list
+    required: true
+  requirements:
+    description: Comma-separated question IDs such as display_draw,microphone
+    required: true
+  strict:
+    description: Fail unless every answer is supported
+    default: 'true'
+outputs:
+  verdict:
+    description: 'yes, partly or no'
+    value: ${{ steps.compare.outputs.verdict }}
+runs:
+  using: composite
+  steps:
+    - id: compare
+      shell: bash
+      env:
+        DEVICE_ID: ${{ inputs.device }}
+        REQUIREMENTS: ${{ inputs.requirements }}
+        STRICT_MODE: ${{ inputs.strict }}
+      run: node "$GITHUB_ACTION_PATH/action/check.js"

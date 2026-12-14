@@ -95,3 +95,11 @@ Editing `data/questions.yaml` affects every device file. Open an issue first, an
 ## If you work for a glasses maker
 
 You are welcome here. Say who you work for in the pull request and link to public documentation.
+
+## Keeping the packages aligned
+
+Run `npm run build` after changing data. Include the generated `action/catalog.json`
+and both README tables in the same PR. Do not edit generated answers directly.
+The [developer guide](docs/developer-tools.md#development-checks) covers SDK parity
+and the simulator. A simulator trace can reproduce app behavior. Only include a
+`tested` field for real hardware with a reproducible procedure and public evidence.

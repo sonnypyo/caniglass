@@ -1,0 +1,9 @@
+[
+  { "type": "preset", "value": "halo" },
+  { "type": "text", "value": "Next stop" },
+  { "type": "motion", "yaw": 40, "pitch": -15 },
+  { "type": "button", "value": "tap" },
+  { "type": "button", "value": "double" },
+  { "type": "button", "value": "hold" },
+  { "type": "button", "value": "hold" }
+]

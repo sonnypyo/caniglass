@@ -1,3 +1,8 @@
 node_modules/
 dist/
 .DS_Store
+python/build/
+*.egg-info/
+__pycache__/
+python/src/caniglass/devices.json
+python/src/caniglass/LICENSE*

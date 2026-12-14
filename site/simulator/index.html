@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart Glasses Simulator · Can I Glass?</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header><a href="https://sonnypyo.github.io/caniglass/">← Can I Glass?</a><span>LOCAL ONLY &nbsp; / &nbsp; NO DEVICE NEEDED</span></header>
+<main>
+  <h1>Smart Glasses Simulator</h1>
+  <p>Preview a display, send input events and save a repeatable test case.</p>
+  <div class="layout">
+    <section class="preview" aria-label="Display preview">
+      <div class="status"><strong id="model">Display</strong><span id="dimensions"></span></div>
+      <div class="scene">
+        <div class="mesh"></div>
+        <canvas width="576" height="288" aria-label="Simulated glasses display"></canvas>
+      </div>
+      <div class="status"><span id="attitude"></span><span id="power" aria-live="polite"></span></div>
+    </section>
+    <section class="controls" aria-label="Simulator inputs">
+      <label for="preset">Display preset</label>
+      <select id="preset"></select>
+      <form id="message"><label for="text">On-screen message</label>
+        <div class="line"><input id="text" maxlength="80" autocomplete="off"><button class="primary">Send</button></div>
+      </form>
+      <label for="yaw">Yaw <output id="yawValue"></output></label>
+      <input id="yaw" type="range" min="-90" max="90" value="0">
+      <label for="pitch">Pitch <output id="pitchValue"></output></label>
+      <input id="pitch" type="range" min="-45" max="45" value="0">
+      <div class="line" id="buttons"><button data-key="tap">Tap</button><button data-key="double">Double</button><button data-key="hold">Hold</button></div>
+      <small>Tap confirms. Double centers the view. Hold toggles the display.</small>
+    </section>
+  </div>
+  <section class="events">
+    <div class="tools"><h2>Event trace <span id="count"></span></h2>
+      <div class="line"><button id="reset">Reset</button><button id="load">Import</button><button id="save">Export</button><button id="play" class="primary">Replay</button></div>
+    </div>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <div id="error" role="alert"></div>
+    <ol id="log" aria-label="Most recent events first"></ol>
+  </section>
+  <p class="note">Presets approximate drawable pixel dimensions. Controls are synthetic. Optics, brightness, timing, physical controls and SDK support require hardware tests. Animation replays one event per step. This page uses no camera or microphone.</p>
+  <footer><a href="https://github.com/sonnypyo/caniglass">Source &amp; data</a> · Can I Glass? · CC BY 4.0 data · MIT code</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,93 @@
+id: xreal-air-2-pro
+name: XREAL Air 2 Pro
+maker: XREAL
+kind: display glasses
+homepage: https://docs.xreal.com/XREALDevices/XREAL%20Glasses
+docs: https://docs.xreal.com/XREALDevices/Compatibility
+note: Scope limited to the XREAL Unity SDK and a compatible Android host. Specifications refer to one eye.
+questions:
+  display_draw:
+    answer: supported
+    summary: Create a Unity scene with the Interaction Basics rendering assets on a supported Android host.
+    facts:
+      - quote: Start developing your XREAL Unity apps on Android phone.
+        source: https://docs.xreal.com/Getting%20Started%20with%20XREAL%20SDK
+      - quote: setup of basic rendering and interactions
+        source: https://docs.xreal.com/Getting%20Started%20with%20XREAL%20SDK
+  display_pixels:
+    answer: info
+    summary: The panel provides 1920 × 1080 per eye.
+    facts:
+      - quote: Resolution Per Eye
+        source: https://docs.xreal.com/XREALDevices/XREAL%20Glasses
+      - quote: 1920 * 1080
+        source: https://docs.xreal.com/XREALDevices/XREAL%20Glasses
+  camera_frames:
+    answer: no_hardware
+    summary: XREAL explicitly excludes cameras on the Air, Air 2 and Air 2 Pro.
+    facts:
+      - quote: XREAL Air, Air 2, and Air 2 Pro have no camera
+        source: https://docs.xreal.com/XREALDevices/Compatibility
+  camera_photo:
+    answer: no_hardware
+    summary: XREAL explicitly excludes cameras on the Air, Air 2 and Air 2 Pro.
+    facts:
+      - quote: XREAL Air, Air 2, and Air 2 Pro have no camera
+        source: https://docs.xreal.com/XREALDevices/Compatibility
+  microphone:
+    answer: partial
+    summary: The specifications list microphones. Check whether the host exposes a usable recording route.
+    facts:
+      - quote: Dual Speakers and Microphones
+        source: https://docs.xreal.com/XREALDevices/XREAL%20Glasses
+  speaker:
+    answer: partial
+    summary: Dual speakers are present. Application audio routing depends on the host.
+    facts:
+      - quote: Dual Speakers and Microphones
+        source: https://docs.xreal.com/XREALDevices/XREAL%20Glasses
+  motion:
+    answer: supported
+    summary: Head tracking provides rotation only on this model.
+    facts:
+      - quote: Head Tracking 6DoF 3DoF 6DoF
+        source: https://docs.xreal.com/XREALDevices/Compatibility
+      - quote: no tracking features other than rotations
+        source: https://docs.xreal.com/XREALDevices/Compatibility
+  input:
+    answer: not_documented
+    summary: No glasses button or gesture callback is documented here for this model.
+    not_found:
+      - what: No glasses button or gesture callback is documented here for this model.
+        searched:
+          - https://docs.xreal.com/XREALDevices/Compatibility
+          - https://docs.xreal.com/Getting%20Started%20with%20XREAL%20SDK
+  runtime:
+    answer: unsupported
+    summary: The documented Unity workflow runs on an Android host.
+    facts:
+      - quote: Start developing your XREAL Unity apps on Android phone.
+        source: https://docs.xreal.com/Getting%20Started%20with%20XREAL%20SDK
+  access:
+    answer: partial
+    summary: The quickstart requires a Beam Pro or supported phone and Unity with Android build tools.
+    facts:
+      - quote: Beam Pro or a supported Android Phone
+        source: https://docs.xreal.com/Getting%20Started%20with%20XREAL%20SDK
+      - quote: Unity LTS (Long Term Support) versions with Android Build Support
+        source: https://docs.xreal.com/Getting%20Started%20with%20XREAL%20SDK
+  no_hardware:
+    answer: partial
+    summary: The compatibility chart lists emulator testing. Verify hardware-specific behavior separately.
+    facts:
+      - quote: Emulator Testing Yes Yes Yes
+        source: https://docs.xreal.com/XREALDevices/Compatibility
+  distribution:
+    answer: not_documented
+    summary: No public store submission policy was found in the quickstart or compatibility chart.
+    not_found:
+      - what: No public store submission policy was found in the quickstart or compatibility chart.
+        searched:
+          - https://docs.xreal.com/Getting%20Started%20with%20XREAL%20SDK
+          - https://docs.xreal.com/XREALDevices/Compatibility
+checked: 2026-12-14

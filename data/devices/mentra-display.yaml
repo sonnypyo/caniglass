@@ -1,0 +1,95 @@
+id: mentra-display
+name: Mentra Display
+maker: Mentra
+kind: display glasses
+docs: https://github.com/Mentra-Community/MentraOS/blob/df88dd70700b26309526a0f01601cc735fd5c0ef/mobile/modules/engine/src/types/capabilities/mentra-display.ts
+note: Scope limited to the MentraOS engine profile and Miniapp SDK. A profile flag describes the integration, not all physical hardware or other SDKs.
+questions:
+  display_draw:
+    answer: supported
+    summary: MentraOS exposes positioned content and bitmap support.
+    facts:
+      - quote: "hasDisplay: true"
+        source: https://github.com/Mentra-Community/MentraOS/blob/df88dd70700b26309526a0f01601cc735fd5c0ef/mobile/modules/engine/src/types/capabilities/mentra-display.ts
+      - quote: "canPosition: true"
+        source: https://github.com/Mentra-Community/MentraOS/blob/df88dd70700b26309526a0f01601cc735fd5c0ef/mobile/modules/engine/src/types/capabilities/mentra-display.ts
+      - quote: "canDisplayBitmap: true"
+        source: https://github.com/Mentra-Community/MentraOS/blob/df88dd70700b26309526a0f01601cc735fd5c0ef/mobile/modules/engine/src/types/capabilities/mentra-display.ts
+  display_pixels:
+    answer: info
+    summary: MentraOS lists a green 640 × 480 display.
+    facts:
+      - quote: "width: 640, height: 480"
+        source: https://github.com/Mentra-Community/MentraOS/blob/df88dd70700b26309526a0f01601cc735fd5c0ef/mobile/modules/engine/src/types/capabilities/mentra-display.ts
+      - quote: 'color: "green"'
+        source: https://github.com/Mentra-Community/MentraOS/blob/df88dd70700b26309526a0f01601cc735fd5c0ef/mobile/modules/engine/src/types/capabilities/mentra-display.ts
+  camera_frames:
+    answer: unsupported
+    summary: MentraOS reports no camera for this profile.
+    facts:
+      - quote: "hasCamera: false"
+        source: https://github.com/Mentra-Community/MentraOS/blob/df88dd70700b26309526a0f01601cc735fd5c0ef/mobile/modules/engine/src/types/capabilities/mentra-display.ts
+  camera_photo:
+    answer: unsupported
+    summary: MentraOS reports no camera for this profile.
+    facts:
+      - quote: "hasCamera: false"
+        source: https://github.com/Mentra-Community/MentraOS/blob/df88dd70700b26309526a0f01601cc735fd5c0ef/mobile/modules/engine/src/types/capabilities/mentra-display.ts
+  microphone:
+    answer: partial
+    summary: MentraOS lists a microphone. Check stream permissions and audio format on hardware.
+    facts:
+      - quote: "hasMicrophone: true"
+        source: https://github.com/Mentra-Community/MentraOS/blob/df88dd70700b26309526a0f01601cc735fd5c0ef/mobile/modules/engine/src/types/capabilities/mentra-display.ts
+  speaker:
+    answer: unsupported
+    summary: No speaker is exposed in the MentraOS profile.
+    facts:
+      - quote: "hasSpeaker: false"
+        source: https://github.com/Mentra-Community/MentraOS/blob/df88dd70700b26309526a0f01601cc735fd5c0ef/mobile/modules/engine/src/types/capabilities/mentra-display.ts
+  motion:
+    answer: partial
+    summary: The engine lists an IMU. The Miniapp raw accelerometer API is currently limited to G2.
+    facts:
+      - quote: "hasIMU: true"
+        source: https://github.com/Mentra-Community/MentraOS/blob/df88dd70700b26309526a0f01601cc735fd5c0ef/mobile/modules/engine/src/types/capabilities/mentra-display.ts
+      - quote: "`onAccel` streams raw accelerometer readings, `{x, y, z}` in g plus a timestamp. This is G2-only today."
+        source: https://docs.mentraglass.com/app-devs/core-concepts/imu.md
+  input:
+    answer: not_documented
+    summary: The profile does not establish support for touch or gesture events.
+    not_found:
+      - what: The profile does not establish support for touch or gesture events.
+        searched:
+          - https://github.com/Mentra-Community/MentraOS/blob/df88dd70700b26309526a0f01601cc735fd5c0ef/mobile/modules/engine/src/types/capabilities/mentra-display.ts
+  runtime:
+    answer: unsupported
+    summary: Miniapps execute inside the Mentra App on the phone.
+    facts:
+      - quote: runs on the user's phone, inside the Mentra App
+        source: https://docs.mentraglass.com/app-devs/getting-started/overview.md
+  access:
+    answer: partial
+    summary: The Miniapp SDK is in beta and its APIs may change.
+    facts:
+      - quote: The SDK is in beta, so its APIs may change before general availability.
+        source: https://docs.mentraglass.com/app-devs/getting-started/overview.md
+  no_hardware:
+    answer: partial
+    summary: The Miniapp quickstart can be completed without glasses.
+    facts:
+      - quote: "You can do the whole thing **without glasses**: the display just won't have anywhere to draw."
+        source: https://docs.mentraglass.com/app-devs/getting-started/quickstart.md
+  distribution:
+    answer: supported
+    summary: A miniapp is installable by anyone with its HTTPS URL. Listing in the Mentra Miniapp Store goes through staff review.
+    facts:
+      - quote: host it at an HTTPS URL and share the link
+        source: https://docs.mentraglass.com/app-devs/getting-started/overview.md
+      - quote: installable by anyone with its URL, and out of browse and search
+        source: https://docs.mentraglass.com/app-devs/getting-started/publish.md
+      - quote: or get it listed in the Mentra Miniapp Store
+        source: https://docs.mentraglass.com/app-devs/getting-started/overview.md
+      - quote: Mentra staff review the submission and approve or reject it.
+        source: https://docs.mentraglass.com/app-devs/getting-started/publish.md
+checked: 2026-12-14

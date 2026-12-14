@@ -18,3 +18,9 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+      - run: git diff --exit-code -- action/catalog.json
+      - run: PYTHONPATH=python/src python3 -m unittest discover -s python/tests
+      - uses: ./
+        with:
+          device: mentra-live
+          requirements: camera_frames, microphone

@@ -32,4 +32,18 @@ test('each generated filter matches the SDK and toggles back to the unfiltered t
     });
   }
   assert.equal(document.querySelectorAll('.col-blocked').length, 0);
+  const search = document.getElementById('find');
+  function find(term) {
+    search.value = term;
+    search.dispatchEvent(new document.defaultView.Event('input'));
+  }
+  chips[0].click();
+  find('Halo');
+  assert.equal(output.children.length, 1);
+  assert.equal(document.querySelector('.matrix').style.getPropertyValue('--columns'), '1');
+  find('unknown-model-id');
+  assert.equal(output.children.length, 0);
+  assert.equal(document.querySelector('.matrix').hidden, true);
+  find('');
+  assert.equal(output.children.length, compareDevices(['display_draw']).length);
 });

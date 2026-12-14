@@ -6,11 +6,22 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA.md)
 
-[Live table](https://sonnypyo.github.io/caniglass) · [Open details](https://sonnypyo.github.io/caniglass/help-wanted.html) · [한국어](README.ko.md)
+[Simulator](https://sonnypyo.github.io/caniglass/simulator/) · [Downloads](https://github.com/sonnypyo/caniglass/releases/tag/v1.0.0) · [Live table](https://sonnypyo.github.io/caniglass) · [Open details](https://sonnypyo.github.io/caniglass/help-wanted.html) · [한국어](README.ko.md)
 
 Every smart glasses maker opens a different slice of the hardware, and the details that decide your project sit deep in the docs: stream resolution, whether a full-resolution photo is possible, whether your code can run without the phone, whether you can ship to the public at all. Blog round-ups get these wrong and go stale.
 
-This project answers twelve concrete questions for each device. **Every answer stores the vendor's own sentence and a link**, and a script re-checks that each sentence is still on the page.
+This project answers twelve concrete questions for each device. Inspect quotes from vendor docs and public SDK sources, or see where we looked when evidence is missing.
+
+## Try a project before buying hardware
+
+[Preview a display](https://sonnypyo.github.io/caniglass/simulator/), send button and motion events, and replay a JSON trace. Use this to check application logic. Test on a real device before shipping.
+
+The [tools guide](docs/developer-tools.md) covers the CLI, GitHub Actions, Python, Kotlin and the MCP bundle. This example checks live camera frames, drawing and audio input with Node 20+.
+
+```sh
+npm install https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-1.0.0.tgz
+npx caniglass check --camera --display --microphone
+```
 
 <!-- matrix:start -->
 | | [Meta Ray-Ban Display](https://sonnypyo.github.io/caniglass/devices/meta-ray-ban-display.html) | [Ray-Ban Meta (Gen 2)](https://sonnypyo.github.io/caniglass/devices/ray-ban-meta-gen-2.html) | [Even G2](https://sonnypyo.github.io/caniglass/devices/even-realities-g2.html) | [Mentra Live](https://sonnypyo.github.io/caniglass/devices/mentra-live.html) | [Brilliant Labs Halo](https://sonnypyo.github.io/caniglass/devices/brilliant-labs-halo.html) |
@@ -28,7 +39,52 @@ This project answers twelve concrete questions for each device. **Every answer s
 | Test without hardware | 🟡 | ✅ | ✅ | 🟡 | 🟡 |
 | Ship to users | 🟡 | 🟡 | ✅ | ✅ | ✅ |
 
-187 vendor quotes · 187 of 187 quotes matched on vendor pages on 2026-12-13 · 0 of 60 answers tested on hardware · 21 open details
+| | [Even Realities G1](https://sonnypyo.github.io/caniglass/devices/even-realities-g1.html) | [Mentra Display](https://sonnypyo.github.io/caniglass/devices/mentra-display.html) | [NIMO](https://sonnypyo.github.io/caniglass/devices/nimo.html) | [Oakley Meta HSTN](https://sonnypyo.github.io/caniglass/devices/oakley-meta-hstn.html) | [Oakley Meta Vanguard](https://sonnypyo.github.io/caniglass/devices/oakley-meta-vanguard.html) |
+| --- | :-: | :-: | :-: | :-: | :-: |
+| Draw on the display | 🟡 | ✅ | ✅ | ❔ | ❔ |
+| Display pixels | ℹ️ | ℹ️ | ℹ️ | ❔ | ❔ |
+| Live camera frames | ❌ | ❌ | ❌ | 🟡 | 🟡 |
+| High-resolution photo | ❌ | ❌ | ❌ | 🟡 | 🟡 |
+| Microphone audio | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 |
+| Speaker output | ❌ | ❌ | ❌ | 🟡 | 🟡 |
+| Head motion | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 |
+| Touch and buttons | ❔ | ❔ | 🟡 | 🟡 | 🟡 |
+| Runs on the glasses | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Getting access | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 |
+| Test without hardware | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 |
+| Ship to users | ✅ | ✅ | ✅ | 🟡 | 🟡 |
+
+| | [Ray-Ban Meta (Gen 1)](https://sonnypyo.github.io/caniglass/devices/ray-ban-meta-gen-1.html) | [Vuzix Z100](https://sonnypyo.github.io/caniglass/devices/vuzix-z100.html) | [XREAL 1S](https://sonnypyo.github.io/caniglass/devices/xreal-1s.html) | [XREAL Air](https://sonnypyo.github.io/caniglass/devices/xreal-air.html) | [XREAL Air 2](https://sonnypyo.github.io/caniglass/devices/xreal-air-2.html) |
+| --- | :-: | :-: | :-: | :-: | :-: |
+| Draw on the display | ❔ | 🟡 | ✅ | ✅ | ✅ |
+| Display pixels | ❔ | ℹ️ | ℹ️ | ℹ️ | ℹ️ |
+| Live camera frames | 🟡 | ❌ | 🟡 | ➖ | ➖ |
+| High-resolution photo | 🟡 | ❌ | ❔ | ➖ | ➖ |
+| Microphone audio | 🟡 | ❌ | 🟡 | 🟡 | 🟡 |
+| Speaker output | 🟡 | ❌ | 🟡 | 🟡 | 🟡 |
+| Head motion | 🟡 | ❌ | ✅ | ✅ | ✅ |
+| Touch and buttons | 🟡 | ❔ | ❔ | ❔ | ❔ |
+| Runs on the glasses | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Getting access | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 |
+| Test without hardware | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 |
+| Ship to users | 🟡 | ✅ | ❔ | ❔ | ❔ |
+
+| | [XREAL Air 2 Pro](https://sonnypyo.github.io/caniglass/devices/xreal-air-2-pro.html) | [XREAL Air 2 Ultra](https://sonnypyo.github.io/caniglass/devices/xreal-air-2-ultra.html) | [XREAL Light](https://sonnypyo.github.io/caniglass/devices/xreal-light.html) | [XREAL One](https://sonnypyo.github.io/caniglass/devices/xreal-one.html) | [XREAL One Pro](https://sonnypyo.github.io/caniglass/devices/xreal-one-pro.html) |
+| --- | :-: | :-: | :-: | :-: | :-: |
+| Draw on the display | ✅ | ✅ | 🟡 | ✅ | ✅ |
+| Display pixels | ℹ️ | ℹ️ | ℹ️ | ℹ️ | ℹ️ |
+| Live camera frames | ➖ | 🟡 | ❔ | 🟡 | 🟡 |
+| High-resolution photo | ➖ | ❔ | ❔ | ❔ | ❔ |
+| Microphone audio | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 |
+| Speaker output | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 |
+| Head motion | ✅ | ✅ | ❔ | ✅ | ✅ |
+| Touch and buttons | ❔ | ✅ | ❔ | ❔ | ❔ |
+| Runs on the glasses | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Getting access | 🟡 | 🟡 | ❔ | 🟡 | 🟡 |
+| Test without hardware | 🟡 | 🟡 | ❔ | 🟡 | 🟡 |
+| Ship to users | ❔ | ❔ | ❔ | ❔ | ❔ |
+
+455 source excerpts · 455 of 455 quotes matched on source pages on 2026-12-14 · 0 of 240 answers tested on hardware · 54 open details
 <!-- matrix:end -->
 
 ✅ yes · 🟡 partly · ❌ no · ➖ the device lacks the hardware · ℹ️ informational · ❔ looked, not documented · ⚠️ vendor sources disagree
@@ -44,11 +100,11 @@ It is a reference, not a tutorial. Once you have chosen a device, the vendor's d
 
 ## SDK and MCP server
 
-Install the [v0.2.0 release](https://github.com/sonnypyo/caniglass/releases/tag/v0.2.0) with Node.js 20+.
+Install the [v1.0.0 release](https://github.com/sonnypyo/caniglass/releases/tag/v1.0.0) with Node.js 20+.
 Both interfaces read the packaged snapshot locally. The site may have newer data.
 
 ```sh
-npm install https://github.com/sonnypyo/caniglass/releases/download/v0.2.0/caniglass-0.2.0.tgz
+npm install https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-1.0.0.tgz
 ```
 
 ### JavaScript and TypeScript

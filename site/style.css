@@ -102,7 +102,7 @@ h1 em { font-style: normal; color: var(--accent); }
 
 /* ---- table ---- */
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-.matrix { border-collapse: collapse; width: 100%; min-width: 980px; font-size: 0.9rem; table-layout: fixed; }
+.matrix { border-collapse: collapse; width: 100%; min-width: calc(190px + 222px * var(--columns)); font-size: 0.9rem; table-layout: fixed; }
 .matrix th, .matrix td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .matrix tbody tr:last-child > * { border-bottom: 0; }
 .matrix thead th { position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 2px solid var(--line); }
@@ -184,7 +184,12 @@ h1 em { font-style: normal; color: var(--accent); }
 @media (max-width: 640px) {
   .topbar, .hero, main, .footer { padding-left: 16px; padding-right: 16px; }
   .hero { padding-top: 22px; }
-  .matrix { min-width: 880px; }
+  .matrix { min-width: calc(130px + 202px * var(--columns)); }
+  .topbar, .toplinks { flex-wrap: wrap; gap: 10px; }
   .matrix th:first-child { width: 130px; }
   .matrix th, .matrix td { padding: 10px; }
 }
+
+.device-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+.device-filter input { padding: .55rem .85rem; max-width: 100%; font: inherit; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: .6rem; }
+#match-count { color: var(--muted); }

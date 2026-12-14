@@ -1,8 +1,7 @@
 {
   "name": "caniglass",
-  "version": "0.2.0",
-  "private": true,
-  "description": "Can I build it on smart glasses? A community-verified developer compatibility table.",
+  "version": "1.0.0",
+  "description": "Compare smart glasses APIs offline with linked sources, a CLI, an MCP server and a display simulator.",
   "type": "module",
   "license": "MIT",
   "repository": "github:sonnypyo/caniglass",
@@ -32,11 +31,13 @@
     ".": {
       "types": "./sdk/index.d.ts",
       "import": "./sdk/index.js"
-    }
+    },
+    "./simulator": "./sdk/simulator.js"
   },
   "types": "./sdk/index.d.ts",
   "bin": {
-    "caniglass-mcp": "sdk/mcp.js"
+    "caniglass-mcp": "sdk/mcp.js",
+    "caniglass": "sdk/cli.js"
   },
   "files": [
     "sdk",
@@ -44,5 +45,6 @@
     "LICENSE-DATA.md",
     "README.ko.md",
     "CONTRIBUTING.md"
-  ]
+  ],
+  "mcpName": "io.github.sonnypyo/caniglass"
 }

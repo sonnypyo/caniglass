@@ -2,11 +2,22 @@
 
 **이 스마트 글래스에서 이걸 만들 수 있나?** 제조사 문서 원문을 인용해 답하는 개발자용 자료입니다.
 
-[라이브 표](https://sonnypyo.github.io/caniglass) · [열린 세부 항목](https://sonnypyo.github.io/caniglass/help-wanted.html) · [English](README.md)
+[시뮬레이터](https://sonnypyo.github.io/caniglass/simulator/) · [설치 파일](https://github.com/sonnypyo/caniglass/releases/tag/v1.0.0) · [라이브 표](https://sonnypyo.github.io/caniglass) · [열린 세부 항목](https://sonnypyo.github.io/caniglass/help-wanted.html) · [English](README.md)
 
 스마트 글래스는 제조사마다 열어 주는 범위가 다르고, 프로젝트를 좌우하는 세부 사항은 문서 깊숙이 있습니다. 스트림 해상도, 원본 해상도 사진이 되는지, 폰 없이 코드가 도는지, 일반 사용자에게 배포할 수 있는지 같은 것들입니다. 블로그 비교 글은 이런 내용을 틀리게 적거나 금방 낡습니다.
 
-이 프로젝트는 기기마다 열두 가지 구체적인 질문에 답합니다. **모든 답에는 제조사가 쓴 문장 그대로와 링크가 들어 있고**, 그 문장이 아직 페이지에 있는지 스크립트가 다시 확인합니다.
+이 프로젝트는 기기마다 열두 가지 구체적인 질문에 답합니다. 공식 문서와 공개 SDK 소스에서 근거를 인용하고, 확인하지 못한 항목에는 찾아본 페이지를 남깁니다.
+
+## 기기 없이 먼저 확인하기
+
+[시뮬레이터](https://sonnypyo.github.io/caniglass/simulator/)에서 메시지를 표시하고, 버튼·고개 움직임을 입력해 JSON으로 저장하거나 재생해 보세요. 실기기 동작과 차이가 있습니다.
+
+[개발 도구 사용법](docs/developer-tools.md)에 CLI, GitHub Actions, Python, Kotlin, MCP 번들 설치법과 예제가 있습니다. 아래 명령은 Node.js 20 이상에서 실행합니다. 카메라는 실시간 프레임, 디스플레이는 화면 그리기를 뜻합니다.
+
+```sh
+npm install https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-1.0.0.tgz
+npx caniglass check --camera --display --microphone
+```
 
 <!-- matrix:start -->
 | | [Meta Ray-Ban Display](https://sonnypyo.github.io/caniglass/devices/meta-ray-ban-display.html) | [Ray-Ban Meta (Gen 2)](https://sonnypyo.github.io/caniglass/devices/ray-ban-meta-gen-2.html) | [Even G2](https://sonnypyo.github.io/caniglass/devices/even-realities-g2.html) | [Mentra Live](https://sonnypyo.github.io/caniglass/devices/mentra-live.html) | [Brilliant Labs Halo](https://sonnypyo.github.io/caniglass/devices/brilliant-labs-halo.html) |
@@ -24,12 +35,57 @@
 | Test without hardware | 🟡 | ✅ | ✅ | 🟡 | 🟡 |
 | Ship to users | 🟡 | 🟡 | ✅ | ✅ | ✅ |
 
-187 vendor quotes · 187 of 187 quotes matched on vendor pages on 2026-12-13 · 0 of 60 answers tested on hardware · 21 open details
+| | [Even Realities G1](https://sonnypyo.github.io/caniglass/devices/even-realities-g1.html) | [Mentra Display](https://sonnypyo.github.io/caniglass/devices/mentra-display.html) | [NIMO](https://sonnypyo.github.io/caniglass/devices/nimo.html) | [Oakley Meta HSTN](https://sonnypyo.github.io/caniglass/devices/oakley-meta-hstn.html) | [Oakley Meta Vanguard](https://sonnypyo.github.io/caniglass/devices/oakley-meta-vanguard.html) |
+| --- | :-: | :-: | :-: | :-: | :-: |
+| Draw on the display | 🟡 | ✅ | ✅ | ❔ | ❔ |
+| Display pixels | ℹ️ | ℹ️ | ℹ️ | ❔ | ❔ |
+| Live camera frames | ❌ | ❌ | ❌ | 🟡 | 🟡 |
+| High-resolution photo | ❌ | ❌ | ❌ | 🟡 | 🟡 |
+| Microphone audio | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 |
+| Speaker output | ❌ | ❌ | ❌ | 🟡 | 🟡 |
+| Head motion | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 |
+| Touch and buttons | ❔ | ❔ | 🟡 | 🟡 | 🟡 |
+| Runs on the glasses | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Getting access | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 |
+| Test without hardware | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 |
+| Ship to users | ✅ | ✅ | ✅ | 🟡 | 🟡 |
+
+| | [Ray-Ban Meta (Gen 1)](https://sonnypyo.github.io/caniglass/devices/ray-ban-meta-gen-1.html) | [Vuzix Z100](https://sonnypyo.github.io/caniglass/devices/vuzix-z100.html) | [XREAL 1S](https://sonnypyo.github.io/caniglass/devices/xreal-1s.html) | [XREAL Air](https://sonnypyo.github.io/caniglass/devices/xreal-air.html) | [XREAL Air 2](https://sonnypyo.github.io/caniglass/devices/xreal-air-2.html) |
+| --- | :-: | :-: | :-: | :-: | :-: |
+| Draw on the display | ❔ | 🟡 | ✅ | ✅ | ✅ |
+| Display pixels | ❔ | ℹ️ | ℹ️ | ℹ️ | ℹ️ |
+| Live camera frames | 🟡 | ❌ | 🟡 | ➖ | ➖ |
+| High-resolution photo | 🟡 | ❌ | ❔ | ➖ | ➖ |
+| Microphone audio | 🟡 | ❌ | 🟡 | 🟡 | 🟡 |
+| Speaker output | 🟡 | ❌ | 🟡 | 🟡 | 🟡 |
+| Head motion | 🟡 | ❌ | ✅ | ✅ | ✅ |
+| Touch and buttons | 🟡 | ❔ | ❔ | ❔ | ❔ |
+| Runs on the glasses | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Getting access | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 |
+| Test without hardware | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 |
+| Ship to users | 🟡 | ✅ | ❔ | ❔ | ❔ |
+
+| | [XREAL Air 2 Pro](https://sonnypyo.github.io/caniglass/devices/xreal-air-2-pro.html) | [XREAL Air 2 Ultra](https://sonnypyo.github.io/caniglass/devices/xreal-air-2-ultra.html) | [XREAL Light](https://sonnypyo.github.io/caniglass/devices/xreal-light.html) | [XREAL One](https://sonnypyo.github.io/caniglass/devices/xreal-one.html) | [XREAL One Pro](https://sonnypyo.github.io/caniglass/devices/xreal-one-pro.html) |
+| --- | :-: | :-: | :-: | :-: | :-: |
+| Draw on the display | ✅ | ✅ | 🟡 | ✅ | ✅ |
+| Display pixels | ℹ️ | ℹ️ | ℹ️ | ℹ️ | ℹ️ |
+| Live camera frames | ➖ | 🟡 | ❔ | 🟡 | 🟡 |
+| High-resolution photo | ➖ | ❔ | ❔ | ❔ | ❔ |
+| Microphone audio | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 |
+| Speaker output | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 |
+| Head motion | ✅ | ✅ | ❔ | ✅ | ✅ |
+| Touch and buttons | ❔ | ✅ | ❔ | ❔ | ❔ |
+| Runs on the glasses | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Getting access | 🟡 | 🟡 | ❔ | 🟡 | 🟡 |
+| Test without hardware | 🟡 | 🟡 | ❔ | 🟡 | 🟡 |
+| Ship to users | ❔ | ❔ | ❔ | ❔ | ❔ |
+
+455 source excerpts · 455 of 455 quotes matched on source pages on 2026-12-14 · 0 of 240 answers tested on hardware · 54 open details
 <!-- matrix:end -->
 
 ✅ 됨 · 🟡 일부 · ❌ 안 됨 · ➖ 해당 하드웨어 없음 · ℹ️ 정보 · ❔ 찾아봤지만 문서에 없음 · ⚠️ 제조사 자료끼리 다름
 
-[라이브 표](https://sonnypyo.github.io/caniglass)에서는 칸마다 한 문장 답을 보여 줍니다. 눌러 들어가면 인용문이 나옵니다.
+[시뮬레이터](https://sonnypyo.github.io/caniglass/simulator/) · [설치 파일](https://github.com/sonnypyo/caniglass/releases/tag/v1.0.0) · [라이브 표](https://sonnypyo.github.io/caniglass)에서는 칸마다 한 문장 답을 보여 줍니다. 눌러 들어가면 인용문이 나옵니다.
 
 ## 언제 쓰나
 
@@ -40,11 +96,11 @@
 
 ## SDK와 MCP 서버
 
-Node.js 20 이상에서 [v0.2.0 릴리스](https://github.com/sonnypyo/caniglass/releases/tag/v0.2.0)를 설치하세요.
+Node.js 20 이상에서 [v1.0.0 릴리스](https://github.com/sonnypyo/caniglass/releases/tag/v1.0.0)를 설치하세요.
 SDK와 서버는 설치한 버전에 포함된 데이터를 읽습니다. 웹 표는 더 최근에 갱신됐을 수 있습니다.
 
 ```sh
-npm install https://github.com/sonnypyo/caniglass/releases/download/v0.2.0/caniglass-0.2.0.tgz
+npm install https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-1.0.0.tgz
 ```
 
 ### JavaScript와 TypeScript

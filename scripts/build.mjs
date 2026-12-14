@@ -6,6 +6,8 @@ import {
   ANSWER, ROOT, SCHEMA_VERSION, config, editUrl, loadDevices, loadQuestions, loadSourceCheck, newDeviceUrl, quotesOf,
 } from './lib.mjs';
 
+import { buildTargets } from './targets.mjs';
+
 const DIST = join(ROOT, 'dist');
 const today = new Date().toISOString().slice(0, 10);
 const questions = loadQuestions();
@@ -29,7 +31,7 @@ const openItems = [...unreadItems, ...gapItems];
 /** A quote that failed the source check twice in a row is flagged on the site. */
 const sourceChanged = (key) => (sourceCheck.quotes?.[key]?.misses ?? 0) >= 2;
 const checkLine = sourceCheck.checked
-  ? `${sourceCheck.total - sourceCheck.failures} of ${sourceCheck.total} quotes matched on vendor pages on ${sourceCheck.checked}`
+  ? `${sourceCheck.total - sourceCheck.failures} of ${sourceCheck.total} quotes matched on source pages on ${sourceCheck.checked}`
   : 'Quotes have not been checked against the vendor pages yet';
 
 // ---------- shared page chrome ----------
@@ -51,6 +53,7 @@ function page({ title, description, root = '.', body, script = '' }) {
 <nav class="topbar">
   <a class="brand" href="${root}/index.html">Can I Glass<span>?</span></a>
   <div class="toplinks">
+    <a href="${root}/simulator/">Simulator</a>
     <a href="${root}/help-wanted.html">Open details <b>${openItems.length}</b></a>
     <a href="${repoUrl}">GitHub</a>
   </div>
@@ -99,11 +102,11 @@ function indexPage() {
     script: '<script type="module" src="app.js"></script>',
     body: `
 <header class="hero">
-  <p class="eyebrow">${devices.length} devices · ${questions.length} questions · ${allQuotes.length} vendor quotes</p>
+  <p class="eyebrow">${devices.length} devices · ${questions.length} questions · ${allQuotes.length} source excerpts</p>
   <h1>Can I build it on <em>these</em> glasses?</h1>
-  <p class="lede">Before you buy a pair or pick a platform: what third-party code can actually reach on each device. Every answer is backed by a sentence quoted from the vendor's own documentation, with a link.</p>
+  <p class="lede">Before you buy a pair or pick a platform: what third-party code can actually reach on each device. Inspect linked evidence, hardware tests and gaps in the documentation.</p>
   <ul class="trust">
-    <li><b>${allQuotes.length}</b> quotes, re-checked against the live vendor pages (${sourceCheck.checked ?? 'not yet'})</li>
+    <li><b>${allQuotes.length}</b> quotes, re-checked against the live source pages (${sourceCheck.checked ?? 'not yet'})</li>
     <li><b>${testedCount}</b> of ${cells.length} answers confirmed on real hardware so far</li>
     <li><b>${openItems.length}</b> details marked "not found" or "not read yet" instead of guessed</li>
   </ul>
@@ -114,8 +117,9 @@ function indexPage() {
     <div class="chips">${chips}</div>
     <div id="verdicts" class="verdicts" aria-live="polite" hidden></div>
   </section>
+  <label class="device-filter">Find a model <input type="search" id="find" placeholder="Try XREAL or Halo"> <span id="match-count" role="status"></span></label>
   <div class="table-wrap">
-    <table class="matrix">
+    <table class="matrix" style="--columns: ${devices.length}">
       <thead><tr><th scope="col">Question</th>${head}</tr></thead>
       <tbody>${rows}
       </tbody>
@@ -123,7 +127,7 @@ function indexPage() {
   </div>
   <ul class="legend">${legend}</ul>
   <section class="cards">
-    <article><h2>Quoted, not paraphrased</h2><p>Each answer stores the vendor's own sentence and a link. If we conclude something the quote does not say, it is labelled as our reading.</p></article>
+    <article><h2>Check the evidence</h2><p>Follow direct quotes to the official documentation and SDK sources. If we conclude something the quote does not say, it is labelled as our reading.</p></article>
     <article><h2>Checked against the source</h2><p>One command re-fetches every page and looks for every quote. When a vendor rewrites a page, the affected answer is flagged.</p></article>
     <article><h2>Honest about gaps</h2><p>"Not read yet" and "looked, not found" are shown as such. When two vendor pages disagree, both are shown and nobody picks a winner.</p></article>
   </section>
@@ -256,11 +260,16 @@ function llmsTxt() {
 }
 
 function readmeMatrix() {
-  const header = `| | ${devices.map((d) => `[${d.name}](${config.siteUrl}/devices/${d.id}.html)`).join(' | ')} |`;
-  const divider = `| --- | ${devices.map(() => ':-:').join(' | ')} |`;
-  const rows = questions.map((q) => `| ${q.label} | ${devices.map((d) => ANSWER[d.questions[q.id].answer].emoji).join(' | ')} |`);
-  const stats = `\n${allQuotes.length} vendor quotes · ${checkLine} · ${testedCount} of ${cells.length} answers tested on hardware · ${openItems.length} open details`;
-  return [header, divider, ...rows, stats].join('\n');
+  const tables = [];
+  for (let i = 0; i < devices.length; i += 5) {
+    const group = devices.slice(i, i + 5);
+    const header = `| | ${group.map((d) => `[${d.name}](${config.siteUrl}/devices/${d.id}.html)`).join(' | ')} |`;
+    const divider = `| --- | ${group.map(() => ':-:').join(' | ')} |`;
+    const rows = questions.map((q) => `| ${q.label} | ${group.map((d) => ANSWER[d.questions[q.id].answer].emoji).join(' | ')} |`);
+    tables.push([header, divider, ...rows].join('\n'));
+  }
+  const stats = `\n${allQuotes.length} source excerpts · ${checkLine} · ${testedCount} of ${cells.length} answers tested on hardware · ${openItems.length} open details`;
+  return tables.join('\n\n') + '\n' + stats;
 }
 
 function updateReadme(file) {
@@ -286,7 +295,9 @@ writeFileSync(join(DIST, 'api/devices.json'), JSON.stringify({
   questions,
   devices: devices.map(({ file, ...rest }) => rest),
 }, null, 2));
+buildTargets(questions, devices);
 cpSync(join(ROOT, 'site'), DIST, { recursive: true });
+cpSync(join(ROOT, 'sdk/simulator.js'), join(DIST, 'simulator/simulator.js'));
 cpSync(join(ROOT, 'sdk/compare.js'), join(DIST, 'compare.js'));
 cpSync(join(ROOT, 'schema/device.schema.json'), join(DIST, 'schema/device.schema.json'));
 writeFileSync(join(DIST, '.nojekyll'), '');
