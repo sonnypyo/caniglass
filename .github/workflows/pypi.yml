@@ -1,0 +1,43 @@
+name: Verify or publish Python release
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the verified files to PyPI through Trusted Publishing
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.repository == 'sonnypyo/caniglass' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify both release distributions
+        run: bash scripts/python-release.sh
+      - name: Test the installed wheel
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --no-index --no-deps dist/*.whl
+          .venv/bin/python -m unittest discover -s python/tests
+  publish:
+    needs: verify
+    if: inputs.publish
+    environment: pypi
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Fetch the same verified files in a clean job
+        run: bash scripts/python-release.sh
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
