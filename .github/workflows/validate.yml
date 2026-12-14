@@ -20,6 +20,7 @@ jobs:
       - run: npm test
       - run: git diff --exit-code -- action/catalog.json
       - run: PYTHONPATH=python/src python3 -m unittest discover -s python/tests
+      - run: python3 -m unittest discover -s test -p test_offline.py
       - uses: ./
         with:
           device: mentra-live

@@ -6,3 +6,4 @@ python/build/
 __pycache__/
 python/src/caniglass/devices.json
 python/src/caniglass/LICENSE*
+artifacts/

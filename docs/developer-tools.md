@@ -8,6 +8,27 @@ All release artifacts share an offline snapshot. Each positive answer requires s
 evidence. A partial verdict may include both limitations and unanswered questions.
 Open the device page to review the scope, source links and any hardware tests.
 
+## Offline kit
+
+[Download the ZIP](https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-offline.zip)
+and its [checksum](https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-offline.zip.sha256).
+Verify the file, extract the whole folder and open `index.html` in a modern browser.
+The comparison table and simulator work from disk. Links to sources and GitHub need an internet connection.
+
+The following commands run inside the extracted directory, with Node 20+ and Python 3.10+ respectively.
+
+```sh
+node sdk/cli.js check --camera --display --microphone
+python3 -c "import caniglass as cg; print(cg.get_capability('mentra-live', 'camera_photo'))"
+```
+
+Import the JavaScript SDK from `./sdk/index.js`. The complete release includes the Kotlin JAR
+and MCP bundle in `extras/`. The individual installation methods below are optional.
+
+To build the core ZIP from a checkout after `npm run build`, run `python3 scripts/offline.py`.
+Use `--release PATH` to bundle a verified release directory's JAR and MCPB with matching
+entries in SHA256SUMS. Run `python3 -m unittest discover -s test -p test_offline.py` to exercise the archive.
+
 ## CLI
 
 ```sh

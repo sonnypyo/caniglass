@@ -1,0 +1,34 @@
+Can I Glass?  ·  오프라인 사용법
+
+ZIP 파일 전체를 압축 해제한 다음 index.html을 브라우저로 여세요.
+비교표, 기기 검색, 시뮬레이터는 인터넷 연결이나 계정 없이 실행됩니다.
+출처 원문과 GitHub를 열 때만 인터넷이 필요합니다.
+시뮬레이터 기록은 직접 내보낸 JSON 파일로 보관하세요.
+
+Extract the entire ZIP and open index.html in a modern browser.
+The filters, device pages and simulator work locally. Following external
+links to sources or GitHub requires a connection. The simulator uses
+synthetic inputs. Verify compatibility with the actual device.
+
+Optional developer tools / 개발 도구
+Run commands from this directory. No package installation is required.
+
+Node.js 20+
+  node sdk/cli.js list
+  node sdk/cli.js check --camera --display --microphone
+  node sdk/cli.js get mentra-live camera_photo --json
+
+JavaScript
+  import { compareDevices } from './sdk/index.js';
+  console.table(compareDevices(['display_draw', 'microphone']));
+
+Python 3.10+
+  python3 -c "import caniglass as cg; print(cg.compare_devices(['display_draw']))"
+
+The complete release also includes extras/caniglass.mcpb for compatible
+MCP clients and a Kotlin/JVM JAR in extras/ for Kotlin projects. They have
+their own runtime requirements. The website and CLI do not use them.
+
+Read dist/api/devices.json for the snapshot date and evidence.
+Code under MIT. Data from Can I Glass? (https://github.com/sonnypyo/caniglass), CC BY 4.0.
+See LICENSE and LICENSE-DATA.md.

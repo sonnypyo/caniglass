@@ -16,11 +16,14 @@ This project answers twelve concrete questions for each device. Inspect quotes f
 
 [Preview a display](https://sonnypyo.github.io/caniglass/simulator/), send button and motion events, and replay a JSON trace. Use this to check application logic. Test on a real device before shipping.
 
-The [tools guide](docs/developer-tools.md) covers the CLI, GitHub Actions, Python, Kotlin and the MCP bundle. This example checks live camera frames, drawing and audio input with Node 20+.
+[Download the offline kit](https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-offline.zip) · [SHA-256](https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-offline.zip.sha256)
+
+Extract the entire archive and open `index.html`. Search, comparison and the simulator work without an account, connection or package install. External references still need a connection.
+
+For the CLI, run this in the extracted directory with Node 20+. See the [tools guide](docs/developer-tools.md) for the SDKs and MCP bundle.
 
 ```sh
-npm install https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-1.0.0.tgz
-npx caniglass check --camera --display --microphone
+node sdk/cli.js check --camera --display --microphone
 ```
 
 <!-- matrix:start -->

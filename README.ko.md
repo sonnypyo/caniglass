@@ -12,11 +12,14 @@
 
 [시뮬레이터](https://sonnypyo.github.io/caniglass/simulator/)에서 메시지를 표시하고, 버튼·고개 움직임을 입력해 JSON으로 저장하거나 재생해 보세요. 실기기 동작과 차이가 있습니다.
 
-[개발 도구 사용법](docs/developer-tools.md)에 CLI, GitHub Actions, Python, Kotlin, MCP 번들 설치법과 예제가 있습니다. 아래 명령은 Node.js 20 이상에서 실행합니다. 카메라는 실시간 프레임, 디스플레이는 화면 그리기를 뜻합니다.
+[오프라인 ZIP 다운로드](https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-offline.zip) · [SHA-256](https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-offline.zip.sha256)
+
+압축을 모두 풀고 `index.html`을 열면 됩니다. 비교표와 시뮬레이터는 인터넷 연결, 로그인, 패키지 설치 없이 작동합니다. 출처 원문은 인터넷에 연결해 확인하세요.
+
+터미널에서는 압축을 푼 폴더 안에서 Node.js 20 이상으로 실행하세요. [개발 도구 사용법](docs/developer-tools.md)에 SDK와 MCP 번들 예제도 있습니다.
 
 ```sh
-npm install https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-1.0.0.tgz
-npx caniglass check --camera --display --microphone
+node sdk/cli.js check --camera --display --microphone
 ```
 
 <!-- matrix:start -->
@@ -92,7 +95,7 @@ npx caniglass check --camera --display --microphone
 - **기기를 사거나 플랫폼을 고르기 전에.** 내 앱에 필요한 것을 고르면 되는 기기와 막히는 지점이 나옵니다.
 - **코딩 에이전트가 API를 지어낼 때.** [`llms.txt`](https://sonnypyo.github.io/caniglass/llms.txt)를 읽히세요. 인용문과 링크가 들어 있어 에이전트가 근거를 함께 제시할 수 있습니다.
 
-튜토리얼이 아니라 참고 자료입니다. 기기를 정한 뒤에는 제조사 문서를 보세요.
+기기를 정한 뒤에는 제조사 문서에서 구현 세부 사항을 확인하세요.
 
 ## SDK와 MCP 서버
 
