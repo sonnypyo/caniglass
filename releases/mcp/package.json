@@ -1,0 +1,13 @@
+{
+  "name": "caniglass-release-contracts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "mcp-inspector-kit check node_modules/mcp-inspector-kit/examples/caniglass.json --format markdown -- ./node_modules/.bin/caniglass-mcp",
+    "evidence": "mcp-inspector-kit check evidence.json --format markdown -- ./node_modules/.bin/caniglass-mcp"
+  },
+  "dependencies": {
+    "caniglass": "https://github.com/sonnypyo/caniglass/releases/download/v2.0.0/caniglass-2.0.0.tgz",
+    "mcp-inspector-kit": "https://github.com/sonnypyo/mcp-inspector-kit/releases/download/v0.1.0/mcp-inspector-kit-0.1.0.tgz"
+  }
+}

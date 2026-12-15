@@ -14,6 +14,8 @@
 
 [공개 설치 검사](https://github.com/sonnypyo/caniglass/actions/workflows/rehearse.yml)에서 [Release Rehearsal](https://github.com/sonnypyo/release-rehearsal)로 배포 파일을 대조하고, 분리된 npm과 Python 환경에서 같은 추천 결과를 확인합니다. [검사 기록](https://sonnypyo.github.io/release-rehearsal/)과 [고정된 검사 설정](releases/rehearsal.json)을 공개합니다.
 
+같은 워크플로에서 [MCP Inspector Kit](https://github.com/sonnypyo/mcp-inspector-kit)로 [배포된 MCP 서버의 응답 7건](releases/mcp/README.md)을 확인합니다. 문서에서 확인되지 않은 카메라 기능과 잘못된 입력 뒤 정상 조회도 검사합니다. 별도의 AI 클라이언트 사용량은 [Agent Cost Replay](https://github.com/sonnypyo/agent-cost-replay/blob/main/README.ko.md)로 로컬에서 비교할 수 있습니다. MCP 검사 자체에는 모델 호출이 필요하지 않습니다.
+
 브라우저 앱의 추적 손실과 이전 세션의 지연 콜백은 [XR Session Lab](https://sonnypyo.github.io/xr-session-lab/)에서 재현할 수 있습니다. 실기기가 있으면 [Mentra Live 사진 해상도 측정](https://github.com/sonnypyo/caniglass/issues/1)에, 기기 없이도 [출처 확인과 설치 테스트](CONTRIBUTING.md#focused-first-tasks)에 참여할 수 있습니다.
 
 [새 기기 제안](https://sonnypyo.github.io/caniglass/lab/#contribute) · [실기기 테스트 방법](docs/hardware-tests.md)

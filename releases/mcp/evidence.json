@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "undocumented-video",
+      "tool": "get_capability",
+      "arguments": {
+        "deviceId": "brilliant-labs-halo",
+        "questionId": "camera_frames"
+      },
+      "expect": {
+        "isError": false,
+        "checks": [
+          {
+            "path": "/structuredContent/metadata/schemaVersion",
+            "equals": 2
+          },
+          {
+            "path": "/structuredContent/capability/answer",
+            "equals": "not_documented"
+          },
+          {
+            "path": "/structuredContent/capability/not_found/0/searched/0",
+            "contains": "https://"
+          },
+          {
+            "path": "/structuredContent/capability/facts/0/source",
+            "contains": "https://"
+          },
+          {
+            "path": "/structuredContent/capability/tested",
+            "absent": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "unrecognized-field",
+      "tool": "get_capability",
+      "arguments": {
+        "deviceId": "brilliant-labs-halo",
+        "questionId": "camera_frames",
+        "extra": "ignored?"
+      },
+      "expect": {
+        "isError": true,
+        "checks": [
+          {
+            "path": "/content/0/type",
+            "equals": "text"
+          }
+        ]
+      }
+    },
+    {
+      "id": "compare-after-rejection",
+      "tool": "compare_devices",
+      "arguments": {
+        "requirements": [
+          "display_draw",
+          "microphone"
+        ]
+      },
+      "expect": {
+        "isError": false,
+        "checks": [
+          {
+            "path": "/structuredContent/requirements",
+            "equals": [
+              "display_draw",
+              "microphone"
+            ]
+          },
+          {
+            "path": "/structuredContent/devices",
+            "length": 20
+          },
+          {
+            "path": "/structuredContent/devices/0/verdict",
+            "type": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

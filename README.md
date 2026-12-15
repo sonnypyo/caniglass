@@ -18,6 +18,8 @@
 
 The [public installation workflow](https://github.com/sonnypyo/caniglass/actions/workflows/rehearse.yml) uses [Release Rehearsal](https://github.com/sonnypyo/release-rehearsal) to verify downloads and run the same display and microphone query in isolated npm and Python installs. [Inspect the recorded hashes](https://sonnypyo.github.io/release-rehearsal/) or [review the pinned checks](releases/rehearsal.json).
 
+The same workflow runs [seven checks on the released MCP server](releases/mcp/README.md) with [MCP Inspector Kit](https://github.com/sonnypyo/mcp-inspector-kit). They include an undocumented camera stream and recovery after rejected input. To compare the cost of a client session, use [Agent Cost Replay](https://github.com/sonnypyo/agent-cost-replay#input-formats) locally with your own rates. The MCP checks themselves require no model.
+
 Building a browser prototype? Try [XR Session Lab](https://sonnypyo.github.io/xr-session-lab/) to reproduce a lost pose or a late callback. For physical evidence, [help measure Mentra Live JPEG dimensions](https://github.com/sonnypyo/caniglass/issues/1). [Other ways to contribute](CONTRIBUTING.md#focused-first-tasks) need no hardware.
 
 ## Try a project before buying hardware
