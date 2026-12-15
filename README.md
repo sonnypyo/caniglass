@@ -6,7 +6,7 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA.md)
 
-[**Device finder**](https://sonnypyo.github.io/caniglass/lab/) · [Agent setup](docs/agents.md) · [Simulator](https://sonnypyo.github.io/caniglass/simulator/) · [Downloads](https://github.com/sonnypyo/caniglass/releases/tag/v2.0.0) · [Live table](https://sonnypyo.github.io/caniglass) · [Open details](https://sonnypyo.github.io/caniglass/help-wanted.html) · [한국어](README.ko.md)
+[**Start without an account**](https://sonnypyo.github.io/caniglass/start/) · [Device finder](https://sonnypyo.github.io/caniglass/lab/) · [Agent setup](docs/agents.md) · [Simulator](https://sonnypyo.github.io/caniglass/simulator/) · [Downloads](https://github.com/sonnypyo/caniglass/releases/tag/v2.0.0) · [Live table](https://sonnypyo.github.io/caniglass) · [Open details](https://sonnypyo.github.io/caniglass/help-wanted.html) · [한국어](README.ko.md)
 
 **Building live captions?** Pick the display and microphone requirements. In this snapshot, three profiles document both, fourteen need more investigation and three are blocked. Open a result to inspect the vendor evidence and plan a real test.
 

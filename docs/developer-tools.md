@@ -8,6 +8,26 @@ All release artifacts share an offline snapshot. Each positive answer requires s
 evidence. A partial verdict may include both limitations and unanswered questions.
 Open the device page to review the scope, source links and any hardware tests.
 
+## Use the release without account setup
+
+[Open the installer guide](https://sonnypyo.github.io/caniglass/start/) or choose the [Korean guide](https://sonnypyo.github.io/caniglass/start/ko.html). The published release files work without an npm or PyPI account. The offline ZIP works without either package manager. A coding agent may have separate sign-in requirements.
+
+For a Python virtual environment, the project hosts a small [Python package index](https://sonnypyo.github.io/caniglass/simple/) linking to verified wheels on GitHub. Limit the index override to this command.
+
+```sh
+python3 -m pip install --index-url https://sonnypyo.github.io/caniglass/simple/ caniglass==2.0.0
+```
+
+For a browser application, import the public ES module from an HTTPS page. It fetches the latest snapshot without credentials. Use the pinned release files for reproducible builds.
+
+```js
+const { recommendDevices } = await import('https://sonnypyo.github.io/caniglass/api/caniglass.js');
+const results = await recommendDevices(['display_draw', 'microphone']);
+console.log(results.generated, results.matches, results.attribution);
+```
+
+The [release manifest](https://sonnypyo.github.io/caniglass/api/release.json) includes each download URL and SHA-256. For a new stable release, verify the uploaded files before copying their SHA256SUMS into `releases/VERSION.sha256`. Keep published manifests for older versions. The site build selects the highest stable version and retains links to previous wheels.
+
 ## Device finder and JSON API
 
 [Open the playground](https://sonnypyo.github.io/caniglass/lab/) to change requirements and inspect the raw JSON under **Developer playground**. Try the [coding agent examples](agents.md) or call the same local function from Node.

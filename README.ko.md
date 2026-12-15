@@ -2,7 +2,7 @@
 
 **이 스마트 글래스에서 이걸 만들 수 있나?** 제조사 문서 원문을 인용해 답하는 개발자용 자료입니다.
 
-[**기기 추천**](https://sonnypyo.github.io/caniglass/lab/) · [AI 에이전트 연결](docs/agents.md) · [시뮬레이터](https://sonnypyo.github.io/caniglass/simulator/) · [설치 파일](https://github.com/sonnypyo/caniglass/releases/tag/v2.0.0) · [라이브 표](https://sonnypyo.github.io/caniglass) · [열린 세부 항목](https://sonnypyo.github.io/caniglass/help-wanted.html) · [English](README.md)
+[**로그인 없이 시작하기**](https://sonnypyo.github.io/caniglass/start/ko.html) · [기기 추천](https://sonnypyo.github.io/caniglass/lab/) · [AI 에이전트 연결](docs/agents.md) · [시뮬레이터](https://sonnypyo.github.io/caniglass/simulator/) · [설치 파일](https://github.com/sonnypyo/caniglass/releases/tag/v2.0.0) · [라이브 표](https://sonnypyo.github.io/caniglass) · [열린 세부 항목](https://sonnypyo.github.io/caniglass/help-wanted.html) · [English](README.md)
 
 스마트 글래스는 제조사마다 열어 주는 범위가 다르고, 프로젝트를 좌우하는 세부 사항은 문서 깊숙이 있습니다. 스트림 해상도, 원본 해상도 사진이 되는지, 폰 없이 코드가 도는지, 일반 사용자에게 배포할 수 있는지 같은 것들입니다. 블로그 비교 글은 이런 내용을 틀리게 적거나 금방 낡습니다.
 

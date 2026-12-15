@@ -1,0 +1,19 @@
+.topbar,main { max-width:870px }
+header { border-top:1px solid var(--line); padding:35px 0 22px }
+.tag { font:700 .8rem ui-monospace,monospace; color:var(--accent); letter-spacing:.07em }
+h1 { line-height:1.25 }
+h2 { margin:8px 0 14px; font-size:1.2rem }
+p { word-break:keep-all; line-height:1.65; overflow-wrap:anywhere }
+.actions { display:flex; flex-wrap:wrap; gap:10px; margin:24px 0 14px }
+.actions a,button { border-radius:8px; border:1px solid var(--line); padding:10px 16px; color:var(--ink); background:var(--surface); font-weight:650; text-decoration:none; font-size:.93rem }
+.actions a:hover,button:hover { border-color:var(--accent) }
+.actions .primary { background:var(--accent); border-color:var(--accent); color:var(--surface) }
+.small,details p { color:var(--muted); font-size:.92rem }
+details { border:1px solid var(--line); border-radius:12px; background:var(--surface); margin:10px 0; padding:16px 20px }
+summary { font-weight:650; cursor:pointer }
+summary::marker { color:var(--accent) }
+.command { display:flex; flex-wrap:wrap; align-items:flex-start; gap:8px; margin:14px 0; padding:12px; border-radius:8px; background:var(--bg) }
+button { cursor:pointer; font-size:.78rem; padding:6px 12px; margin-left:auto }
+pre { min-width:0; flex:1 1 280px; margin:0; font: .85rem/1.65 ui-monospace,monospace; overflow-wrap:anywhere; white-space:pre-wrap }
+.foot { font-size:.92rem; margin:26px 0 50px; line-height:2 }
+@media(max-width:520px) { header { padding:22px 0 12px } .actions a { flex:auto; text-align:center } details { padding:14px } }

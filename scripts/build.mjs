@@ -7,6 +7,7 @@ import {
 } from './lib.mjs';
 
 import { buildTargets } from './targets.mjs';
+import { buildDownloads } from './downloads.mjs';
 
 const DIST = join(ROOT, 'dist');
 const today = new Date().toISOString().slice(0, 10);
@@ -53,6 +54,7 @@ function page({ title, description, root = '.', body, script = '' }) {
 <nav class="topbar">
   <a class="brand" href="${root}/index.html">Can I Glass<span>?</span></a>
   <div class="toplinks">
+    <a href="${config.siteUrl}/start/">Get started</a>
     <a href="${root}/lab/">Device finder</a>
     <a href="${root}/simulator/">Simulator</a>
     <a href="${root}/help-wanted.html">Open details <b>${openItems.length}</b></a>
@@ -305,6 +307,7 @@ for (const { file, ...device } of devices) {
   }));
 }
 cpSync(join(ROOT, 'site'), DIST, { recursive: true });
+buildDownloads(DIST);
 cpSync(join(ROOT, 'sdk/simulator.js'), join(DIST, 'simulator/simulator.js'));
 cpSync(join(ROOT, 'sdk/compare.js'), join(DIST, 'compare.js'));
 cpSync(join(ROOT, 'schema/device.schema.json'), join(DIST, 'schema/device.schema.json'));
