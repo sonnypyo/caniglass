@@ -6,7 +6,7 @@ Most contributions are a few lines in one YAML file. You can do all of it in the
 
 - Pick one [unanswered detail](https://sonnypyo.github.io/caniglass/help-wanted.html) and supply the vendor URL, a matching excerpt and the SDK version. Keep unknown fields unknown when the source is ambiguous.
 - Try the [public setup guide](https://sonnypyo.github.io/caniglass/start/) in a fresh environment. If a step fails, include the OS, package manager version, selected asset and the smallest reproducible command. Remove personal paths and credentials.
-- With a Mentra Live device, [report the four JPEG capture dimensions](https://github.com/sonnypyo/caniglass/issues/1) using the [hardware protocol](docs/hardware-tests.md). Share dimensions and versions only. Keep the photos private.
+- With a Mentra Live device, [report the four JPEG capture dimensions](https://github.com/sonnypyo/caniglass/issues/1) using the [hardware protocol](https://github.com/sonnypyo/caniglass/blob/main/docs/hardware-tests.md). Share dimensions and versions only. Keep the photos private.
 
 ## The one rule
 
@@ -64,7 +64,7 @@ The [open details page](https://sonnypyo.github.io/caniglass/help-wanted.html) l
 
 ### 2. Test on real hardware
 
-See [docs/hardware-tests.md](docs/hardware-tests.md). You can [report a test without editing YAML](https://github.com/sonnypyo/caniglass/issues/new?template=hardware-test.yml) or add:
+See [docs/hardware-tests.md](https://github.com/sonnypyo/caniglass/blob/main/docs/hardware-tests.md). You can [report a test without editing YAML](https://github.com/sonnypyo/caniglass/issues/new?template=hardware-test.yml) or add:
 
 ```yaml
     tested:
@@ -106,6 +106,6 @@ You are welcome here. Say who you work for in the pull request and link to publi
 
 Run `npm run build` after changing data. Include the generated `action/catalog.json`
 and both README tables in the same PR. Do not edit generated answers directly.
-The [developer guide](docs/developer-tools.md#development-checks) covers SDK parity
+The [developer guide](https://github.com/sonnypyo/caniglass/blob/main/docs/developer-tools.md#development-checks) covers SDK parity
 and the simulator. A simulator trace can reproduce app behavior. Only include a
 `tested` field for real hardware with a reproducible procedure and public evidence.

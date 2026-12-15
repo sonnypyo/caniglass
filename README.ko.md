@@ -2,7 +2,7 @@
 
 **이 스마트 글래스에서 이걸 만들 수 있나?** 제조사 문서 원문을 인용해 답하는 개발자용 자료입니다.
 
-[**로그인 없이 시작하기**](https://sonnypyo.github.io/caniglass/start/ko.html) · [기기 추천](https://sonnypyo.github.io/caniglass/lab/) · [AI 에이전트 연결](docs/agents.md) · [시뮬레이터](https://sonnypyo.github.io/caniglass/simulator/) · [설치 파일](https://github.com/sonnypyo/caniglass/releases/tag/v2.0.0) · [라이브 표](https://sonnypyo.github.io/caniglass) · [열린 세부 항목](https://sonnypyo.github.io/caniglass/help-wanted.html) · [English](README.md)
+[**로그인 없이 시작하기**](https://sonnypyo.github.io/caniglass/start/ko.html) · [기기 추천](https://sonnypyo.github.io/caniglass/lab/) · [AI 에이전트 연결](https://github.com/sonnypyo/caniglass/blob/main/docs/agents.md) · [시뮬레이터](https://sonnypyo.github.io/caniglass/simulator/) · [설치 파일](https://github.com/sonnypyo/caniglass/releases/tag/v2.0.0) · [라이브 표](https://sonnypyo.github.io/caniglass) · [열린 세부 항목](https://sonnypyo.github.io/caniglass/help-wanted.html) · [English](README.md)
 
 스마트 글래스는 제조사마다 열어 주는 범위가 다르고, 프로젝트를 좌우하는 세부 사항은 문서 깊숙이 있습니다. 스트림 해상도, 원본 해상도 사진이 되는지, 폰 없이 코드가 도는지, 일반 사용자에게 배포할 수 있는지 같은 것들입니다. 블로그 비교 글은 이런 내용을 틀리게 적거나 금방 낡습니다.
 
@@ -12,13 +12,13 @@
 
 ### 직접 검증하고 참여하기
 
-[공개 설치 검사](https://github.com/sonnypyo/caniglass/actions/workflows/rehearse.yml)에서 [Release Rehearsal](https://github.com/sonnypyo/release-rehearsal)로 배포 파일을 대조하고, 분리된 npm과 Python 환경에서 같은 추천 결과를 확인합니다. [검사 기록](https://sonnypyo.github.io/release-rehearsal/)과 [고정된 검사 설정](releases/rehearsal.json)을 공개합니다.
+[공개 설치 검사](https://github.com/sonnypyo/caniglass/actions/workflows/rehearse.yml)에서 [Release Rehearsal](https://github.com/sonnypyo/release-rehearsal)로 배포 파일을 대조하고, 분리된 npm과 Python 환경에서 같은 추천 결과를 확인합니다. [검사 기록](https://sonnypyo.github.io/release-rehearsal/)과 [고정된 검사 설정](https://github.com/sonnypyo/caniglass/blob/main/releases/rehearsal.json)을 공개합니다.
 
-같은 워크플로에서 [MCP Inspector Kit](https://github.com/sonnypyo/mcp-inspector-kit)로 [배포된 MCP 서버의 응답 7건](releases/mcp/README.md)을 확인합니다. 문서에서 확인되지 않은 카메라 기능과 잘못된 입력 뒤 정상 조회도 검사합니다. 별도의 AI 클라이언트 사용량은 [Agent Cost Replay](https://github.com/sonnypyo/agent-cost-replay/blob/main/README.ko.md)로 로컬에서 비교할 수 있습니다. MCP 검사 자체에는 모델 호출이 필요하지 않습니다.
+같은 워크플로에서 [MCP Inspector Kit](https://github.com/sonnypyo/mcp-inspector-kit)로 [배포된 MCP 서버의 응답 7건](https://github.com/sonnypyo/caniglass/blob/main/releases/mcp/README.md)을 확인합니다. 문서에서 확인되지 않은 카메라 기능과 잘못된 입력 뒤 정상 조회도 검사합니다. 별도의 AI 클라이언트 사용량은 [Agent Cost Replay](https://github.com/sonnypyo/agent-cost-replay/blob/main/README.ko.md)로 로컬에서 비교할 수 있습니다. MCP 검사 자체에는 모델 호출이 필요하지 않습니다.
 
 브라우저 앱의 추적 손실과 이전 세션의 지연 콜백은 [XR Session Lab](https://sonnypyo.github.io/xr-session-lab/)에서 재현할 수 있습니다. 실기기가 있으면 [Mentra Live 사진 해상도 측정](https://github.com/sonnypyo/caniglass/issues/1)에, 기기 없이도 [출처 확인과 설치 테스트](CONTRIBUTING.md#focused-first-tasks)에 참여할 수 있습니다.
 
-[새 기기 제안](https://sonnypyo.github.io/caniglass/lab/#contribute) · [실기기 테스트 방법](docs/hardware-tests.md)
+[새 기기 제안](https://sonnypyo.github.io/caniglass/lab/#contribute) · [실기기 테스트 방법](https://github.com/sonnypyo/caniglass/blob/main/docs/hardware-tests.md)
 
 ## 기기 없이 먼저 확인하기
 
@@ -28,7 +28,7 @@
 
 압축을 모두 풀고 `index.html`을 열면 됩니다. 비교표와 시뮬레이터는 인터넷 연결, 로그인, 패키지 설치 없이 작동합니다. 출처 원문은 인터넷에 연결해 확인하세요.
 
-터미널에서는 압축을 푼 폴더 안에서 Node.js 20 이상으로 실행하세요. [개발 도구 사용법](docs/developer-tools.md)에 SDK와 MCP 번들 예제도 있습니다.
+터미널에서는 압축을 푼 폴더 안에서 Node.js 20 이상으로 실행하세요. [개발 도구 사용법](https://github.com/sonnypyo/caniglass/blob/main/docs/developer-tools.md)에 SDK와 MCP 번들 예제도 있습니다.
 
 ```sh
 node sdk/cli.js check --camera --display --microphone
@@ -173,8 +173,8 @@ console.log(getCapability('brilliant-labs-halo', 'camera_frames'));
 저장소를 내려받을 필요가 없습니다. 기기 하나가 YAML 파일 하나이고 브라우저에서 고칠 수 있습니다.
 
 1. **열린 세부 항목 닫기.** [목록](https://sonnypyo.github.io/caniglass/help-wanted.html)에서 하나를 골라 근거가 되는 제조사 페이지를 찾고 인용문을 추가합니다.
-2. **내 글래스로 확인하기.** [docs/hardware-tests.md](docs/hardware-tests.md)의 절차를 따라 하고 증거와 함께 `tested` 항목을 추가합니다. Meta Ray-Ban Display라면 [점검용 웹앱](https://sonnypyo.github.io/caniglass/probe/)이 대부분을 대신 해 줍니다.
-3. **기기 추가하기.** [`data/devices/_template.yaml`](data/devices/_template.yaml)을 복사합니다. 열두 질문 모두에 인용이 붙은 답이나 찾아본 페이지가 적힌 `not_found`가 있어야 병합됩니다.
+2. **내 글래스로 확인하기.** [docs/hardware-tests.md](https://github.com/sonnypyo/caniglass/blob/main/docs/hardware-tests.md)의 절차를 따라 하고 증거와 함께 `tested` 항목을 추가합니다. Meta Ray-Ban Display라면 [점검용 웹앱](https://sonnypyo.github.io/caniglass/probe/)이 대부분을 대신 해 줍니다.
+3. **기기 추가하기.** [`data/devices/_template.yaml`](https://github.com/sonnypyo/caniglass/blob/main/data/devices/_template.yaml)을 복사합니다. 열두 질문 모두에 인용이 붙은 답이나 찾아본 페이지가 적힌 `not_found`가 있어야 병합됩니다.
 
 자세한 내용은 [CONTRIBUTING.md](CONTRIBUTING.md)에 있습니다.
 

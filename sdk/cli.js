@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { recommendDevices, compareDevices, getCapability, listDevices, listQuestions } from './index.js';
+import { evidenceSources } from './compare.js';
 
 const usage = `caniglass list [--json]
 caniglass get DEVICE QUESTION [--json]
@@ -25,7 +26,7 @@ function main([command, ...args]) {
   if (command === 'get' && args.length === 2) {
     const cell = getCapability(...args);
     return console.log(json ? JSON.stringify(cell) : [cell.answer + ' — ' + cell.summary,
-      ...(cell.facts ?? []).map(f => f.source), ...(cell.not_found ?? []).flatMap(n => n.searched)].join('\n'));
+      ...evidenceSources(cell, { includeSearches: true })].join('\n'));
   }
   if (!['check', 'recommend'].includes(command)) throw new RangeError(usage);
   const strict = flag('--strict');

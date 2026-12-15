@@ -6,19 +6,19 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA.md)
 
-[**Start without an account**](https://sonnypyo.github.io/caniglass/start/) · [Device finder](https://sonnypyo.github.io/caniglass/lab/) · [Agent setup](docs/agents.md) · [Simulator](https://sonnypyo.github.io/caniglass/simulator/) · [Downloads](https://github.com/sonnypyo/caniglass/releases/tag/v2.0.0) · [Live table](https://sonnypyo.github.io/caniglass) · [Open details](https://sonnypyo.github.io/caniglass/help-wanted.html) · [한국어](README.ko.md)
+[**Start without an account**](https://sonnypyo.github.io/caniglass/start/) · [Device finder](https://sonnypyo.github.io/caniglass/lab/) · [Agent setup](https://github.com/sonnypyo/caniglass/blob/main/docs/agents.md) · [Simulator](https://sonnypyo.github.io/caniglass/simulator/) · [Downloads](https://github.com/sonnypyo/caniglass/releases/tag/v2.0.0) · [Live table](https://sonnypyo.github.io/caniglass) · [Open details](https://sonnypyo.github.io/caniglass/help-wanted.html) · [한국어](README.ko.md)
 
 **Building live captions?** Pick the display and microphone requirements. In this snapshot, three profiles document both, fourteen need more investigation and three are blocked. Open a result to inspect the vendor evidence and plan a real test.
 
 [![Device finder showing live caption requirements, supported features and their sources](https://raw.githubusercontent.com/sonnypyo/caniglass/v2.0.0/docs/device-finder.png)](https://sonnypyo.github.io/caniglass/lab/)
 
-[Connect Claude Code, Codex, Gemini CLI or Grok Build](docs/agents.md) to run this check in your coding agent. [Propose another model](https://sonnypyo.github.io/caniglass/lab/#contribute) or [report a physical test](docs/hardware-tests.md).
+[Connect Claude Code, Codex, Gemini CLI or Grok Build](https://github.com/sonnypyo/caniglass/blob/main/docs/agents.md) to run this check in your coding agent. [Propose another model](https://sonnypyo.github.io/caniglass/lab/#contribute) or [report a physical test](https://github.com/sonnypyo/caniglass/blob/main/docs/hardware-tests.md).
 
 ### Reproduce the result
 
-The [public installation workflow](https://github.com/sonnypyo/caniglass/actions/workflows/rehearse.yml) uses [Release Rehearsal](https://github.com/sonnypyo/release-rehearsal) to verify downloads and run the same display and microphone query in isolated npm and Python installs. [Inspect the recorded hashes](https://sonnypyo.github.io/release-rehearsal/) or [review the pinned checks](releases/rehearsal.json).
+The [public installation workflow](https://github.com/sonnypyo/caniglass/actions/workflows/rehearse.yml) uses [Release Rehearsal](https://github.com/sonnypyo/release-rehearsal) to verify downloads and run the same display and microphone query in isolated npm and Python installs. [Inspect the recorded hashes](https://sonnypyo.github.io/release-rehearsal/) or [review the pinned checks](https://github.com/sonnypyo/caniglass/blob/main/releases/rehearsal.json).
 
-The same workflow runs [seven checks on the released MCP server](releases/mcp/README.md) with [MCP Inspector Kit](https://github.com/sonnypyo/mcp-inspector-kit). They include an undocumented camera stream and recovery after rejected input. To compare the cost of a client session, use [Agent Cost Replay](https://github.com/sonnypyo/agent-cost-replay#input-formats) locally with your own rates. The MCP checks themselves require no model.
+The same workflow runs [seven checks on the released MCP server](https://github.com/sonnypyo/caniglass/blob/main/releases/mcp/README.md) with [MCP Inspector Kit](https://github.com/sonnypyo/mcp-inspector-kit). They include an undocumented camera stream and recovery after rejected input. To compare the cost of a client session, use [Agent Cost Replay](https://github.com/sonnypyo/agent-cost-replay#input-formats) locally with your own rates. The MCP checks themselves require no model.
 
 Building a browser prototype? Try [XR Session Lab](https://sonnypyo.github.io/xr-session-lab/) to reproduce a lost pose or a late callback. For physical evidence, [help measure Mentra Live JPEG dimensions](https://github.com/sonnypyo/caniglass/issues/1). [Other ways to contribute](CONTRIBUTING.md#focused-first-tasks) need no hardware.
 
@@ -30,7 +30,7 @@ Building a browser prototype? Try [XR Session Lab](https://sonnypyo.github.io/xr
 
 Extract the entire archive and open `index.html`. Search, comparison and the simulator work without an account, connection or package install. External references still need a connection.
 
-For the CLI, run this in the extracted directory with Node 20+. See the [tools guide](docs/developer-tools.md) for the SDKs and MCP bundle.
+For the CLI, run this in the extracted directory with Node 20+. See the [tools guide](https://github.com/sonnypyo/caniglass/blob/main/docs/developer-tools.md) for the SDKs and MCP bundle.
 
 ```sh
 node sdk/cli.js check --camera --display --microphone
@@ -191,8 +191,8 @@ A passing check means the vendor page still says this. It does not prove the fea
 You do not need to clone anything. Each device is one YAML file you can edit in the browser.
 
 1. **Close an open detail.** Pick a line from the [open details](https://sonnypyo.github.io/caniglass/help-wanted.html), find the vendor page that settles it, and add the quote.
-2. **Test on your own glasses.** Follow a recipe in [docs/hardware-tests.md](docs/hardware-tests.md) and add a `tested` entry with proof. On Meta Ray-Ban Display, the [probe Web App](https://sonnypyo.github.io/caniglass/probe/) does most of it for you.
-3. **Add a device.** Copy [`data/devices/_template.yaml`](data/devices/_template.yaml). A new device is merged when all twelve questions have a quoted answer or a `not_found` with the pages searched.
+2. **Test on your own glasses.** Follow a recipe in [docs/hardware-tests.md](https://github.com/sonnypyo/caniglass/blob/main/docs/hardware-tests.md) and add a `tested` entry with proof. On Meta Ray-Ban Display, the [probe Web App](https://sonnypyo.github.io/caniglass/probe/) does most of it for you.
+3. **Add a device.** Copy [`data/devices/_template.yaml`](https://github.com/sonnypyo/caniglass/blob/main/data/devices/_template.yaml). A new device is merged when all twelve questions have a quoted answer or a `not_found` with the pages searched.
 
 Details are in [CONTRIBUTING.md](CONTRIBUTING.md).
 

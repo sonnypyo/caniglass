@@ -29,13 +29,20 @@ export function validateNeeds(questions, requirements) {
   }
 }
 
-function evidenceFor(device, questionId) {
-  const cell = device.questions[questionId];
+export function evidenceSources(cell, { includeSearches = false } = {}) {
   const sources = (cell.facts ?? []).map(fact => fact.source);
   for (const conflict of cell.conflicts ?? []) sources.push(conflict.a.source, conflict.b.source);
+  if (includeSearches) {
+    for (const search of cell.not_found ?? []) sources.push(...search.searched);
+  }
+  return [...new Set(sources)];
+}
+
+function evidenceFor(device, questionId) {
+  const cell = device.questions[questionId];
   return {
     questionId, answer: cell.answer, summary: cell.summary,
-    sources: [...new Set(sources)], tested: Boolean(cell.tested),
+    sources: evidenceSources(cell), tested: Boolean(cell.tested),
   };
 }
 
