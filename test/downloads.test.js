@@ -7,6 +7,18 @@ const read = path => readFileSync(path, 'utf8');
 const release = JSON.parse(read('dist/api/release.json'));
 const html = path => parseHTML(read('dist/' + path)).document;
 
+test('public rehearsal pins both installers to the published package digests', () => {
+  const plan = JSON.parse(read('releases/rehearsal.json'));
+  assert.equal(plan.repo, 'sonnypyo/caniglass');
+  assert.equal(plan.tag, 'v' + JSON.parse(read('package.json')).version);
+  assert.deepEqual(plan.probes.map(probe => probe.runtime).sort(), ['npm', 'python']);
+  for (const probe of plan.probes) {
+    const asset = release.assets.find(entry => entry.name === probe.asset);
+    assert.ok(asset, probe.asset);
+    assert.equal(probe.sha256, asset.sha256);
+  }
+});
+
 test('simple index names a public verified Python wheel and no other packages', () => {
   const root = html('simple/index.html');
   assert.deepEqual([...root.links ?? root.querySelectorAll('a')].map(a => a.textContent), ['caniglass']);

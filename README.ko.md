@@ -10,6 +10,12 @@
 
 실시간 자막 앱을 만든다면 [기기 추천 화면](https://sonnypyo.github.io/caniglass/lab/)에서 **Live captions**를 선택하세요. 2.0 데이터에서 화면과 마이크를 모두 지원한다고 문서에 명시한 프로필은 3개입니다. 14개는 추가 확인이 필요하고 3개는 요구사항을 충족하지 못합니다. 실기기에서 두 기능이 동시에 작동하는지는 별도 검증이 필요합니다.
 
+### 직접 검증하고 참여하기
+
+[공개 설치 검사](https://github.com/sonnypyo/caniglass/actions/workflows/rehearse.yml)에서 [Release Rehearsal](https://github.com/sonnypyo/release-rehearsal)로 배포 파일을 대조하고, 분리된 npm과 Python 환경에서 같은 추천 결과를 확인합니다. [검사 기록](https://sonnypyo.github.io/release-rehearsal/)과 [고정된 검사 설정](releases/rehearsal.json)을 공개합니다.
+
+브라우저 앱의 추적 손실과 이전 세션의 지연 콜백은 [XR Session Lab](https://sonnypyo.github.io/xr-session-lab/)에서 재현할 수 있습니다. 실기기가 있으면 [Mentra Live 사진 해상도 측정](https://github.com/sonnypyo/caniglass/issues/1)에, 기기 없이도 [출처 확인과 설치 테스트](CONTRIBUTING.md#focused-first-tasks)에 참여할 수 있습니다.
+
 [새 기기 제안](https://sonnypyo.github.io/caniglass/lab/#contribute) · [실기기 테스트 방법](docs/hardware-tests.md)
 
 ## 기기 없이 먼저 확인하기

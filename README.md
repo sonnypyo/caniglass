@@ -14,6 +14,12 @@
 
 [Connect Claude Code, Codex, Gemini CLI or Grok Build](docs/agents.md) to run this check in your coding agent. [Propose another model](https://sonnypyo.github.io/caniglass/lab/#contribute) or [report a physical test](docs/hardware-tests.md).
 
+### Reproduce the result
+
+The [public installation workflow](https://github.com/sonnypyo/caniglass/actions/workflows/rehearse.yml) uses [Release Rehearsal](https://github.com/sonnypyo/release-rehearsal) to verify downloads and run the same display and microphone query in isolated npm and Python installs. [Inspect the recorded hashes](https://sonnypyo.github.io/release-rehearsal/) or [review the pinned checks](releases/rehearsal.json).
+
+Building a browser prototype? Try [XR Session Lab](https://sonnypyo.github.io/xr-session-lab/) to reproduce a lost pose or a late callback. For physical evidence, [help measure Mentra Live JPEG dimensions](https://github.com/sonnypyo/caniglass/issues/1). [Other ways to contribute](CONTRIBUTING.md#focused-first-tasks) need no hardware.
+
 ## Try a project before buying hardware
 
 [Preview a display](https://sonnypyo.github.io/caniglass/simulator/), send button and motion events, and replay a JSON trace. Use this to check application logic. Test on a real device before shipping.

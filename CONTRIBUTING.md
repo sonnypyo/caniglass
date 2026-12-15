@@ -2,6 +2,12 @@
 
 Most contributions are a few lines in one YAML file. You can do all of it in the browser: open a device page on the [site](https://sonnypyo.github.io/caniglass), press **Fix or verify this device**, edit, and press **Commit changes**. GitHub opens the pull request for you, and a check tells you in plain language if something is missing.
 
+## Focused first tasks
+
+- Pick one [unanswered detail](https://sonnypyo.github.io/caniglass/help-wanted.html) and supply the vendor URL, a matching excerpt and the SDK version. Keep unknown fields unknown when the source is ambiguous.
+- Try the [public setup guide](https://sonnypyo.github.io/caniglass/start/) in a fresh environment. If a step fails, include the OS, package manager version, selected asset and the smallest reproducible command. Remove personal paths and credentials.
+- With a Mentra Live device, [report the four JPEG capture dimensions](https://github.com/sonnypyo/caniglass/issues/1) using the [hardware protocol](docs/hardware-tests.md). Share dimensions and versions only. Keep the photos private.
+
 ## The one rule
 
 **A summary may only say what its quotes say.** If you cannot quote the vendor for it, it is not a fact yet. Put it under `unread` (nobody has read the page) or `inferred` (our own conclusion, shown labelled).

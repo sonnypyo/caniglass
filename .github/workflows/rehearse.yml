@@ -1,0 +1,29 @@
+name: Verify public installation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - releases/rehearsal.json
+      - .github/workflows/rehearse.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'sonnypyo/caniglass' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: sonnypyo/release-rehearsal@63bd8a8906e754711ae3fcc9c9abd0a570ba77a7 # v0.1.0
+        with:
+          repository: sonnypyo/caniglass
+          version: '2.0.0'
+          trusted-plan: releases/rehearsal.json
