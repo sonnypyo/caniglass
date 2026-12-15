@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - uses: sonnypyo/release-rehearsal@aaf1820ee33526ea18ae2295ce61ae78a79eac07 # v0.1.1
+      - uses: sonnypyo/release-rehearsal@1d1c39b74acc5ac8c605013e204d555bed0b2e31 # Identify HTTP failures and retry explicit rate limits once
         with:
           repository: sonnypyo/caniglass
           version: '2.0.0'
