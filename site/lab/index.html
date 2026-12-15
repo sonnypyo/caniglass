@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find smart glasses for your app. Compare documented features, check a real capture locally and share a reproducible test.">
+<title>Device finder · Can I Glass?</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="topbar">
+  <a class="brand" href="../index.html">Can I Glass<span>?</span></a>
+  <div class="toplinks"><a href="#diagnose">Diagnostics</a><a href="#contribute">Add a device</a><a href="https://github.com/sonnypyo/caniglass/blob/main/docs/agents.md">Agent setup ↗</a></div>
+</nav>
+<main>
+<header class="intro">
+  <div><p class="tag">DEVICE FINDER &nbsp; / &nbsp; 2.0</p>
+  <h1>What will your glasses <em>do?</em></h1>
+  <p>Pick a project or mix requirements. Check the evidence before buying hardware.</p></div>
+  <svg viewBox="0 0 230 110" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+    <g opacity=".32" stroke-width="1" stroke-dasharray="3 4"><path d="M0 35h230M0 95h230M116 0v110"/></g>
+    <path d="M13 43 68 13q12-7 23 5l7 7M215 43l-36-29q-9-8-22 0l-13 10"/>
+    <path d="M12 42q39-12 91 0l22 1q42-11 91-2l-2 14q-7 3-9 15l-3 11q-4 14-35 14t-36-19l-6-15q-10-9-20 1l-6 15q-6 17-35 17T29 80l-4-13q-2-10-11-12Z" fill="var(--surface)"/>
+    <g stroke-width="2"><path d="M32 50q26-7 62 0l-4 19q-4 16-24 16t-29-8Z" fill="currentColor" fill-opacity=".09"/><path d="M136 51q26-9 63-2l-4 21q-5 15-26 15t-28-15Z"/><circle cx="21" cy="48" r="3"/><path d="M47 60h21m-21 7h36m-36 7h27"/></g>
+  </svg>
+</header>
+<div class="presets" role="group" aria-label="Starting projects">
+  <button data-needs="display_draw,microphone">Live captions</button>
+  <button data-needs="camera_frames,speaker">Visual assistant</button>
+  <button data-needs="display_draw,input,motion">Hands-free navigation</button>
+  <button data-needs="camera_photo,distribution">Photo journal</button>
+</div>
+<div class="columns">
+<aside>
+  <div class="line"><h2>Requirements</h2><button id="clear">Clear</button></div>
+  <div id="choices"></div>
+  <label class="strict"><input type="checkbox" id="strict"> Documented matches only</label>
+  <details><summary>How we rank</summary><p>Devices with blockers are excluded. More supported features rank first, then fewer unknowns. Ties use the device ID. A documented feature still needs a hardware test.</p></details>
+</aside>
+<section aria-label="Shortlist">
+  <div id="status" role="status">Loading the catalog…</div>
+  <div id="list"></div>
+  <button id="more" hidden>Show up to 10</button>
+  <details class="api"><summary>Developer playground</summary>
+    <p>Run the same query with the JavaScript SDK or pass the parameters to the <code>recommend_devices</code> MCP tool.</p>
+    <pre id="query"></pre><pre id="json"></pre>
+    <a href="../api/devices.json">Full JSON snapshot</a> · <a href="https://github.com/sonnypyo/caniglass/blob/main/docs/agents.md">Examples for four agents ↗</a>
+  </details>
+</section>
+</div>
+<div class="tools">
+<section id="diagnose"><h2>Check a device</h2>
+<p>Run this in the target browser. API availability alone cannot confirm sensor access. No permissions are requested.</p>
+<button id="scan">Check this browser</button> <a href="../probe/index.html">Guided probe</a>
+<pre id="report" role="status" hidden></pre>
+<label for="photo">Check a JPEG from your glasses</label>
+<input id="photo" type="file" accept="image/jpeg">
+<p id="size" role="status">Reads dimensions locally. No image or metadata is uploaded.</p>
+<a id="share" href="https://github.com/sonnypyo/caniglass/issues/new?template=hardware-test.yml">Report a physical test on GitHub ↗</a>
+</section>
+<section id="contribute"><h2>Propose a device</h2>
+<p>Include a public vendor reference so maintainers can check the model. Review your draft on GitHub before posting.</p>
+<form id="proposal">
+<label for="model">Maker and model</label><input required maxlength="85" id="model" placeholder="Maker · Model">
+<label for="docs">Public documentation URL</label><input required type="url" maxlength="500" id="docs" placeholder="https://…">
+<p>Use a public HTTPS link without credentials, a query or a fragment. GitHub issues are public.</p>
+<button type="submit">Preview GitHub draft ↗</button>
+<p role="alert" id="warning"></p>
+</form>
+</section>
+</div>
+</main>
+<footer class="footer">Data from <a href="https://github.com/sonnypyo/caniglass">Can I Glass?</a> · CC BY 4.0 · <span id="date"></span></footer>
+<!-- offline snapshot -->
+<script type="module" src="app.js"></script>
+</body>
+</html>

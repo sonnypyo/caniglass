@@ -14,10 +14,10 @@ ENTRY = '<script type="module" src="app.js"></script>'
 
 def inline_module(page: Path, dependency: str, html: str) -> str:
     # file:// pages cannot reliably import sibling ES modules. Embed only the
-    # two known app modules, keeping device text outside executable code.
+    # known app modules, keeping device text outside executable code.
     app = (page.parent / "app.js").read_text(encoding="utf-8")
     module = (page.parent / dependency).read_bytes()
-    ref = f"'./{dependency}'"
+    ref = f"'{dependency}'" if dependency.startswith("../") else f"'./{dependency}'"
     if html.count(ENTRY) != 1 or app.count(ref) != 1 or "</script" in app.lower():
         raise ValueError(f"Unexpected module layout in {page}")
     uri = "data:text/javascript;base64," + b64encode(module).decode("ascii")
@@ -28,10 +28,17 @@ def inline_module(page: Path, dependency: str, html: str) -> str:
 def page_bytes(page: Path) -> bytes:
     html = page.read_text(encoding="utf-8")
     for prefix in (".", ".."):
+        html = html.replace(f'href="{prefix}/lab/"', f'href="{prefix}/lab/index.html"')
         html = html.replace(f'href="{prefix}/simulator/"', f'href="{prefix}/simulator/index.html"')
         html = html.replace(f'href="{prefix}/api/devices.json"', f'href="{prefix}/dist/api/devices.json"')
     if page == DIST / "index.html":
         html = inline_module(page, "compare.js", html)
+    elif page == DIST / "lab/index.html":
+        catalog = (DIST / "api/devices.json").read_text(encoding="utf-8")
+        html = html.replace("<!-- offline snapshot -->",
+                            '<script type="application/json" id="snapshot">' +
+                            catalog.replace("<", r"\u003c") + "</script>")
+        html = inline_module(page, "../compare.js", html)
     elif page == DIST / "simulator/index.html":
         html = html.replace('href="https://sonnypyo.github.io/caniglass/"', 'href="../index.html"')
         html = inline_module(page, "simulator.js", html)
@@ -67,9 +74,9 @@ def build(output: Path, release: Path | None = None) -> Path:
                  "sdk/compare.js", "sdk/cli.js", "sdk/simulator.js"]:
         files[name] = (ROOT / name).read_bytes()
     for name in ["style.css", "llms.txt", "schema/device.schema.json",
-                 "simulator/style.css", "simulator/sample.json"]:
+                 "simulator/style.css", "simulator/sample.json", "lab/style.css", "probe/index.html"]:
         files[name] = (DIST / name).read_bytes()
-    for name in ["index.html", "help-wanted.html", "simulator/index.html"]:
+    for name in ["index.html", "help-wanted.html", "simulator/index.html", "lab/index.html"]:
         files[name] = page_bytes(DIST / name)
     catalog = json.loads(snapshot)
     for device in catalog["devices"]:

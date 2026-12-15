@@ -38,7 +38,8 @@ class OfflineTest(TestCase):
                 parser = Page(page)
                 parser.feed(page.read_text(encoding="utf-8"))
                 self.assertEqual(parser.missing, [])
-            for name in ["index.html", "simulator/index.html"]:
+            self.assertIn('id="snapshot"', (root / "lab/index.html").read_text())
+            for name in ["index.html", "simulator/index.html", "lab/index.html"]:
                 source = (root / name).read_text(encoding="utf-8")
                 self.assertIn("data:text/javascript;base64,", source)
                 self.assertNotIn('src="app.js"', source)

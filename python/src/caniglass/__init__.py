@@ -59,3 +59,31 @@ def compare_devices(requirements: list[str]) -> list[dict]:
         results.append({"id": device["id"], "name": device["name"], "verdict": verdict,
                         "blocked": blocked, "limited": limited, "unclear": unclear})
     return results
+
+
+def recommend_devices(requirements: list[str], limit: int = 3) -> dict:
+    """Rank eligible profiles using the same ordering and JSON fields as the web tool."""
+    if type(limit) is not int or not 1 <= limit <= 10:
+        raise ValueError("Limit must be an integer between 1 and 10")
+    rows = compare_devices(requirements)
+    candidates = [row for row in rows if not row["blocked"]]
+    exact = sum(row["verdict"] == "yes" for row in candidates)
+    candidates.sort(key=lambda row: (len(row["limited"]) + len(row["unclear"]),
+                                     len(row["unclear"]), row["id"]))
+    matches = candidates[:limit]
+    for row in matches:
+        device = _devices[row["id"]]
+        row["checked"] = device["checked"]
+        row["supported"] = len(requirements) - len(row["limited"]) - len(row["unclear"])
+        row["evidence"] = []
+        for key in requirements:
+            cell = device["questions"][key]
+            sources = [fact["source"] for fact in cell.get("facts", [])]
+            for conflict in cell.get("conflicts", []):
+                sources.extend([conflict["a"]["source"], conflict["b"]["source"]])
+            row["evidence"].append({
+                "questionId": key, "answer": cell["answer"], "summary": cell["summary"],
+                "sources": list(dict.fromkeys(sources)), "tested": bool(cell.get("tested")),
+            })
+    return {"requirements": requirements.copy(), "exact": exact, "uncertain": len(candidates) - exact,
+            "excluded": len(rows) - len(candidates), "matches": matches}

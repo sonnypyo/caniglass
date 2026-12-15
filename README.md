@@ -6,17 +6,19 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA.md)
 
-[Simulator](https://sonnypyo.github.io/caniglass/simulator/) · [Downloads](https://github.com/sonnypyo/caniglass/releases/tag/v1.0.0) · [Live table](https://sonnypyo.github.io/caniglass) · [Open details](https://sonnypyo.github.io/caniglass/help-wanted.html) · [한국어](README.ko.md)
+[**Device finder**](https://sonnypyo.github.io/caniglass/lab/) · [Agent setup](docs/agents.md) · [Simulator](https://sonnypyo.github.io/caniglass/simulator/) · [Downloads](https://github.com/sonnypyo/caniglass/releases/tag/v2.0.0) · [Live table](https://sonnypyo.github.io/caniglass) · [Open details](https://sonnypyo.github.io/caniglass/help-wanted.html) · [한국어](README.ko.md)
 
-Every smart glasses maker opens a different slice of the hardware, and the details that decide your project sit deep in the docs: stream resolution, whether a full-resolution photo is possible, whether your code can run without the phone, whether you can ship to the public at all. Blog round-ups get these wrong and go stale.
+**Building live captions?** Pick the display and microphone requirements. In this snapshot, three profiles document both, fourteen need more investigation and three are blocked. Open a result to inspect the vendor evidence and plan a real test.
 
-This project answers twelve concrete questions for each device. Inspect quotes from vendor docs and public SDK sources, or see where we looked when evidence is missing.
+[![Device finder showing live caption requirements, supported features and their sources](https://raw.githubusercontent.com/sonnypyo/caniglass/v2.0.0/docs/device-finder.png)](https://sonnypyo.github.io/caniglass/lab/)
+
+[Connect Claude Code, Codex, Gemini CLI or Grok Build](docs/agents.md) to run this check in your coding agent. [Propose another model](https://sonnypyo.github.io/caniglass/lab/#contribute) or [report a physical test](docs/hardware-tests.md).
 
 ## Try a project before buying hardware
 
 [Preview a display](https://sonnypyo.github.io/caniglass/simulator/), send button and motion events, and replay a JSON trace. Use this to check application logic. Test on a real device before shipping.
 
-[Download the offline kit](https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-offline.zip) · [SHA-256](https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-offline.zip.sha256)
+[Download the offline kit](https://github.com/sonnypyo/caniglass/releases/download/v2.0.0/caniglass-offline.zip) · [SHA-256](https://github.com/sonnypyo/caniglass/releases/download/v2.0.0/caniglass-offline.zip.sha256)
 
 Extract the entire archive and open `index.html`. Search, comparison and the simulator work without an account, connection or package install. External references still need a connection.
 
@@ -103,11 +105,11 @@ It is a reference, not a tutorial. Once you have chosen a device, the vendor's d
 
 ## SDK and MCP server
 
-Install the [v1.0.0 release](https://github.com/sonnypyo/caniglass/releases/tag/v1.0.0) with Node.js 20+.
+Install the [v2.0.0 release](https://github.com/sonnypyo/caniglass/releases/tag/v2.0.0) with Node.js 20+.
 Both interfaces read the packaged snapshot locally. The site may have newer data.
 
 ```sh
-npm install https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-1.0.0.tgz
+npm install https://github.com/sonnypyo/caniglass/releases/download/v2.0.0/caniglass-2.0.0.tgz
 ```
 
 ### JavaScript and TypeScript
@@ -143,10 +145,11 @@ No API key or network service is needed to run it.
 ```
 
 - `list_catalog` takes `{}` and returns devices and questions.
+- `recommend_devices` ranks a shortlist with evidence and counts. Use the `plan_glasses_app` prompt to turn a brief into a test plan.
 - `compare_devices` accepts `{"requirements":["display_draw","camera_frames"]}`.
 - `get_capability` accepts `{"deviceId":"brilliant-labs-halo","questionId":"camera_frames"}`.
 
-All three tools are read-only and return text and structured results with source-check dates and attribution.
+All four tools are read-only and return text and structured results with source-check dates and attribution.
 The installed CLI is `caniglass-mcp`. In a checkout, run `npm ci && npm run build` first, then use `node sdk/mcp.js`.
 
 ## How an answer is built

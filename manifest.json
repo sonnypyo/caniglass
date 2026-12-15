@@ -1,7 +1,7 @@
 {
   "manifest_version": "0.3",
   "name": "caniglass",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "display_name": "Can I Glass?",
   "description": "Compare smart glasses APIs locally with linked evidence and explicit limitations.",
   "author": {
@@ -34,6 +34,10 @@
     {
       "name": "compare_devices",
       "description": "Check requirements across all devices"
+    },
+    {
+      "name": "recommend_devices",
+      "description": "Rank devices and inspect source links, limitations and unknowns"
     }
   ],
   "license": "MIT",

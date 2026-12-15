@@ -2,17 +2,21 @@
 
 **이 스마트 글래스에서 이걸 만들 수 있나?** 제조사 문서 원문을 인용해 답하는 개발자용 자료입니다.
 
-[시뮬레이터](https://sonnypyo.github.io/caniglass/simulator/) · [설치 파일](https://github.com/sonnypyo/caniglass/releases/tag/v1.0.0) · [라이브 표](https://sonnypyo.github.io/caniglass) · [열린 세부 항목](https://sonnypyo.github.io/caniglass/help-wanted.html) · [English](README.md)
+[**기기 추천**](https://sonnypyo.github.io/caniglass/lab/) · [AI 에이전트 연결](docs/agents.md) · [시뮬레이터](https://sonnypyo.github.io/caniglass/simulator/) · [설치 파일](https://github.com/sonnypyo/caniglass/releases/tag/v2.0.0) · [라이브 표](https://sonnypyo.github.io/caniglass) · [열린 세부 항목](https://sonnypyo.github.io/caniglass/help-wanted.html) · [English](README.md)
 
 스마트 글래스는 제조사마다 열어 주는 범위가 다르고, 프로젝트를 좌우하는 세부 사항은 문서 깊숙이 있습니다. 스트림 해상도, 원본 해상도 사진이 되는지, 폰 없이 코드가 도는지, 일반 사용자에게 배포할 수 있는지 같은 것들입니다. 블로그 비교 글은 이런 내용을 틀리게 적거나 금방 낡습니다.
 
 이 프로젝트는 기기마다 열두 가지 구체적인 질문에 답합니다. 공식 문서와 공개 SDK 소스에서 근거를 인용하고, 확인하지 못한 항목에는 찾아본 페이지를 남깁니다.
 
+실시간 자막 앱을 만든다면 [기기 추천 화면](https://sonnypyo.github.io/caniglass/lab/)에서 **Live captions**를 선택하세요. 2.0 데이터에서 화면과 마이크를 모두 지원한다고 문서에 명시한 프로필은 3개입니다. 14개는 추가 확인이 필요하고 3개는 요구사항을 충족하지 못합니다. 실기기에서 두 기능이 동시에 작동하는지는 별도 검증이 필요합니다.
+
+[새 기기 제안](https://sonnypyo.github.io/caniglass/lab/#contribute) · [실기기 테스트 방법](docs/hardware-tests.md)
+
 ## 기기 없이 먼저 확인하기
 
 [시뮬레이터](https://sonnypyo.github.io/caniglass/simulator/)에서 메시지를 표시하고, 버튼·고개 움직임을 입력해 JSON으로 저장하거나 재생해 보세요. 실기기 동작과 차이가 있습니다.
 
-[오프라인 ZIP 다운로드](https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-offline.zip) · [SHA-256](https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-offline.zip.sha256)
+[오프라인 ZIP 다운로드](https://github.com/sonnypyo/caniglass/releases/download/v2.0.0/caniglass-offline.zip) · [SHA-256](https://github.com/sonnypyo/caniglass/releases/download/v2.0.0/caniglass-offline.zip.sha256)
 
 압축을 모두 풀고 `index.html`을 열면 됩니다. 비교표와 시뮬레이터는 인터넷 연결, 로그인, 패키지 설치 없이 작동합니다. 출처 원문은 인터넷에 연결해 확인하세요.
 
@@ -88,7 +92,7 @@ node sdk/cli.js check --camera --display --microphone
 
 ✅ 됨 · 🟡 일부 · ❌ 안 됨 · ➖ 해당 하드웨어 없음 · ℹ️ 정보 · ❔ 찾아봤지만 문서에 없음 · ⚠️ 제조사 자료끼리 다름
 
-[시뮬레이터](https://sonnypyo.github.io/caniglass/simulator/) · [설치 파일](https://github.com/sonnypyo/caniglass/releases/tag/v1.0.0) · [라이브 표](https://sonnypyo.github.io/caniglass)에서는 칸마다 한 문장 답을 보여 줍니다. 눌러 들어가면 인용문이 나옵니다.
+[시뮬레이터](https://sonnypyo.github.io/caniglass/simulator/) · [설치 파일](https://github.com/sonnypyo/caniglass/releases/tag/v2.0.0) · [라이브 표](https://sonnypyo.github.io/caniglass)에서는 칸마다 한 문장 답을 보여 줍니다. 눌러 들어가면 인용문이 나옵니다.
 
 ## 언제 쓰나
 
@@ -99,11 +103,11 @@ node sdk/cli.js check --camera --display --microphone
 
 ## SDK와 MCP 서버
 
-Node.js 20 이상에서 [v1.0.0 릴리스](https://github.com/sonnypyo/caniglass/releases/tag/v1.0.0)를 설치하세요.
+Node.js 20 이상에서 [v2.0.0 릴리스](https://github.com/sonnypyo/caniglass/releases/tag/v2.0.0)를 설치하세요.
 SDK와 서버는 설치한 버전에 포함된 데이터를 읽습니다. 웹 표는 더 최근에 갱신됐을 수 있습니다.
 
 ```sh
-npm install https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-1.0.0.tgz
+npm install https://github.com/sonnypyo/caniglass/releases/download/v2.0.0/caniglass-2.0.0.tgz
 ```
 
 ### JavaScript와 TypeScript
@@ -134,10 +138,11 @@ console.log(getCapability('brilliant-labs-halo', 'camera_frames'));
 ```
 
 - `list_catalog`에 `{}`를 보내면 기기와 질문 목록을 받습니다.
+- `recommend_devices`로 기기별 근거와 제한을 확인합니다. `plan_glasses_app` 프롬프트로 앱 요구사항을 입력하면 연결한 AI가 검사 계획을 제안합니다.
 - `compare_devices`에 `{"requirements":["display_draw","camera_frames"]}`를 보내면 두 기능을 함께 비교합니다.
 - `get_capability`에 `{"deviceId":"brilliant-labs-halo","questionId":"camera_frames"}`를 보내면 Halo의 실시간 영상 관련 근거를 받습니다.
 
-세 도구는 읽기 전용이며 출처 확인일과 저작자 표시가 포함된 텍스트와 구조화된 데이터를 반환합니다.
+네 도구는 읽기 전용이며 출처 확인일과 저작자 표시가 포함된 텍스트와 구조화된 데이터를 반환합니다.
 설치된 명령은 `caniglass-mcp`입니다. 저장소에서 직접 실행하려면 `npm ci && npm run build` 후 `node sdk/mcp.js`를 사용하세요.
 
 ## 답 하나의 구성

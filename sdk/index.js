@@ -1,11 +1,10 @@
 import { readFileSync } from 'node:fs';
-import { assess } from './compare.js';
+import { assess, shortlist, validateNeeds } from './compare.js';
 
 const snapshot = JSON.parse(readFileSync(new URL('../dist/api/devices.json', import.meta.url), 'utf8'));
 if (snapshot.schema_version !== 2) throw new Error('Unsupported Can I Glass? snapshot version');
 const devices = new Map(snapshot.devices.map(device => [device.id, device]));
 const questions = new Map(snapshot.questions.map(question => [question.id, question]));
-const needs = new Set(snapshot.questions.filter(question => question.need).map(question => question.id));
 
 export function getMetadata() {
   return {
@@ -35,16 +34,12 @@ export function getCapability(deviceId, questionId) {
 }
 
 export function compareDevices(requirements) {
-  if (!Array.isArray(requirements) || !requirements.length || requirements.length > needs.size) {
-    throw new RangeError('Provide a nonempty list of distinct requirements.');
-  }
-  const seen = new Set();
-  for (const id of requirements) {
-    if (!needs.has(id)) throw new RangeError('Expected a question ID with a need. See listQuestions().');
-    if (seen.has(id)) throw new RangeError('Duplicate requirement.');
-    seen.add(id);
-  }
+  validateNeeds(snapshot.questions, requirements);
   return snapshot.devices.map(({ id, name, questions }) => ({
     id, name, ...assess(requirements.map(key => [key, questions[key].answer])),
   }));
+}
+
+export function recommendDevices(requirements, limit = 3) {
+  return shortlist(snapshot, requirements, limit);
 }

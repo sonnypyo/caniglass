@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
-import { compareDevices, getCapability, getMetadata, listDevices, listQuestions } from 'caniglass';
+import { recommendDevices, compareDevices, getCapability, getMetadata, listDevices, listQuestions } from 'caniglass';
 
 test('stdio tools return the same evidence as the SDK and reject invalid requests', { timeout: 15000 }, async t => {
   const client = new Client({ name: 'caniglass-test', version: '1.0.0' });
@@ -12,8 +12,14 @@ test('stdio tools return the same evidence as the SDK and reject invalid request
   });
   t.after(() => client.close());
   await client.connect(transport);
+  const { prompts } = await client.listPrompts();
+  assert.ok(prompts.some(prompt => prompt.name === 'plan_glasses_app'));
+  const plan = await client.getPrompt({ name: 'plan_glasses_app', arguments: { project: 'Live captions' } });
+  assert.match(plan.messages[0].content.text, /Live captions/);
+  assert.match(plan.messages[0].content.text, /recommend_devices/);
+  await assert.rejects(client.getPrompt({ name: 'plan_glasses_app', arguments: { project: ' ' } }));
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map(tool => tool.name).sort(), ['compare_devices', 'get_capability', 'list_catalog']);
+  assert.deepEqual(tools.map(tool => tool.name).sort(), ['compare_devices', 'get_capability', 'list_catalog', 'recommend_devices']);
   for (const tool of tools) {
     assert.equal(tool.annotations.readOnlyHint, true);
     assert.equal(tool.annotations.openWorldHint, false);
@@ -23,6 +29,7 @@ test('stdio tools return the same evidence as the SDK and reject invalid request
   const deviceId = 'brilliant-labs-halo';
   const questionId = 'camera_frames';
   for (const [tool, args, expected] of [
+    ['recommend_devices', { requirements, limit: 2 }, recommendDevices(requirements, 2)],
     ['list_catalog', {}, { devices: listDevices(), questions: listQuestions() }],
     ['get_capability', { deviceId, questionId }, { capability: getCapability(deviceId, questionId) }],
     ['compare_devices', { requirements }, { requirements, devices: compareDevices(requirements) }],
@@ -33,6 +40,10 @@ test('stdio tools return the same evidence as the SDK and reject invalid request
     assert.deepEqual(JSON.parse(response.content[0].text), response.structuredContent);
   }
   for (const [tool, args] of [
+    ['recommend_devices', { requirements, limit: 0 }],
+    ['recommend_devices', { requirements, limit: 11 }],
+    ['recommend_devices', { requirements: ['input', 'input'] }],
+    ['recommend_devices', { requirements: ['display_pixels'] }],
     ['compare_devices', { requirements: [] }],
     ['compare_devices', { requirements: ['input', 'input'] }],
     ['compare_devices', { requirements: ['display_pixels'] }],

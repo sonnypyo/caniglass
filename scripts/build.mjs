@@ -53,6 +53,7 @@ function page({ title, description, root = '.', body, script = '' }) {
 <nav class="topbar">
   <a class="brand" href="${root}/index.html">Can I Glass<span>?</span></a>
   <div class="toplinks">
+    <a href="${root}/lab/">Device finder</a>
     <a href="${root}/simulator/">Simulator</a>
     <a href="${root}/help-wanted.html">Open details <b>${openItems.length}</b></a>
     <a href="${repoUrl}">GitHub</a>
@@ -296,6 +297,13 @@ writeFileSync(join(DIST, 'api/devices.json'), JSON.stringify({
   devices: devices.map(({ file, ...rest }) => rest),
 }, null, 2));
 buildTargets(questions, devices);
+mkdirSync(join(DIST, 'api/devices'), { recursive: true });
+for (const { file, ...device } of devices) {
+  writeFileSync(join(DIST, 'api/devices', device.id + '.json'), JSON.stringify({
+    schema_version: SCHEMA_VERSION, generated: today, device,
+    attribution: 'Can I Glass? · CC BY 4.0 · ' + repoUrl,
+  }));
+}
 cpSync(join(ROOT, 'site'), DIST, { recursive: true });
 cpSync(join(ROOT, 'sdk/simulator.js'), join(DIST, 'simulator/simulator.js'));
 cpSync(join(ROOT, 'sdk/compare.js'), join(DIST, 'compare.js'));

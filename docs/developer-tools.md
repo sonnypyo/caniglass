@@ -1,6 +1,6 @@
 # Using Can I Glass? in a project
 
-[Release files](https://github.com/sonnypyo/caniglass/releases/tag/v1.0.0) ·
+[Release files](https://github.com/sonnypyo/caniglass/releases/tag/v2.0.0) ·
 [Interactive simulator](https://sonnypyo.github.io/caniglass/simulator/) ·
 [Evidence table](https://sonnypyo.github.io/caniglass/)
 
@@ -8,10 +8,28 @@ All release artifacts share an offline snapshot. Each positive answer requires s
 evidence. A partial verdict may include both limitations and unanswered questions.
 Open the device page to review the scope, source links and any hardware tests.
 
+## Device finder and JSON API
+
+[Open the playground](https://sonnypyo.github.io/caniglass/lab/) to change requirements and inspect the raw JSON under **Developer playground**. Try the [coding agent examples](agents.md) or call the same local function from Node.
+
+```js
+import { recommendDevices } from 'caniglass';
+
+const result = recommendDevices(['display_draw', 'microphone'], 3);
+console.log(result.exact, result.matches.map(d => d.name));
+```
+
+Use Python's `caniglass.recommend_devices(["display_draw", "microphone"], limit=3)` for the same result. The JavaScript and Python recommendation functions accept 1–10 results. MCP returns the same fields plus metadata.
+
+- [GET /api/devices.json](https://sonnypyo.github.io/caniglass/api/devices.json) lists the selectable questions and full snapshot.
+- [GET /api/devices/mentra-live.json](https://sonnypyo.github.io/caniglass/api/devices/mentra-live.json) returns one profile with schema version, date and attribution. Replace the slug with an ID from the full snapshot. Unknown IDs return 404.
+
+Browser diagnostics report exposed APIs without requesting access. A local JPEG header check shows encoded dimensions, independent of EXIF rotation. Images stay local. An image size alone cannot establish the model or firmware that produced it. Use the physical test form to provide context and redacted evidence.
+
 ## Offline kit
 
-[Download the ZIP](https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-offline.zip)
-and its [checksum](https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-offline.zip.sha256).
+[Download the ZIP](https://github.com/sonnypyo/caniglass/releases/download/v2.0.0/caniglass-offline.zip)
+and its [checksum](https://github.com/sonnypyo/caniglass/releases/download/v2.0.0/caniglass-offline.zip.sha256).
 Verify the file, extract the whole folder and open `index.html` in a modern browser.
 The comparison table and simulator work from disk. Links to sources and GitHub need an internet connection.
 
@@ -32,7 +50,7 @@ entries in SHA256SUMS. Run `python3 -m unittest discover -s test -p test_offline
 ## CLI
 
 ```sh
-npm install https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-1.0.0.tgz
+npm install https://github.com/sonnypyo/caniglass/releases/download/v2.0.0/caniglass-2.0.0.tgz
 npx caniglass list
 npx caniglass check --camera --display --microphone
 npx caniglass check --device mentra-live --camera-photo --strict --json
@@ -50,7 +68,7 @@ Bash and Node 20+ available. No hardware, network call by the check, or tokens a
 For reproducible builds, pin the action to a reviewed commit.
 
 ```yaml
-- uses: sonnypyo/caniglass@v1.0.0
+- uses: sonnypyo/caniglass@v2.0.0
   id: glasses
   with:
     device: mentra-live
@@ -64,15 +82,15 @@ action still rejects invalid inputs and reports the verdict without failing on g
 ## Python
 
 ```sh
-python -m pip install https://github.com/sonnypyo/caniglass/releases/download/v1.0.0/caniglass-1.0.0-py3-none-any.whl
+python -m pip install https://github.com/sonnypyo/caniglass/releases/download/v2.0.0/caniglass-2.0.0-py3-none-any.whl
 ```
 
 See [the Python guide](../python/README.md) for examples. No runtime dependencies.
 
 ## Kotlin/JVM
 
-Download `caniglass-1.0.0.jar` into the module's `libs/` directory. In a Kotlin
-project add `implementation(files("libs/caniglass-1.0.0.jar"))` to the dependencies
+Download `caniglass-2.0.0.jar` into the module's `libs/` directory. In a Kotlin
+project add `implementation(files("libs/caniglass-2.0.0.jar"))` to the dependencies
 block. The JAR uses the Kotlin standard library. It carries IDs and answers only.
 Use the JSON API or Python and JS SDKs for the full evidence.
 

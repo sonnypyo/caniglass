@@ -65,3 +65,25 @@ export function listDevices(): Device[];
 export function listQuestions(): Question[];
 export function getCapability(deviceId: string, questionId: string): Capability;
 export function compareDevices(requirements: readonly string[]): Comparison[];
+
+export interface Recommendation extends Comparison {
+  checked: string;
+  supported: number;
+  evidence: {
+    questionId: string;
+    answer: Answer;
+    summary: string;
+    sources: string[];
+    tested: boolean;
+  }[];
+}
+
+export interface Shortlist {
+  requirements: string[];
+  exact: number;
+  uncertain: number;
+  excluded: number;
+  matches: Recommendation[];
+}
+
+export function recommendDevices(requirements: readonly string[], limit?: number): Shortlist;

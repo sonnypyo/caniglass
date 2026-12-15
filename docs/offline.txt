@@ -1,12 +1,12 @@
 Can I Glass?  ·  오프라인 사용법
 
 ZIP 파일 전체를 압축 해제한 다음 index.html을 브라우저로 여세요.
-비교표, 기기 검색, 시뮬레이터는 인터넷 연결이나 계정 없이 실행됩니다.
+비교표, 기기 검색, 기기 추천, 시뮬레이터는 인터넷 연결이나 계정 없이 실행됩니다.
 출처 원문과 GitHub를 열 때만 인터넷이 필요합니다.
 시뮬레이터 기록은 직접 내보낸 JSON 파일로 보관하세요.
 
 Extract the entire ZIP and open index.html in a modern browser.
-The filters, device pages and simulator work locally. Following external
+The filters, device finder, device pages and simulator work locally. Following external
 links to sources or GitHub requires a connection. The simulator uses
 synthetic inputs. Verify compatibility with the actual device.
 
@@ -15,6 +15,7 @@ Run commands from this directory. No package installation is required.
 
 Node.js 20+
   node sdk/cli.js list
+  node sdk/cli.js recommend --display --microphone
   node sdk/cli.js check --camera --display --microphone
   node sdk/cli.js get mentra-live camera_photo --json
 
