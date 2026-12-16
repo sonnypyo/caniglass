@@ -1,6 +1,6 @@
 # Using Can I Glass? in a project
 
-[Release files](https://github.com/sonnypyo/caniglass/releases/tag/v2.0.0) ·
+[Release files](https://github.com/sonnypyo/caniglass/releases/tag/v2.0.1) ·
 [Interactive simulator](https://sonnypyo.github.io/caniglass/simulator/) ·
 [Evidence table](https://sonnypyo.github.io/caniglass/)
 
@@ -15,7 +15,7 @@ Open the device page to review the scope, source links and any hardware tests.
 For a Python virtual environment, the project hosts a small [Python package index](https://sonnypyo.github.io/caniglass/simple/) linking to verified wheels on GitHub. Limit the index override to this command.
 
 ```sh
-python3 -m pip install --index-url https://sonnypyo.github.io/caniglass/simple/ caniglass==2.0.0
+python3 -m pip install --index-url https://sonnypyo.github.io/caniglass/simple/ caniglass==2.0.1
 ```
 
 For a browser application, import the public ES module from an HTTPS page. It fetches the latest snapshot without credentials. Use the pinned release files for reproducible builds.
@@ -48,8 +48,8 @@ Browser diagnostics report exposed APIs without requesting access. A local JPEG 
 
 ## Offline kit
 
-[Download the ZIP](https://github.com/sonnypyo/caniglass/releases/download/v2.0.0/caniglass-offline.zip)
-and its [checksum](https://github.com/sonnypyo/caniglass/releases/download/v2.0.0/caniglass-offline.zip.sha256).
+[Download the ZIP](https://github.com/sonnypyo/caniglass/releases/download/v2.0.1/caniglass-offline.zip)
+and its [checksum](https://github.com/sonnypyo/caniglass/releases/download/v2.0.1/caniglass-offline.zip.sha256).
 Verify the file, extract the whole folder and open `index.html` in a modern browser.
 The comparison table and simulator work from disk. Links to sources and GitHub need an internet connection.
 
@@ -70,7 +70,7 @@ entries in SHA256SUMS. Run `python3 -m unittest discover -s test -p test_offline
 ## CLI
 
 ```sh
-npm install https://github.com/sonnypyo/caniglass/releases/download/v2.0.0/caniglass-2.0.0.tgz
+npm install https://github.com/sonnypyo/caniglass/releases/download/v2.0.1/caniglass-2.0.1.tgz
 npx caniglass list
 npx caniglass check --camera --display --microphone
 npx caniglass check --device mentra-live --camera-photo --strict --json
@@ -88,7 +88,7 @@ Bash and Node 20+ available. No hardware, network call by the check, or tokens a
 For reproducible builds, pin the action to a reviewed commit.
 
 ```yaml
-- uses: sonnypyo/caniglass@v2.0.0
+- uses: sonnypyo/caniglass@v2.0.1
   id: glasses
   with:
     device: mentra-live
@@ -102,15 +102,15 @@ action still rejects invalid inputs and reports the verdict without failing on g
 ## Python
 
 ```sh
-python -m pip install https://github.com/sonnypyo/caniglass/releases/download/v2.0.0/caniglass-2.0.0-py3-none-any.whl
+python -m pip install https://github.com/sonnypyo/caniglass/releases/download/v2.0.1/caniglass-2.0.1-py3-none-any.whl
 ```
 
 See [the Python guide](../python/README.md) for examples. No runtime dependencies.
 
 ## Kotlin/JVM
 
-Download `caniglass-2.0.0.jar` into the module's `libs/` directory. In a Kotlin
-project add `implementation(files("libs/caniglass-2.0.0.jar"))` to the dependencies
+Download `caniglass-2.0.1.jar` into the module's `libs/` directory. In a Kotlin
+project add `implementation(files("libs/caniglass-2.0.1.jar"))` to the dependencies
 block. The JAR uses the Kotlin standard library. It carries IDs and answers only.
 Use the JSON API or Python and JS SDKs for the full evidence.
 

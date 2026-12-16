@@ -1,11 +1,11 @@
 {
   "repo": "sonnypyo/caniglass",
-  "tag": "v2.0.0",
+  "tag": "v2.0.1",
   "probes": [
     {
       "runtime": "npm",
-      "asset": "caniglass-2.0.0.tgz",
-      "sha256": "93b26d3c2d969b278aa57c4456599a30b16d654b28e7914b0a71ddffcb709270",
+      "asset": "caniglass-2.0.1.tgz",
+      "sha256": "2192feaf2335807911224a46e7b827aaa7b0429f2228905c4a813a13cc40c923",
       "argv": [
         "node",
         "-e",
@@ -14,8 +14,8 @@
     },
     {
       "runtime": "python",
-      "asset": "caniglass-2.0.0-py3-none-any.whl",
-      "sha256": "b0740bd3e3ed7f9072fc05cea1f06295d72fdc1a44f66a5e86cff9a3541baedd",
+      "asset": "caniglass-2.0.1-py3-none-any.whl",
+      "sha256": "347465fd8340605a6ecb28b4529017d3370d498633f5f9f0c3f0fe7e571b4604",
       "argv": [
         "python",
         "-c",

@@ -26,7 +26,7 @@ jobs:
       - uses: sonnypyo/release-rehearsal@1d1c39b74acc5ac8c605013e204d555bed0b2e31 # Identify HTTP failures and retry explicit rate limits once
         with:
           repository: sonnypyo/caniglass
-          version: '2.0.0'
+          version: '2.0.1'
           trusted-plan: releases/rehearsal.json
 
   mcp:

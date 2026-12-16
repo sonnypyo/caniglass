@@ -1,6 +1,6 @@
 {
   "name": "caniglass",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Compare smart glasses APIs offline with linked sources, a CLI, an MCP server and a display simulator.",
   "type": "module",
   "license": "MIT",

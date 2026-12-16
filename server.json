@@ -7,12 +7,12 @@
     "url": "https://github.com/sonnypyo/caniglass",
     "source": "github"
   },
-  "version": "2.0.0",
+  "version": "2.0.1",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/sonnypyo/caniglass/releases/download/v2.0.0/caniglass.mcpb",
-      "fileSha256": "f23e3e163eb87b289258384f06186976088dee43f14f5e21e441b7ca0d230bf2",
+      "identifier": "https://github.com/sonnypyo/caniglass/releases/download/v2.0.1/caniglass.mcpb",
+      "fileSha256": "d34622943f51d4721e9696f001e6faec9128cbf3ef556fe73ba7b3934272d5a1",
       "transport": {
         "type": "stdio"
       }

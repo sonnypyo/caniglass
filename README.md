@@ -6,11 +6,11 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA.md)
 
-[**Start without an account**](https://sonnypyo.github.io/caniglass/start/) · [Device finder](https://sonnypyo.github.io/caniglass/lab/) · [Agent setup](https://github.com/sonnypyo/caniglass/blob/main/docs/agents.md) · [Simulator](https://sonnypyo.github.io/caniglass/simulator/) · [Downloads](https://github.com/sonnypyo/caniglass/releases/tag/v2.0.0) · [Live table](https://sonnypyo.github.io/caniglass) · [Open details](https://sonnypyo.github.io/caniglass/help-wanted.html) · [한국어](README.ko.md)
+[**Start without an account**](https://sonnypyo.github.io/caniglass/start/) · [Device finder](https://sonnypyo.github.io/caniglass/lab/) · [Agent setup](https://github.com/sonnypyo/caniglass/blob/main/docs/agents.md) · [Simulator](https://sonnypyo.github.io/caniglass/simulator/) · [Downloads](https://github.com/sonnypyo/caniglass/releases/tag/v2.0.1) · [Live table](https://sonnypyo.github.io/caniglass) · [Open details](https://sonnypyo.github.io/caniglass/help-wanted.html) · [한국어](README.ko.md)
 
 **Building live captions?** Pick the display and microphone requirements. In this snapshot, three profiles document both, fourteen need more investigation and three are blocked. Open a result to inspect the vendor evidence and plan a real test.
 
-[![Device finder showing live caption requirements, supported features and their sources](https://raw.githubusercontent.com/sonnypyo/caniglass/v2.0.0/docs/device-finder.png)](https://sonnypyo.github.io/caniglass/lab/)
+[![Device finder showing live caption requirements, supported features and their sources](https://raw.githubusercontent.com/sonnypyo/caniglass/v2.0.1/docs/device-finder.png)](https://sonnypyo.github.io/caniglass/lab/)
 
 [Connect Claude Code, Codex, Gemini CLI or Grok Build](https://github.com/sonnypyo/caniglass/blob/main/docs/agents.md) to run this check in your coding agent. [Propose another model](https://sonnypyo.github.io/caniglass/lab/#contribute) or [report a physical test](https://github.com/sonnypyo/caniglass/blob/main/docs/hardware-tests.md).
 
@@ -26,7 +26,7 @@ Building a browser prototype? Try [XR Session Lab](https://sonnypyo.github.io/xr
 
 [Preview a display](https://sonnypyo.github.io/caniglass/simulator/), send button and motion events, and replay a JSON trace. Use this to check application logic. Test on a real device before shipping.
 
-[Download the offline kit](https://github.com/sonnypyo/caniglass/releases/download/v2.0.0/caniglass-offline.zip) · [SHA-256](https://github.com/sonnypyo/caniglass/releases/download/v2.0.0/caniglass-offline.zip.sha256)
+[Download the offline kit](https://github.com/sonnypyo/caniglass/releases/download/v2.0.1/caniglass-offline.zip) · [SHA-256](https://github.com/sonnypyo/caniglass/releases/download/v2.0.1/caniglass-offline.zip.sha256)
 
 Extract the entire archive and open `index.html`. Search, comparison and the simulator work without an account, connection or package install. External references still need a connection.
 
@@ -113,11 +113,11 @@ It is a reference, not a tutorial. Once you have chosen a device, the vendor's d
 
 ## SDK and MCP server
 
-Install the [v2.0.0 release](https://github.com/sonnypyo/caniglass/releases/tag/v2.0.0) with Node.js 20+.
+Install the [v2.0.1 release](https://github.com/sonnypyo/caniglass/releases/tag/v2.0.1) with Node.js 20+.
 Both interfaces read the packaged snapshot locally. The site may have newer data.
 
 ```sh
-npm install https://github.com/sonnypyo/caniglass/releases/download/v2.0.0/caniglass-2.0.0.tgz
+npm install https://github.com/sonnypyo/caniglass/releases/download/v2.0.1/caniglass-2.0.1.tgz
 ```
 
 ### JavaScript and TypeScript

@@ -1,7 +1,7 @@
 {
   "manifest_version": "0.3",
   "name": "caniglass",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "display_name": "Can I Glass?",
   "description": "Compare smart glasses APIs locally with linked evidence and explicit limitations.",
   "author": {

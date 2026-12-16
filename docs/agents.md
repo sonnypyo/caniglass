@@ -7,7 +7,7 @@ Can I Glass? runs as a local stdio server. The host model interprets your projec
 Use Node 20 or newer. Run these commands at the root of the project where the agent works. The archive URL pins the tested release. Check its digest against the release checksums before installing.
 
 ```sh
-npm install https://github.com/sonnypyo/caniglass/releases/download/v2.0.0/caniglass-2.0.0.tgz
+npm install https://github.com/sonnypyo/caniglass/releases/download/v2.0.1/caniglass-2.0.1.tgz
 node node_modules/caniglass/sdk/cli.js recommend --display --microphone
 ```
 
